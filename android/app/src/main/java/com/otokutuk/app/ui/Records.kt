@@ -1,0 +1,91 @@
+package com.otokutuk.app.ui
+
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import com.otokutuk.app.R
+import com.otokutuk.app.data.Record
+import com.otokutuk.app.domain.*
+import java.time.YearMonth
+
+@Composable
+fun RecordsScreen(model: AppViewModel) {
+    val p = LocalPalette.current
+    val query = model.search.trim().lowercase(TR)
+    val filtered = model.records.filter { r ->
+        (model.filter == null || r.category == model.filter) &&
+            (query.isEmpty() || listOf(r.title, r.place, r.notes, Category.of(r.category).label).any { query in it.lowercase(TR) })
+    }.let { list ->
+        when (model.sort) {
+            Sort.DATE -> list
+            Sort.AMOUNT_DESC -> list.sortedByDescending { it.amount }
+            Sort.AMOUNT_ASC -> list.sortedBy { it.amount }
+        }
+    }
+
+    Column(Modifier.fillMaxSize().padding(horizontal = 16.dp).padding(top = 14.dp), Arrangement.spacedBy(12.dp)) {
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+            Input(
+                model.search, { model.search = it }, Modifier.weight(1f), placeholder = "Yakıt, parça, servis ara...",
+                leading = { Lucide(R.drawable.ic_search, 16.dp, p.muted) },
+                trailing = if (model.search.isEmpty()) null else {
+                    { Box(Modifier.clip(CircleShape).clickable { model.search = "" }) { Lucide(R.drawable.ic_x, 18.dp, p.muted, "Aramayı temizle") } }
+                },
+            )
+            Row(
+                Modifier.height(44.dp).box(p.surface, p.border).clickable(onClickLabel = "Sıralamayı değiştir") {
+                    model.sort = Sort.entries[(model.sort.ordinal + 1) % Sort.entries.size]
+                }.padding(horizontal = 12.dp),
+                Arrangement.spacedBy(6.dp), Alignment.CenterVertically,
+            ) {
+                Lucide(R.drawable.ic_arrow_up_down, 14.dp, p.accent)
+                Label(model.sort.label, 12, FontWeight.Bold)
+            }
+        }
+
+        Row(Modifier.horizontalScroll(rememberScrollState()), Arrangement.spacedBy(6.dp)) {
+            (listOf<Category?>(null) + Category.entries).forEach { c ->
+                val on = model.filter == c?.id
+                Box(
+                    Modifier.height(38.dp).box(if (on) p.fill else p.surface, if (on) null else p.border, CircleShape)
+                        .clickable { model.filter = c?.id }.padding(horizontal = 14.dp),
+                    Alignment.Center,
+                ) { Label(c?.short ?: "Tümü", 12, FontWeight.SemiBold, if (on) p.onAccent else p.muted) }
+            }
+        }
+
+        LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = 14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            item {
+                Row(Modifier.fillMaxWidth().box(p.surface, p.border).padding(horizontal = 14.dp, vertical = 10.dp)) {
+                    Muted("${filtered.size} kayıt listeleniyor", 12, Modifier.weight(1f), weight = FontWeight.Medium)
+                    Label("Toplam: ${model.money(filtered.sumOf { it.amount })}", 12, FontWeight.ExtraBold, p.accent)
+                }
+            }
+            if (filtered.isEmpty()) {
+                item { EmptyCard("Sonuç bulunamadı. Arama kelimesini veya filtreyi değiştirin.") }
+            } else if (model.sort == Sort.DATE) {
+                filtered.groupBy { r -> parseDate(r.date)?.let(YearMonth::from) }.forEach { (month, group) ->
+                    item(key = "m-$month") {
+                        Row(Modifier.fillMaxWidth().padding(start = 4.dp, end = 4.dp, top = 6.dp)) {
+                            Muted(month?.let { "${monthName(it)} ${it.year}".uppercase(TR) } ?: "DİĞER", 11, Modifier.weight(1f), weight = FontWeight.Bold)
+                            Muted(model.money(group.sumOf { it.amount }), 11, weight = FontWeight.Bold)
+                        }
+                    }
+                    items(group, key = Record::id) { r -> RecordCard(r, model::money) { model.sheet = Sheet.Detail(r.id) } }
+                }
+            } else {
+                items(filtered, key = Record::id) { r -> RecordCard(r, model::money) { model.sheet = Sheet.Detail(r.id) } }
+            }
+        }
+    }
+}

@@ -1,0 +1,53 @@
+Bu Son Kullanıcı Lisans Sözleşmesi ("Sözleşme"), OtoKütük mobil uygulamasını ("Uygulama") cihazına indiren, kuran veya kullanan son kullanıcı ("Kullanıcı") ile geliştirici arasında akdedilmiştir. Uygulamayı yükleyerek veya kullanarak aşağıdaki koşulları kabul etmiş sayılırsın.
+
+# 1. Lisansın Kapsamı
+Geliştirici, Kullanıcıya Uygulamayı yalnızca kişisel veya iç operasyonel amaçlarla, sahip olduğu veya kontrol ettiği uyumlu cihazlarda kullanması için devredilemez, münhasır olmayan ve geri alınabilir bir kullanım lisansı verir. Uygulamanın kaynak kodunu tersine mühendislik yoluyla çözmek, kopyalamak, ticari olarak yeniden satmak veya yetkisiz biçimde dağıtmak yasaktır.
+
+# 2. Veri Toplamama ve Yerel Depolama İlkesi
+OtoKütük, yerel öncelikli (offline-first) mimariyle çalışır:
+
+Uygulama, Kullanıcıya ait kişisel verileri, araç bilgilerini, plaka/şasi numaralarını, yakıt/bakım/hasar kayıtlarını, fiş görsellerini veya konum bilgilerini kendi sunucularında toplamaz ve saklamaz. İnternet üzerinden veri gönderen özellikler şunlardır: istasyon haritası kullanıldığında, aranan bölgenin koordinatları (konum izni verildiyse bulunulan yer) ve IP adresi OpenStreetMap tabanlı harita servislerine iletilir; fiş okumada kullanılan Google ML Kit, fiş görüntüsünü göndermeden cihaz ve kullanım bilgileri gibi teknik verileri Google'a iletebilir.
+
+Kullanıcı tarafından oluşturulan kayıtlar Kullanıcının kendi cihazında yerel olarak saklanır. Cihazda Android yedekleme özelliği açıksa bu veriler Kullanıcının Google hesabı yedeğine dahil edilebilir.
+
+Uygulamanın veri yedekleme, CSV dışa aktarma veya cihazdan cihaz transfer işlemleri tamamen Kullanıcının kendi kontrolündedir.
+
+# 3. Verilerin Kullanıcı Tarafından Dışa Aktarılması ve Paylaşılması
+Kullanıcı, dilediğinde Uygulama içindeki CSV Dışa Aktar veya JSON Yedekle özelliklerini kullanarak kendi verilerini dosya haline getirebilir ve üçüncü kişilere (servis, ekspertiz, alıcı, sigorta şirketi veya kendi bulut depolama alanına) gönderebilir.
+
+Bu tür dışa aktarma ve paylaşım işlemlerinde tüm hukuki, idari ve gizlilik sorumluluğu münhasıran Kullanıcıya aittir.
+
+Paylaşılan dosyaların içeriğinin doğruluğu, güvenliği, şifrelenmesi ve yetkisiz kişilerin eline geçmemesi konusunda Geliştiricinin herhangi bir kontrolü veya sorumluluğu bulunmamaktadır.
+
+Silme ve yedekten yükleme işlemleri cihazın ekran kilidiyle doğrulanır. Kullanıcı "Verileri 7 gün sakla" seçeneğini işaretli bırakırsa silinen veya üzerine yazılan veriler 7 gün boyunca cihazda saklanır ve geri getirilebilir; süre dolunca Uygulama açıldığında silinir. Seçenek kaldırılırsa veriler kalıcı olarak silinir ve geri getirilemez. Bu tercih ve sonuçlarının sorumluluğu Kullanıcıya aittir.
+
+# 4. Cihaz İzinleri
+Uygulama şu cihaz izinlerini talep eder; kamera ve konum izinleri yalnızca Kullanıcı ilgili özelliği başlattığında istenir:
+
+Kamera / Fotoğraflar: Yakıt fişi tarama için (görüntüler geliştirici sunucusuna gönderilmez). Kullanıcı isterse galeriden bir araç fotoğrafı seçebilir; fotoğraf küçültülmüş olarak cihazda saklanır ve JSON yedeğine dahil edilir.
+
+Konum (GPS): Yakıt alımında opsiyonel olarak istasyon ve koordinat seçimi için (konum geliştiriciye iletilmez, yalnızca yakındaki istasyonları bulmak için harita servislerine gönderilir; konum geçmişi tutulmaz).
+
+Bildirim: Bakım, sigorta ve muayene hatırlatmaları için.
+
+Bu izinler cihaz ayarlarından her zaman kapatılabilir.
+
+# 5. Sorumluluğun Sınırlandırılması ve "Olduğu Gibi" Sunum
+Uygulama "OLDUĞU GİBİ" ve "MEVCUT HALİYLE" sunulmaktadır. Geliştirici;
+
+Uygulamadaki yakıt tüketimi, maliyet, bakım aralığı, sigorta/muayene hatırlatma tarihleri veya ekspertiz/hasar şeması kayıtlarının resmi ekspertiz raporu, yasal belge ya da kesin teknik veri yerine geçeceğini garanti etmez. Cihazda veya yazılımda oluşabilecek bildirim hataları ile tarih geçmesi, bildirim alınamaması vb. bir durumda geliştirici sorumluluk kabul etmemektedir.
+
+Cihaz arızası, sıfırlama, uygulama silme, yazılım güncellemesi veya kullanıcı hatası sonucu oluşabilecek yerel veri kayıplarından sorumlu değildir; düzenli yedek almak Kullanıcının sorumluluğundadır.
+
+Uygulamanın kullanımından veya kullanılamamasından doğabilecek doğrudan ya da dolaylı zararlar Kullanıcının sorumluluğundadır.
+
+Bildirim ve Hatırlatmalar: Periyodik bakım, kilometre, trafik sigortası, kasko, muayene ve benzeri hatırlatma bildirimleri yalnızca yardımcı bilgilendirme amaçlıdır. İşletim sistemi kısıtlamaları, pil tasarrufu modları, bildirim izinlerinin kapatılması, cihaz ayarları, tarih/saat değişiklikleri veya teknik aksaklıklar nedeniyle bildirimlerin gecikmesinden, eksik iletilmesinden ya da hiç ulaşmamasından Geliştirici sorumlu değildir. Yasal süreleri, muayene/sigorta tarihlerini ve araç bakım periyotlarını takip etmek münhasıran Kullanıcının sorumluluğundadır.
+
+# 6. Fikri Mülkiyet Hakları
+Uygulamanın adı, logosu, arayüz tasarımı, grafikleri, yazılım kodu ve tüm bileşenleri üzerindeki fikri ve sınai mülkiyet hakları Geliştiriciye aittir. Bu Sözleşme, Kullanıcıya herhangi bir mülkiyet hakkı devretmez.
+
+# 7. Değişiklikler ve Fesih
+Geliştirici, işbu Sözleşmeyi ve Uygulama özelliklerini önceden bildirmeksizin güncelleme hakkını saklı tutar. Güncel koşullar Uygulama içinde yayınlandığı tarihte yürürlüğe girer. Kullanıcı, Uygulamayı cihazından kaldırarak bu Sözleşmeyi dilediği zaman sona erdirebilir.
+
+# 8. Uygulama Kullanımı
+Uygulamanın kurulup kullanılabilmesi için bu şartlar kabul edilmelidir; kullananlar kabul etmiş sayılır.

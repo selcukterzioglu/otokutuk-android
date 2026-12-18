@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="OtoKütük Logo">
+  <title>OtoKütük Logo</title>
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2563EB" />
+      <stop offset="55%" stop-color="#1D4ED8" />
+      <stop offset="100%" stop-color="#1E3A8A" />
+    </linearGradient>
+    <linearGradient id="glassGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#BFDBFE" />
+      <stop offset="100%" stop-color="#60A5FA" />
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="512" height="512" rx="96" fill="url(#bgGrad)" />
+
+  <!-- Document / Logbook Outline with Folded Corner -->
+  <path
+    d="M152 96 H316 L378 158 V388 C378 403.5 365.5 416 350 416 H152 C136.5 416 124 403.5 124 388 V124 C124 108.5 136.5 96 152 96 Z"
+    fill="none"
+    stroke="#FFFFFF"
+    stroke-width="18"
+    stroke-linejoin="round"
+  />
+  <!-- Folded Top-Right Corner Triangle -->
+  <path
+    d="M316 96 V148 C316 153.5 320.5 158 326 158 H378 Z"
+    fill="#FFFFFF"
+  />
+  <!-- Subtle Ice-Blue Corner Fold Accent -->
+  <rect x="307" y="87" width="10" height="18" rx="1" fill="#93C5FD" opacity="0.9" />
+  <rect x="368" y="148" width="19" height="10" rx="1" fill="#93C5FD" opacity="0.9" />
+
+  <!-- Car Front Silhouette (Centered inside Logbook) -->
+  <g transform="translate(0, 6)">
+    <!-- Side Mirrors -->
+    <path d="M167 195 L153 190 C149 189 147 192 148 196 L151 201 C152 203 155 204 159 204 L166 203 Z" fill="#FFFFFF" />
+    <path d="M335 195 L349 190 C353 189 355 192 354 196 L351 201 C350 203 347 204 343 204 L336 203 Z" fill="#FFFFFF" />
+
+    <!-- Main Car Body -->
+    <path
+      d="M196 154 H306 C319 154 328 164 335 184 L344 208 C351 215 354 226 353 242 L351 258 C350 267 343 272 333 272 H321 C315 272 311 268 308 263 H194 C191 268 187 272 181 272 H169 C159 272 152 267 151 258 L149 242 C148 226 151 215 158 208 L167 184 C174 164 183 154 196 154 Z"
+      fill="#FFFFFF"
+    />
+
+    <!-- Windshield -->
+    <path
+      d="M199 164 H303 C312 164 318 172 323 186 L327 197 H175 L179 186 C184 172 190 164 199 164 Z"
+      fill="#1D4ED8"
+    />
+    <!-- Windshield Ice-Blue Glint -->
+    <path
+      d="M199 164 H270 L215 197 H175 L179 186 C184 172 190 164 199 164 Z"
+      fill="url(#glassGrad)"
+      opacity="0.88"
+    />
+
+    <!-- Hood Crease Accents -->
+    <path d="M180 201 L195 218 L184 218 Z" fill="#93C5FD" opacity="0.8" />
+    <path d="M322 201 L307 218 L318 218 Z" fill="#93C5FD" opacity="0.8" />
+
+    <!-- Headlights -->
+    <path d="M161 218 L194 226 C198 227 200 232 197 235 L188 238 C179 240 168 237 162 231 C159 227 158 221 161 218 Z" fill="#1D4ED8" />
+    <path d="M341 218 L308 226 C304 227 302 232 305 235 L314 238 C323 240 334 237 340 231 C343 227 344 221 341 218 Z" fill="#1D4ED8" />
+
+    <!-- Center Grille -->
+    <path d="M210 234 H292 C298 234 301 238 299 243 H203 C201 238 204 234 210 234 Z" fill="#1D4ED8" />
+
+    <!-- Lower Bumper Intake -->
+    <path d="M174 251 H328 C335 251 339 258 335 264 H167 C163 258 167 251 174 251 Z" fill="#1D4ED8" />
+    <path d="M206 257 H296 C298 257 300 259 300 264 H202 C202 259 204 257 206 257 Z" fill="#93C5FD" opacity="0.7" />
+  </g>
+
+  <!-- Checklist Rows -->
+  <!-- Row 1: Checkmark -->
+  <path
+    d="M158 310 L169 321 L191 299"
+    fill="none"
+    stroke="#FFFFFF"
+    stroke-width="9"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <rect x="206" y="305" width="136" height="12" rx="3" fill="#FFFFFF" />
+
+  <!-- Row 2 -->
+  <rect x="156" y="330" width="32" height="12" rx="3" fill="#93C5FD" />
+  <rect x="206" y="330" width="136" height="12" rx="3" fill="#FFFFFF" />
+
+  <!-- Row 3 -->
+  <rect x="156" y="355" width="32" height="12" rx="3" fill="#93C5FD" />
+  <rect x="206" y="355" width="136" height="12" rx="3" fill="#FFFFFF" />
+
+  <!-- Row 4 -->
+  <rect x="156" y="380" width="32" height="12" rx="3" fill="#93C5FD" />
+  <rect x="206" y="380" width="94" height="12" rx="3" fill="#FFFFFF" />
+</svg>

@@ -1,0 +1,3406 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>OtoKütük — Profesyonel Araç Gider & Bakım Takip</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      --outer-bg: #E6ECF4;
+      --outer-text: #1E293B;
+      --outer-card: rgba(255, 255, 255, 0.88);
+      --outer-border: rgba(15, 23, 42, 0.08);
+      --bezel: #0F172A;
+
+      --bg: #F5F7FB;
+      --surface: #FFFFFF;
+      --surface-2: #EEF2F7;
+      --border: #E2E8F0;
+      --text: #0F172A;
+      --text-muted: #475569;
+      --accent: #1D4ED8;
+      --accent-hover: #1E40AF;
+      --accent-soft: #DBEAFE;
+      --accent-contrast: #FFFFFF;
+      --success: #047857;
+      --success-soft: #D1FAE5;
+      --warning: #B45309;
+      --warning-soft: #FEF3C7;
+      --danger: #B91C1C;
+      --danger-soft: #FEE2E2;
+      --info: #0369A1;
+      --info-soft: #E0F2FE;
+      --purple: #6D28D9;
+      --purple-soft: #EDE9FE;
+      --nav-bg: rgba(255, 255, 255, 0.92);
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.04), 0 1px 2px rgba(15, 23, 42, 0.03);
+      --shadow-md: 0 10px 26px -6px rgba(29, 78, 216, 0.28);
+      --shadow-fab: 0 10px 22px -4px rgba(29, 78, 216, 0.42);
+    }
+
+    [data-theme="pure-light"] {
+      --outer-bg: #E6ECF4;
+      --outer-text: #1E293B;
+      --outer-card: rgba(255, 255, 255, 0.9);
+      --outer-border: rgba(15, 23, 42, 0.08);
+      --bezel: #0F172A;
+
+      --bg: #F5F7FB;
+      --surface: #FFFFFF;
+      --surface-2: #EEF2F7;
+      --border: #E2E8F0;
+      --text: #0F172A;
+      --text-muted: #475569;
+      --accent: #1D4ED8;
+      --accent-hover: #1E40AF;
+      --accent-soft: #DBEAFE;
+      --accent-contrast: #FFFFFF;
+      --nav-bg: rgba(255, 255, 255, 0.92);
+      --shadow-md: 0 10px 26px -6px rgba(29, 78, 216, 0.28);
+      --shadow-fab: 0 10px 22px -4px rgba(29, 78, 216, 0.42);
+    }
+
+    [data-theme="midnight-carbon"] {
+      --outer-bg: #050507;
+      --outer-text: #CBD5E1;
+      --outer-card: rgba(20, 20, 24, 0.92);
+      --outer-border: rgba(255, 255, 255, 0.08);
+      --bezel: #27272A;
+
+      --bg: #09090B;
+      --surface: #131317;
+      --surface-2: #1D1D23;
+      --border: #272730;
+      --text: #F4F4F5;
+      --text-muted: #A1A1AA;
+      --accent: #10B981;
+      --accent-hover: #059669;
+      --accent-soft: rgba(16, 185, 129, 0.16);
+      --accent-contrast: #032616;
+      --success: #34D399;
+      --success-soft: rgba(52, 211, 153, 0.16);
+      --warning: #FBBF24;
+      --warning-soft: rgba(251, 191, 36, 0.15);
+      --danger: #F87171;
+      --danger-soft: rgba(248, 113, 113, 0.16);
+      --info: #38BDF8;
+      --info-soft: rgba(56, 189, 248, 0.15);
+      --purple: #A78BFA;
+      --purple-soft: rgba(167, 139, 250, 0.16);
+      --nav-bg: rgba(19, 19, 23, 0.92);
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.45);
+      --shadow-md: 0 10px 28px -6px rgba(16, 185, 129, 0.22);
+      --shadow-fab: 0 10px 22px -4px rgba(16, 185, 129, 0.34);
+    }
+
+    [data-theme="ocean-navy"] {
+      --outer-bg: #070E1A;
+      --outer-text: #CBD5E1;
+      --outer-card: rgba(15, 27, 46, 0.92);
+      --outer-border: rgba(56, 189, 248, 0.15);
+      --bezel: #1E293B;
+
+      --bg: #0B1220;
+      --surface: #131D31;
+      --surface-2: #1B2842;
+      --border: #253758;
+      --text: #F1F5F9;
+      --text-muted: #94A3B8;
+      --accent: #38BDF8;
+      --accent-hover: #0EA5E9;
+      --accent-soft: rgba(56, 189, 248, 0.16);
+      --accent-contrast: #06253A;
+      --success: #34D399;
+      --success-soft: rgba(52, 211, 153, 0.15);
+      --warning: #FBBF24;
+      --warning-soft: rgba(251, 191, 36, 0.15);
+      --danger: #FB7185;
+      --danger-soft: rgba(251, 113, 133, 0.15);
+      --info: #60A5FA;
+      --info-soft: rgba(96, 165, 250, 0.16);
+      --purple: #C084FC;
+      --purple-soft: rgba(192, 132, 252, 0.16);
+      --nav-bg: rgba(19, 29, 49, 0.92);
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.4);
+      --shadow-md: 0 10px 28px -6px rgba(56, 189, 248, 0.22);
+      --shadow-fab: 0 10px 22px -4px rgba(56, 189, 248, 0.34);
+    }
+
+    [data-theme="titanium-amber"] {
+      --outer-bg: #E6E3DD;
+      --outer-text: #292524;
+      --outer-card: rgba(255, 253, 250, 0.92);
+      --outer-border: rgba(28, 25, 23, 0.09);
+      --bezel: #1C1917;
+
+      --bg: #F5F2EC;
+      --surface: #FFFFFF;
+      --surface-2: #ECE7DF;
+      --border: #DFD8CC;
+      --text: #1C1917;
+      --text-muted: #57534E;
+      --accent: #B45309;
+      --accent-hover: #92400E;
+      --accent-soft: #FFEDD5;
+      --accent-contrast: #FFFFFF;
+      --success: #166534;
+      --success-soft: #DCFCE7;
+      --warning: #92400E;
+      --warning-soft: #FEF3C7;
+      --danger: #B91C1C;
+      --danger-soft: #FEE2E2;
+      --info: #0369A1;
+      --info-soft: #E0F2FE;
+      --purple: #6D28D9;
+      --purple-soft: #EDE9FE;
+      --nav-bg: rgba(255, 255, 255, 0.92);
+      --shadow-md: 0 10px 26px -6px rgba(180, 83, 9, 0.28);
+      --shadow-fab: 0 10px 22px -4px rgba(180, 83, 9, 0.38);
+    }
+
+    [data-theme="crimson-sport"] {
+      --outer-bg: #0D0B0C;
+      --outer-text: #D6D3D1;
+      --outer-card: rgba(24, 21, 22, 0.92);
+      --outer-border: rgba(239, 68, 68, 0.16);
+      --bezel: #292524;
+
+      --bg: #111011;
+      --surface: #1A1819;
+      --surface-2: #252224;
+      --border: #342F32;
+      --text: #FAF9F9;
+      --text-muted: #A8A29E;
+      --accent: #EF4444;
+      --accent-hover: #DC2626;
+      --accent-soft: rgba(239, 68, 68, 0.16);
+      --accent-contrast: #FFFFFF;
+      --success: #22C55E;
+      --success-soft: rgba(34, 197, 94, 0.15);
+      --warning: #F59E0B;
+      --warning-soft: rgba(245, 158, 11, 0.15);
+      --danger: #F87171;
+      --danger-soft: rgba(248, 113, 113, 0.16);
+      --info: #38BDF8;
+      --info-soft: rgba(56, 189, 248, 0.15);
+      --purple: #A78BFA;
+      --purple-soft: rgba(167, 139, 250, 0.15);
+      --nav-bg: rgba(26, 24, 25, 0.92);
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.45);
+      --shadow-md: 0 10px 28px -6px rgba(239, 68, 68, 0.28);
+      --shadow-fab: 0 10px 22px -4px rgba(239, 68, 68, 0.4);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    button, a, [role="button"], select, input[type="checkbox"] {
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--outer-bg);
+      color: var(--text);
+      transition: background-color 0.25s ease, color 0.25s ease;
+      margin: 0;
+      min-height: 100vh;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .app-surface {
+      background-color: var(--surface);
+      border-color: var(--border);
+      box-shadow: var(--shadow-sm);
+      transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+    }
+
+    .app-surface-2 {
+      background-color: var(--surface-2);
+      border-color: var(--border);
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .text-muted { color: var(--text-muted); }
+    .text-accent { color: var(--accent); }
+    .bg-accent { background-color: var(--accent); color: var(--accent-contrast); }
+    .bg-accent-soft { background-color: var(--accent-soft); color: var(--accent); }
+    .border-app { border-color: var(--border); }
+
+    /* Authentic TR License Plate Chip */
+    .tr-plate {
+      display: inline-flex;
+      align-items: center;
+      border-radius: 5px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      line-height: 1;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.06);
+    }
+    .tr-plate-strip {
+      background: #1D4ED8;
+      color: #FFFFFF;
+      font-size: 8px;
+      font-weight: 800;
+      padding: 4px 3.5px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      align-self: stretch;
+      letter-spacing: 0;
+    }
+    .tr-plate-code {
+      padding: 3.5px 7px;
+      font-size: 12px;
+    }
+
+    /* Stage & Phone Frame */
+    .stage-wrapper {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 3rem;
+      padding: 0;
+    }
+
+    .phone-frame {
+      width: 100%;
+      height: 100vh;
+      height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+      background-color: var(--bg);
+    }
+
+    .desktop-panel { display: none; }
+    .status-bar { display: none; }
+    .gesture-bar { display: none; }
+
+    @media (min-width: 768px) {
+      .stage-wrapper { padding: 1.5rem; }
+
+      .phone-frame {
+        width: 404px;
+        height: 836px;
+        max-height: calc(100vh - 3rem);
+        border-radius: 34px;
+        border: 10px solid var(--bezel);
+        box-shadow: 0 32px 80px rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(255,255,255,0.09) inset;
+      }
+
+      .status-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 10px 24px 6px;
+        font-size: 12px;
+        font-weight: 700;
+        color: var(--text);
+        background-color: var(--surface);
+        position: relative;
+        z-index: 20;
+        flex-shrink: 0;
+      }
+
+      .camera-punch {
+        position: absolute;
+        left: 50%;
+        top: 10px;
+        transform: translateX(-50%);
+        width: 12px;
+        height: 12px;
+        border-radius: 9999px;
+        background: #000;
+        box-shadow: 0 0 0 2px rgba(255,255,255,0.08);
+      }
+
+      .gesture-bar {
+        display: flex;
+        justify-content: center;
+        padding: 6px 0 8px;
+        background-color: var(--nav-bg);
+        flex-shrink: 0;
+      }
+
+      .gesture-pill {
+        width: 120px;
+        height: 4px;
+        border-radius: 9999px;
+        background-color: var(--text-muted);
+        opacity: 0.38;
+      }
+
+      .desktop-panel {
+        display: flex;
+        flex-direction: column;
+        width: 300px;
+        color: var(--outer-text);
+      }
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    .screen-scroll {
+      flex: 1;
+      overflow-y: auto;
+      overflow-x: hidden;
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: 28px;
+    }
+
+    .bottom-nav {
+      background-color: var(--nav-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-top: 1px solid var(--border);
+      padding-bottom: max(0.375rem, env(safe-area-inset-bottom));
+      flex-shrink: 0;
+      z-index: 30;
+    }
+
+    .app-header-safe {
+      padding-top: max(0.625rem, env(safe-area-inset-top));
+      background-color: var(--nav-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+
+    .fab-btn {
+      background: linear-gradient(135deg, var(--accent), var(--accent-hover));
+      color: var(--accent-contrast);
+      box-shadow: var(--shadow-fab);
+      transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), filter 0.16s ease;
+    }
+    .fab-btn:hover { filter: brightness(1.06); }
+    .fab-btn:active { transform: scale(0.92); }
+
+    .nav-item {
+      color: var(--text-muted);
+      transition: color 0.18s ease;
+    }
+    .nav-item .nav-pill {
+      transition: background-color 0.2s ease, transform 0.2s ease;
+    }
+    .nav-item.active {
+      color: var(--accent);
+    }
+    .nav-item.active .nav-pill {
+      background-color: var(--accent-soft);
+    }
+
+    .sheet-backdrop {
+      background: rgba(2, 6, 23, 0.56);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      transition: opacity 0.2s ease;
+    }
+
+    .sheet-panel {
+      background-color: var(--surface);
+      color: var(--text);
+      border-top-left-radius: 16px;
+      border-top-right-radius: 16px;
+      border: 1px solid var(--border);
+      border-bottom: none;
+      max-height: 92%;
+      display: flex;
+      flex-direction: column;
+      animation: slideUp 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(100%); opacity: 0.7; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .view-animate {
+      animation: fadeIn 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    input, select, textarea {
+      background-color: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 15px;
+      line-height: 1.45;
+      width: 100%;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+    }
+    input[aria-invalid="true"], select[aria-invalid="true"], textarea[aria-invalid="true"] {
+      border-color: var(--danger);
+      box-shadow: 0 0 0 3px var(--danger-soft);
+    }
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--accent);
+      background-color: var(--surface);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .toast-msg {
+      background-color: var(--text);
+      color: var(--bg);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25);
+      animation: toastPop 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes toastPop {
+      from { opacity: 0; transform: translate(-50%, 10px) scale(0.96); }
+      to { opacity: 1; transform: translate(-50%, 0) scale(1); }
+    }
+
+    /* Interactive Damage Map Zone Hover */
+    .car-zone {
+      cursor: pointer;
+      transition: opacity 0.15s ease, stroke-width 0.15s ease, filter 0.15s ease;
+    }
+    .car-zone:hover {
+      filter: brightness(0.95);
+    }
+
+    @keyframes scanLine {
+      0% { top: 8%; opacity: 0.9; }
+      50% { top: 88%; opacity: 1; }
+      100% { top: 8%; opacity: 0.9; }
+    }
+    .ocr-scan-line {
+      position: absolute;
+      left: 6%;
+      right: 6%;
+      height: 2px;
+      border-radius: 9999px;
+      background: linear-gradient(90deg, transparent, var(--accent), #fff, var(--accent), transparent);
+      box-shadow: 0 0 12px var(--accent);
+      animation: scanLine 1.6s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body data-theme="pure-light">
+  <div class="stage-wrapper">
+    <!-- Desktop Companion Panel (hidden on mobile) -->
+    <aside class="desktop-panel gap-4">
+      <div>
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold mb-3" style="background: var(--outer-card); border: 1px solid var(--outer-border); color: var(--accent);">
+          <i data-lucide="smartphone" class="w-3.5 h-3.5"></i>
+          Mobil Uygulama Önizleme
+        </div>
+        <h1 class="text-3xl font-extrabold tracking-tight leading-tight">OtoKütük</h1>
+        <p class="text-sm mt-2 leading-relaxed opacity-80">
+          Yakıt, periyodik bakım, arıza/tamir, değişen parça ve kaza kayıtları için hızlı ve odaklı araç takip deneyimi.
+        </p>
+      </div>
+
+      <!-- Live Vehicle Quick Card -->
+      <div id="desktop-vehicle-summary" class="rounded-lg p-4 space-y-2" style="background: var(--outer-card); border: 1px solid var(--outer-border);"></div>
+
+      <!-- Theme Switcher -->
+      <div class="rounded-lg p-4" style="background: var(--outer-card); border: 1px solid var(--outer-border);">
+        <div class="text-[11px] font-bold uppercase tracking-wider opacity-60 mb-2.5">Hazır Temalar</div>
+        <div id="desktop-theme-list" class="flex flex-col gap-1.5"></div>
+      </div>
+
+      <div class="rounded-lg p-3.5 text-xs leading-relaxed opacity-80" style="background: var(--outer-card); border: 1px solid var(--outer-border);">
+        <div class="font-bold mb-1 opacity-100 flex items-center gap-1.5">
+          <i data-lucide="sparkles" class="w-3.5 h-3.5" style="color: var(--accent);"></i>
+          İpucu
+        </div>
+        Kayıtlara dokunarak detayları inceleyip düzenleyebilir; <strong>Araç → Hasar</strong> sekmesinde araç panellerine tıklayarak bölgesel hasar durumunu kontrol edebilirsiniz.
+      </div>
+    </aside>
+
+    <!-- Android Phone Frame -->
+    <div class="phone-frame" id="phone-frame">
+      <!-- Android Status Bar (visible on desktop frame) -->
+      <div class="status-bar">
+        <span id="status-clock" class="tabular-nums">18:56</span>
+        <div class="camera-punch"></div>
+        <div class="flex items-center gap-1.5">
+          <i data-lucide="signal" class="w-3.5 h-3.5"></i>
+          <i data-lucide="wifi" class="w-3.5 h-3.5"></i>
+          <span class="text-[11px] font-bold tabular-nums">94%</span>
+        </div>
+      </div>
+
+      <!-- Sticky Top App Header -->
+      <header class="app-header-safe border-b border-app px-3.5 pb-2.5 flex items-center justify-between gap-2 shrink-0 z-20">
+        <button id="vehicle-picker-btn" type="button" aria-label="Araç seç veya yönet" class="flex items-center gap-2.5 min-w-0 min-h-[44px] text-left group rounded-lg pr-2 hover:opacity-90 transition">
+          <div class="min-w-0">
+            <div class="flex items-center gap-1.5">
+              <div class="tr-plate">
+                <span class="tr-plate-strip">TR</span>
+                <span id="header-plate" class="tr-plate-code tabular-nums">34 ABC 742</span>
+              </div>
+              <i data-lucide="chevron-down" aria-hidden="true" class="w-4 h-4 text-muted shrink-0"></i>
+            </div>
+            <div id="header-model" class="text-xs text-muted font-medium truncate mt-1">VW Golf 1.5 eTSI Life • 2022</div>
+          </div>
+        </button>
+
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button id="quick-odo-btn" type="button" aria-label="Kilometreyi hızlı güncelle" title="KM Güncelle" class="h-10 px-2.5 rounded-lg app-surface-2 flex items-center gap-1.5 border border-app hover:opacity-90 text-xs font-bold tabular-nums">
+            <i data-lucide="gauge" aria-hidden="true" class="w-3.5 h-3.5 text-accent"></i>
+            <span id="header-odo">68.420</span>
+          </button>
+          <button id="alerts-btn" type="button" aria-label="Araç hatırlatmalarını görüntüle" title="Hatırlatmalar" class="relative w-10 h-10 rounded-lg app-surface-2 flex items-center justify-center border border-app hover:opacity-90">
+            <i data-lucide="bell" aria-hidden="true" class="w-4 h-4"></i>
+            <span id="alert-dot" aria-hidden="true" class="absolute top-2 right-2.5 w-2 h-2 rounded-full ring-2" style="background: var(--danger); --tw-ring-color: var(--surface-2);"></span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Scrollable View Container -->
+      <main id="screen-content" class="screen-scroll no-scrollbar px-4 pt-3.5"></main>
+
+      <!-- Bottom Navigation Bar (Material 3 Pill Indicator) -->
+      <nav aria-label="Ana gezinme" class="bottom-nav px-2 pt-1.5 grid grid-cols-5 items-center relative">
+        <button type="button" data-nav="dashboard" aria-current="page" class="nav-item active min-h-[50px] flex flex-col items-center justify-center gap-0.5 py-1 rounded-lg">
+          <span class="nav-pill px-3.5 py-1 rounded-full flex items-center justify-center">
+            <i data-lucide="layout-dashboard" aria-hidden="true" class="w-[18px] h-[18px]"></i>
+          </span>
+          <span class="text-[11px] font-bold">Özet</span>
+        </button>
+        <button type="button" data-nav="records" class="nav-item min-h-[50px] flex flex-col items-center justify-center gap-0.5 py-1 rounded-lg">
+          <span class="nav-pill px-3.5 py-1 rounded-full flex items-center justify-center">
+            <i data-lucide="receipt-text" aria-hidden="true" class="w-[18px] h-[18px]"></i>
+          </span>
+          <span class="text-[11px] font-bold">Kayıtlar</span>
+        </button>
+        <div class="flex items-center justify-center">
+          <button type="button" id="fab-add-btn" aria-label="Yeni gider veya kayıt ekle" class="fab-btn -mt-6 w-14 h-14 rounded-lg flex items-center justify-center">
+            <i data-lucide="plus" aria-hidden="true" class="w-7 h-7 stroke-[2.5]"></i>
+          </button>
+        </div>
+        <button type="button" data-nav="vehicle" class="nav-item min-h-[50px] flex flex-col items-center justify-center gap-0.5 py-1 rounded-lg">
+          <span class="nav-pill px-3.5 py-1 rounded-full flex items-center justify-center">
+            <i data-lucide="wrench" aria-hidden="true" class="w-[18px] h-[18px]"></i>
+          </span>
+          <span class="text-[11px] font-bold">Araç</span>
+        </button>
+        <button type="button" data-nav="themes" class="nav-item min-h-[50px] flex flex-col items-center justify-center gap-0.5 py-1 rounded-lg">
+          <span class="nav-pill px-3.5 py-1 rounded-full flex items-center justify-center">
+            <i data-lucide="settings" aria-hidden="true" class="w-[18px] h-[18px]"></i>
+          </span>
+          <span class="text-[11px] font-bold">Ayarlar</span>
+        </button>
+      </nav>
+
+      <!-- Android Gesture Bar -->
+      <div class="gesture-bar">
+        <div class="gesture-pill"></div>
+      </div>
+
+      <!-- In-App Toast -->
+      <div id="toast-container" class="pointer-events-none fixed md:absolute bottom-24 left-1/2 -translate-x-1/2 z-[70] hidden">
+        <div id="toast-text" class="toast-msg px-4 py-2.5 rounded-full text-xs font-semibold whitespace-nowrap flex items-center gap-2"></div>
+      </div>
+
+      <!-- Dynamic Bottom Sheet / Modal Overlay -->
+      <div id="modal-root" class="hidden absolute inset-0 z-50 flex flex-col justify-end sheet-backdrop"></div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================
+    // THEME CATALOG (Synced Swatches)
+    // =========================================================
+    const THEMES = [
+      {
+        id: 'pure-light',
+        name: 'Saf Beyaz',
+        tag: 'Açık Tema',
+        desc: 'Günlük kullanım için ferah ve net arayüz.',
+        preview: { bg: '#F5F7FB', card: '#FFFFFF', text: '#0F172A', accent: '#1D4ED8' },
+        chartPalette: ['#1D4ED8', '#0369A1', '#B45309', '#6D28D9', '#B91C1C', '#047857']
+      },
+      {
+        id: 'midnight-carbon',
+        name: 'Gece Karbon',
+        tag: 'AMOLED Koyu',
+        desc: 'Düşük ışık ve OLED ekranlar için derin siyah.',
+        preview: { bg: '#09090B', card: '#131317', text: '#F4F4F5', accent: '#10B981' },
+        chartPalette: ['#10B981', '#38BDF8', '#FBBF24', '#A78BFA', '#F87171', '#34D399']
+      },
+      {
+        id: 'ocean-navy',
+        name: 'Çelik Lacivert',
+        tag: 'Koyu Tema',
+        desc: 'Gece sürüşlerinde göz yormayan lacivert ton.',
+        preview: { bg: '#0B1220', card: '#131D31', text: '#F1F5F9', accent: '#38BDF8' },
+        chartPalette: ['#38BDF8', '#60A5FA', '#FBBF24', '#C084FC', '#FB7185', '#34D399']
+      },
+      {
+        id: 'titanium-amber',
+        name: 'Titanyum Bakır',
+        tag: 'Açık Tema',
+        desc: 'Sıcak nötr zemin ve otomotiv bakır vurguları.',
+        preview: { bg: '#F5F2EC', card: '#FFFFFF', text: '#1C1917', accent: '#B45309' },
+        chartPalette: ['#B45309', '#0369A1', '#92400E', '#6D28D9', '#B91C1C', '#166534']
+      },
+      {
+        id: 'crimson-sport',
+        name: 'Kızıl Yarış',
+        tag: 'Koyu Tema',
+        desc: 'Koyu grafit yüzeyler üzerinde dinamik kırmızı.',
+        preview: { bg: '#111011', card: '#1A1819', text: '#FAF9F9', accent: '#EF4444' },
+        chartPalette: ['#EF4444', '#38BDF8', '#F59E0B', '#A78BFA', '#FB7185', '#22C55E']
+      }
+    ];
+
+    const CATEGORIES = {
+      fuel: { id: 'fuel', label: 'Yakıt', short: 'Yakıt', icon: 'fuel', colorVar: '--info', softVar: '--info-soft' },
+      maintenance: { id: 'maintenance', label: 'Bakım', short: 'Bakım', icon: 'calendar-check', colorVar: '--success', softVar: '--success-soft' },
+      repair: { id: 'repair', label: 'Tamir', short: 'Tamir', icon: 'wrench', colorVar: '--warning', softVar: '--warning-soft' },
+      fault: { id: 'fault', label: 'Arıza', short: 'Arıza', icon: 'triangle-alert', colorVar: '--danger', softVar: '--danger-soft' },
+      part: { id: 'part', label: 'Değişen Parça', short: 'Parça', icon: 'cog', colorVar: '--purple', softVar: '--purple-soft' },
+      accident: { id: 'accident', label: 'Kaza / Hasar', short: 'Kaza', icon: 'shield-alert', colorVar: '--danger', softVar: '--danger-soft' }
+    };
+
+    const DAMAGE_STATUSES = {
+      original:      { id: 'original',      label: 'Orijinal',     color: '#94A3B8', fill: 'var(--zone-orig, #CBD5E1)', text: '#64748B', rank: 0 },
+      'local-paint': { id: 'local-paint',   label: 'Lokal Boyalı', color: '#F97316', fill: '#F97316', text: '#EA580C', rank: 1 },
+      painted:       { id: 'painted',       label: 'Boyalı',       color: '#2563EB', fill: '#2563EB', text: '#2563EB', rank: 2 },
+      replaced:      { id: 'replaced',      label: 'Değişen',      color: '#EF4444', fill: '#EF4444', text: '#DC2626', rank: 3 }
+    };
+
+    const DAMAGE_ZONES = [
+      { id: 'front-bumper',       label: 'Ön Tampon' },
+      { id: 'hood',               label: 'Motor Kaputu' },
+      { id: 'roof',               label: 'Tavan' },
+      { id: 'trunk',              label: 'Bagaj Kapağı' },
+      { id: 'rear-bumper',        label: 'Arka Tampon' },
+      { id: 'left-front-fender',  label: 'Sol Ön Çamurluk' },
+      { id: 'left-front-door',    label: 'Sol Ön Kapı' },
+      { id: 'left-rear-door',     label: 'Sol Arka Kapı' },
+      { id: 'left-rear-fender',   label: 'Sol Arka Çamurluk' },
+      { id: 'right-front-fender', label: 'Sağ Ön Çamurluk' },
+      { id: 'right-front-door',   label: 'Sağ Ön Kapı' },
+      { id: 'right-rear-door',    label: 'Sağ Arka Kapı' },
+      { id: 'right-rear-fender',  label: 'Sağ Arka Çamurluk' }
+    ];
+
+    function normalizeZoneId(zid) {
+      const alias = {
+        'left-front': 'left-front-fender',
+        'right-front': 'right-front-fender',
+        'left-rear': 'left-rear-fender',
+        'right-rear': 'right-rear-fender',
+        'left-doors': 'left-front-door',
+        'right-doors': 'right-front-door'
+      };
+      return alias[zid] || zid;
+    }
+
+    function getAccidentZoneStatuses(rec) {
+      const out = {};
+      if (rec?.extra?.zoneStatuses && typeof rec.extra.zoneStatuses === 'object') {
+        Object.entries(rec.extra.zoneStatuses).forEach(([k, v]) => {
+          const nk = normalizeZoneId(k);
+          if (DAMAGE_STATUSES[v] && v !== 'original') out[nk] = v;
+        });
+      }
+      if (Array.isArray(rec?.extra?.zones)) {
+        rec.extra.zones.forEach(k => {
+          const nk = normalizeZoneId(k);
+          if (!out[nk]) out[nk] = 'painted';
+        });
+      }
+      return out;
+    }
+
+    function getVehicleZoneStatusMap(accidents) {
+      const map = {};
+      accidents.forEach(a => {
+        const zs = getAccidentZoneStatuses(a);
+        Object.entries(zs).forEach(([zid, status]) => {
+          const cur = map[zid];
+          if (!cur || DAMAGE_STATUSES[status].rank > DAMAGE_STATUSES[cur].rank) {
+            map[zid] = status;
+          }
+        });
+      });
+      return map;
+    }
+
+    function buildExpertiseLegendHtml() {
+      return `
+        <div class="flex flex-wrap items-center justify-center gap-x-3 gap-y-1.5 text-[11px] font-bold">
+          ${Object.values(DAMAGE_STATUSES).map(st => `
+            <span class="inline-flex items-center gap-1.5">
+              <span class="w-3.5 h-3.5 rounded-[4px] shrink-0" style="background: ${st.color};"></span>
+              <span style="color: ${st.id === 'original' ? 'var(--text-muted)' : st.color};">${st.label}</span>
+            </span>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function buildExpertiseMapSvg(zoneStatusMap = {}, selectedZone = null, prefix = 'veh') {
+      const fillFor = (id) => {
+        const st = zoneStatusMap[id];
+        return st && DAMAGE_STATUSES[st] ? DAMAGE_STATUSES[st].color : 'var(--surface-2)';
+      };
+      const strokeFor = (id) => selectedZone === id ? 'var(--text)' : 'var(--border)';
+      const strokeW = (id) => selectedZone === id ? '2.6' : '1.4';
+      const titleFor = (id) => {
+        const z = DAMAGE_ZONES.find(x => x.id === id);
+        const st = zoneStatusMap[id] || 'original';
+        return `${z ? z.label : id}: ${DAMAGE_STATUSES[st].label}`;
+      };
+
+      const pAttr = (id) => `data-${prefix}-zone="${id}" class="car-zone" fill="${fillFor(id)}" stroke="${strokeFor(id)}" stroke-width="${strokeW(id)}" role="button" tabindex="0" aria-label="${titleFor(id)}"`;
+
+      return `
+        <svg viewBox="0 0 320 400" class="w-full max-w-[265px] h-auto mx-auto select-none" aria-label="Etkileşimli araç ekspertiz şeması">
+          <!-- Front Bumper (Top Center) -->
+          <g>
+            <rect x="128" y="8" width="22" height="10" rx="4" fill="var(--border)" />
+            <rect x="170" y="8" width="22" height="10" rx="4" fill="var(--border)" />
+            <path ${pAttr('front-bumper')} d="M120 22 Q160 14 200 22 L202 42 Q160 46 118 42 Z">
+              <title>${titleFor('front-bumper')}</title>
+            </path>
+            <!-- Headlights -->
+            <path d="M124 27 Q132 23 144 29 L142 36 L124 36 Z" fill="var(--surface)" opacity="0.95" pointer-events="none" />
+            <path d="M196 27 Q188 23 176 29 L178 36 L196 36 Z" fill="var(--surface)" opacity="0.95" pointer-events="none" />
+          </g>
+
+          <!-- Center Body Outline (Soft Backdrop) -->
+          <path d="M116 62 Q160 46 204 62 Q212 120 202 185 Q196 235 202 285 Q210 318 206 340 Q160 356 114 340 Q110 318 118 285 Q124 235 118 185 Q108 120 116 62 Z" fill="var(--bg)" stroke="var(--border)" stroke-width="1.2" opacity="0.65" pointer-events="none" />
+
+          <!-- Hood (Motor Kaputu) -->
+          <path ${pAttr('hood')} d="M121 63 Q160 51 199 63 L204 128 Q160 118 116 128 Z">
+            <title>${titleFor('hood')}</title>
+          </path>
+
+          <!-- Windshield -->
+          <path d="M118 134 Q160 124 202 134 L193 200 Q160 198 127 200 Z" fill="var(--surface)" stroke="var(--border)" stroke-width="1.2" pointer-events="none" />
+
+          <!-- Roof (Tavan) -->
+          <rect ${pAttr('roof')} x="128" y="204" width="64" height="58" rx="4">
+            <title>${titleFor('roof')}</title>
+          </rect>
+
+          <!-- Rear Glass -->
+          <path d="M127 266 L193 266 L199 306 Q160 318 121 306 Z" fill="var(--surface)" stroke="var(--border)" stroke-width="1.2" pointer-events="none" />
+
+          <!-- Trunk (Bagaj Kapağı) -->
+          <path ${pAttr('trunk')} d="M121 312 Q160 323 199 312 L203 335 Q160 349 117 335 Z">
+            <title>${titleFor('trunk')}</title>
+          </path>
+
+          <!-- Rear Bumper (Bottom Center) -->
+          <g>
+            <path ${pAttr('rear-bumper')} d="M118 358 Q160 364 202 358 L200 378 Q160 384 120 378 Z">
+              <title>${titleFor('rear-bumper')}</title>
+            </path>
+            <!-- Taillights -->
+            <rect x="124" y="364" width="18" height="9" rx="4" fill="var(--surface)" opacity="0.95" pointer-events="none" />
+            <rect x="178" y="364" width="18" height="9" rx="4" fill="var(--surface)" opacity="0.95" pointer-events="none" />
+            <rect x="128" y="382" width="22" height="10" rx="4" fill="var(--border)" />
+            <rect x="170" y="382" width="22" height="10" rx="4" fill="var(--border)" />
+          </g>
+
+          <!-- ==================== LEFT SIDE PROFILE ==================== -->
+          <!-- Soft Side Silhouette -->
+          <path d="M40 58 L72 60 L108 165 L110 250 L96 318 L70 338 L40 338 L40 288 Q58 288 58 268 Q58 248 40 248 L40 132 Q58 132 58 110 Q58 88 40 88 Z" fill="var(--bg)" stroke="var(--border)" stroke-width="1" opacity="0.55" pointer-events="none" />
+          <!-- Left Front Fender (Sol Ön Çamurluk) -->
+          <path ${pAttr('left-front-fender')} d="M44 59 L69 61 L82 104 Q72 114 66 124 Q65 92 44 86 Z">
+            <title>${titleFor('left-front-fender')}</title>
+          </path>
+          <!-- Left Front Door (Sol Ön Kapı) -->
+          <path ${pAttr('left-front-door')} d="M44 132 Q62 126 70 118 L104 176 L105 198 L44 190 Z">
+            <title>${titleFor('left-front-door')}</title>
+          </path>
+          <path d="M84 152 L101 180 L101 193 L84 189 Z" fill="var(--surface)" stroke="var(--border)" stroke-width="0.9" pointer-events="none" />
+          <!-- Left Rear Door (Sol Arka Kapı) -->
+          <path ${pAttr('left-rear-door')} d="M44 194 L105 202 L104 268 L62 246 Q54 240 44 242 Z">
+            <title>${titleFor('left-rear-door')}</title>
+          </path>
+          <path d="M83 206 L100 208 L100 262 L83 254 Z" fill="var(--surface)" stroke="var(--border)" stroke-width="0.9" pointer-events="none" />
+          <!-- Left Rear Fender (Sol Arka Çamurluk) -->
+          <path ${pAttr('left-rear-fender')} d="M44 294 Q63 292 70 278 L70 332 L44 332 Z">
+            <title>${titleFor('left-rear-fender')}</title>
+          </path>
+          <!-- Left Wheels -->
+          <circle cx="42" cy="110" r="19" fill="var(--border)" stroke="var(--bg)" stroke-width="3" pointer-events="none" />
+          <circle cx="42" cy="268" r="19" fill="var(--border)" stroke="var(--bg)" stroke-width="3" pointer-events="none" />
+          <text x="64" y="50" text-anchor="middle" font-size="9" font-weight="800" fill="var(--text-muted)">SOL</text>
+
+          <!-- ==================== RIGHT SIDE PROFILE ==================== -->
+          <!-- Soft Side Silhouette -->
+          <path d="M280 58 L248 60 L212 165 L210 250 L224 318 L250 338 L280 338 L280 288 Q262 288 262 268 Q262 248 280 248 L280 132 Q262 132 262 110 Q262 88 280 88 Z" fill="var(--bg)" stroke="var(--border)" stroke-width="1" opacity="0.55" pointer-events="none" />
+          <!-- Right Front Fender (Sağ Ön Çamurluk) -->
+          <path ${pAttr('right-front-fender')} d="M276 59 L251 61 L238 104 Q248 114 254 124 Q255 92 276 86 Z">
+            <title>${titleFor('right-front-fender')}</title>
+          </path>
+          <!-- Right Front Door (Sağ Ön Kapı) -->
+          <path ${pAttr('right-front-door')} d="M276 132 Q258 126 250 118 L216 176 L215 198 L276 190 Z">
+            <title>${titleFor('right-front-door')}</title>
+          </path>
+          <path d="M236 152 L219 180 L219 193 L236 189 Z" fill="var(--surface)" stroke="var(--border)" stroke-width="0.9" pointer-events="none" />
+          <!-- Right Rear Door (Sağ Arka Kapı) -->
+          <path ${pAttr('right-rear-door')} d="M276 194 L215 202 L216 268 L258 246 Q266 240 276 242 Z">
+            <title>${titleFor('right-rear-door')}</title>
+          </path>
+          <path d="M237 206 L220 208 L220 262 L237 254 Z" fill="var(--surface)" stroke="var(--border)" stroke-width="0.9" pointer-events="none" />
+          <!-- Right Rear Fender (Sağ Arka Çamurluk) -->
+          <path ${pAttr('right-rear-fender')} d="M276 294 Q257 292 250 278 L250 332 L276 332 Z">
+            <title>${titleFor('right-rear-fender')}</title>
+          </path>
+          <!-- Right Wheels -->
+          <circle cx="278" cy="110" r="19" fill="var(--border)" stroke="var(--bg)" stroke-width="3" pointer-events="none" />
+          <circle cx="278" cy="268" r="19" fill="var(--border)" stroke="var(--bg)" stroke-width="3" pointer-events="none" />
+          <text x="256" y="50" text-anchor="middle" font-size="9" font-weight="800" fill="var(--text-muted)">SAĞ</text>
+        </svg>
+      `;
+    }
+
+    const TODAY_ISO = '2026-12-18';
+
+    // =========================================================
+    // DEFAULT DEMO DATA
+    // =========================================================
+    function getDefaultState() {
+      return {
+        theme: 'pure-light',
+        activeView: 'dashboard',
+        dashboardPeriod: 'month', // 'month' | '3m' | 'all'
+        vehicleSubTab: 'overview',
+        selectedDamageZone: null,
+        recordFilter: 'all',
+        recordSort: 'date_desc', // 'date_desc' | 'amount_desc' | 'amount_asc'
+        recordSearch: '',
+        activeVehicleId: 'v1',
+        prefs: {
+          currency: '₺',
+          distanceUnit: 'km',
+          fuelUnit: 'L/100km',
+          notifications: true
+        },
+        vehicles: [
+          {
+            id: 'v1',
+            plate: '34 ABC 742',
+            brand: 'Volkswagen',
+            model: 'Golf 1.5 eTSI Life',
+            year: 2022,
+            fuelType: 'Benzin (Hibrit)',
+            odometer: 68420,
+            nextServiceKm: 70000,
+            insuranceDate: '2027-01-14',
+            inspectionDate: '2027-04-22',
+            vin: 'WVWZZZCDZNW104829'
+          },
+          {
+            id: 'v2',
+            plate: '06 KLM 189',
+            brand: 'Renault',
+            model: 'Megane 1.3 TCe Icon',
+            year: 2021,
+            fuelType: 'Benzin',
+            odometer: 94150,
+            nextServiceKm: 100000,
+            insuranceDate: '2027-03-08',
+            inspectionDate: '2027-02-10',
+            vin: 'VF1RFB00X66492011'
+          }
+        ],
+        records: [
+          {
+            id: 'r1', vehicleId: 'v1', category: 'fuel', title: 'Opet UltraForce 95', date: '2026-12-14', odometer: 68420, amount: 2156,
+            place: 'Opet Çekmeköy', notes: 'Tam depo alındı.',
+            extra: { liters: 44.0, unitPrice: 49.0, fullTank: true, location: { label: 'Çekmeköy, İstanbul', lat: 41.0332, lng: 29.1741 } }
+          },
+          {
+            id: 'r2', vehicleId: 'v1', category: 'part', title: 'Ön Fren Balatası Seti', date: '2026-12-06', odometer: 67980, amount: 4650,
+            place: 'Bostancı Bosch Car Service', notes: 'Aşınma sensörü ile birlikte değiştirildi.',
+            extra: { partName: 'Ön Fren Balatası (Takım)', partBrand: 'Bosch OEM', qty: 1, labor: 1200, warrantyMonths: 12 }
+          },
+          {
+            id: 'r3', vehicleId: 'v1', category: 'fuel', title: 'Shell V-Power Kurşunsuz', date: '2026-11-28', odometer: 67710, amount: 2035,
+            place: 'Shell Ümraniye', notes: 'Şehir içi + TEM karma tüketim.',
+            extra: { liters: 42.4, unitPrice: 48.0, fullTank: true }
+          },
+          {
+            id: 'r4', vehicleId: 'v1', category: 'fault', title: 'Lastik Basınç Sensörü Arızası', date: '2026-11-18', odometer: 67320, amount: 1850,
+            place: 'Özkan Oto Elektrik', notes: 'Sol arka TPMS sensörü pil bittiği için yenilendi, arıza kodu silindi.',
+            extra: { symptom: 'Sarı lastik ikazı sönmüyor', action: 'Sensör değişimi ve OBD kalibrasyon', status: 'Tamamlandı' }
+          },
+          {
+            id: 'r5', vehicleId: 'v1', category: 'maintenance', title: '60.000 km Periyodik Bakım', date: '2026-10-05', odometer: 60120, amount: 11400,
+            place: 'Doğuş Oto Yetkili Servis', notes: 'Motor yağı (0W-20), yağ/hava/polen/yakıt filtreleri ve genel kontrol.',
+            extra: { serviceType: 'Periyodik Bakım', nextKm: 70000 }
+          },
+          {
+            id: 'r6', vehicleId: 'v1', category: 'accident', title: 'Arka Tampon Sürtme Hasarı', date: '2026-08-21', odometer: 58300, amount: 7200,
+            place: 'Aksan Kaporta & Boya', notes: 'Otopark çıkışında hafif temas. Mini onarım/lokal boya yapıldı.',
+            extra: { faultRatio: 'Karşı Taraf %100', insurance: 'Kasko (Hasarsızlık Korundu)', zones: ['rear-bumper', 'right-rear-fender'], zoneStatuses: { 'rear-bumper': 'local-paint', 'right-rear-fender': 'painted' }, reportNo: 'TR-2026-44182' }
+          },
+          {
+            id: 'r7', vehicleId: 'v1', category: 'part', title: 'Start-Stop Akü Değişimi', date: '2026-07-11', odometer: 56840, amount: 6400,
+            place: 'Mutlu Akü Yetkili Bayi', notes: 'EFB 70Ah akü takıldı, araç beynine tanıtıldı.',
+            extra: { partName: 'EFB 70Ah Start-Stop Akü', partBrand: 'Varta / OEM', qty: 1, labor: 400, warrantyMonths: 24 }
+          },
+          {
+            id: 'r8', vehicleId: 'v1', category: 'repair', title: 'Klima Gazı & Dezenfeksiyon', date: '2026-06-15', odometer: 55100, amount: 2300,
+            place: 'Anadolu Oto Klima', notes: 'R1234yf gaz dolumu ve kaçak testi yapıldı.',
+            extra: { symptom: 'Soğutma performansı düştü', action: 'Vakumlama + gaz dolumu', status: 'Tamamlandı' }
+          },
+          {
+            id: 'r9', vehicleId: 'v2', category: 'fuel', title: 'Petrol Ofisi V/Max 95', date: '2026-12-10', odometer: 94150, amount: 2205,
+            place: 'PO Çankaya', notes: 'Ankara şehir içi.',
+            extra: { liters: 45.0, unitPrice: 49.0, fullTank: true }
+          },
+          {
+            id: 'r10', vehicleId: 'v2', category: 'maintenance', title: 'Triger Seti & Devirdaim', date: '2026-10-18', odometer: 91200, amount: 16800,
+            place: 'Şaşmaz Oto Teknik', notes: 'Ağır bakım kapsamında V kayışı dahil yenilendi.',
+            extra: { serviceType: 'Ağır Bakım', nextKm: 100000 }
+          }
+        ]
+      };
+    }
+
+    const STORAGE_KEY = 'otokutuk_app_state_v1';
+    let state = loadState();
+    let activeTrendChart = null;
+    let activeDoughnut = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('otokayit_app_state_v2') || localStorage.getItem('otokayit_app_state_v1');
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed.vehicles && parsed.records) {
+            return {
+              ...getDefaultState(),
+              ...parsed,
+              prefs: { ...getDefaultState().prefs, ...(parsed.prefs || {}) }
+            };
+          }
+        }
+      } catch (e) {}
+      return getDefaultState();
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    // =========================================================
+    // HELPERS
+    // =========================================================
+    function formatMoney(n) {
+      const val = Number(n) || 0;
+      return `${state.prefs.currency}${val.toLocaleString('tr-TR', { maximumFractionDigits: 0 })}`;
+    }
+
+    function formatNumber(n, dec = 0) {
+      return (Number(n) || 0).toLocaleString('tr-TR', { minimumFractionDigits: dec, maximumFractionDigits: dec });
+    }
+
+    function formatDateTR(iso) {
+      if (!iso) return '-';
+      const parts = iso.split('-');
+      if (parts.length !== 3) return iso;
+      const months = ['Oca', 'Şub', 'Mar', 'Nis', 'May', 'Haz', 'Tem', 'Ağu', 'Eyl', 'Eki', 'Kas', 'Ara'];
+      return `${parseInt(parts[2], 10)} ${months[parseInt(parts[1], 10) - 1] || ''} ${parts[0]}`;
+    }
+
+    function monthShortLabel(ym) {
+      const parts = ym.split('-');
+      const months = ['Oca', 'Şub', 'Mar', 'Nis', 'May', 'Haz', 'Tem', 'Ağu', 'Eyl', 'Eki', 'Kas', 'Ara'];
+      return months[parseInt(parts[1], 10) - 1] || ym;
+    }
+
+    function monthGroupLabel(iso) {
+      if (!iso) return 'Diğer';
+      const parts = iso.split('-');
+      if (parts.length !== 3) return 'Diğer';
+      const months = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
+      return `${months[parseInt(parts[1], 10) - 1] || ''} ${parts[0]}`;
+    }
+
+    function daysUntil(iso) {
+      if (!iso) return 999;
+      const now = new Date(TODAY_ISO + 'T12:00:00');
+      const target = new Date(iso + 'T12:00:00');
+      return Math.ceil((target - now) / (1000 * 60 * 60 * 24));
+    }
+
+    function monthsElapsed(iso) {
+      if (!iso) return 0;
+      const now = new Date(TODAY_ISO + 'T12:00:00');
+      const start = new Date(iso + 'T12:00:00');
+      return (now.getFullYear() - start.getFullYear()) * 12 + (now.getMonth() - start.getMonth());
+    }
+
+    function getActiveVehicle() {
+      return state.vehicles.find(v => v.id === state.activeVehicleId) || state.vehicles[0];
+    }
+
+    function getVehicleRecords(vehicleId) {
+      return state.records
+        .filter(r => r.vehicleId === vehicleId)
+        .sort((a, b) => (b.date || '').localeCompare(a.date || '') || (b.odometer || 0) - (a.odometer || 0));
+    }
+
+    function getCatMeta(catId) {
+      return CATEGORIES[catId] || CATEGORIES.repair;
+    }
+
+    function getThemeObj(themeId) {
+      return THEMES.find(t => t.id === themeId) || THEMES[0];
+    }
+
+    function cssVar(name) {
+      return getComputedStyle(document.body).getPropertyValue(name).trim();
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    let toastTimer = null;
+    function showToast(message, icon = 'check-circle-2') {
+      const box = document.getElementById('toast-container');
+      const txt = document.getElementById('toast-text');
+      txt.innerHTML = `<i data-lucide="${icon}" class="w-4 h-4"></i><span>${escapeHtml(message)}</span>`;
+      box.classList.remove('hidden');
+      if (window.lucide) lucide.createIcons();
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => box.classList.add('hidden'), 2400);
+    }
+
+    // =========================================================
+    // THEME APPLICATION & DESKTOP PANEL
+    // =========================================================
+    function applyTheme(themeId, notify = false) {
+      const theme = getThemeObj(themeId);
+      state.theme = theme.id;
+      document.body.setAttribute('data-theme', theme.id);
+      saveState();
+      renderDesktopSide();
+      if (state.activeView === 'dashboard' || state.activeView === 'themes' || state.activeView === 'vehicle') {
+        renderCurrentView();
+      }
+      if (notify) showToast(`${theme.name} teması uygulandı`, 'palette');
+    }
+
+    function renderDesktopSide() {
+      const v = getActiveVehicle();
+      const recs = getVehicleRecords(v.id);
+      const total = recs.reduce((s, r) => s + (Number(r.amount) || 0), 0);
+      const summaryEl = document.getElementById('desktop-vehicle-summary');
+      if (summaryEl) {
+        summaryEl.innerHTML = `
+          <div class="flex items-center justify-between">
+            <div class="tr-plate">
+              <span class="tr-plate-strip">TR</span>
+              <span class="tr-plate-code tabular-nums">${escapeHtml(v.plate)}</span>
+            </div>
+            <span class="text-[11px] font-bold opacity-65 tabular-nums">${formatNumber(v.odometer)} km</span>
+          </div>
+          <div class="text-sm font-bold pt-0.5">${escapeHtml(v.brand)} ${escapeHtml(v.model)}</div>
+          <div class="flex items-center justify-between text-xs pt-2 border-t" style="border-color: var(--outer-border);">
+            <span class="opacity-70">${recs.length} kayıt</span>
+            <span class="font-extrabold tabular-nums" style="color: var(--accent);">${formatMoney(total)}</span>
+          </div>
+        `;
+      }
+
+      const container = document.getElementById('desktop-theme-list');
+      if (!container) return;
+      container.innerHTML = THEMES.map(t => {
+        const active = state.theme === t.id;
+        return `
+          <button type="button" data-desktop-theme="${t.id}"
+            class="w-full flex items-center justify-between gap-2 px-3 py-2 rounded-lg text-left transition-all"
+            style="background: ${active ? t.preview.accent + '1E' : 'transparent'}; border: 1px solid ${active ? t.preview.accent : 'transparent'};">
+            <div class="flex items-center gap-2.5">
+              <span class="w-5 h-5 rounded-full shrink-0 border" style="background: ${t.preview.bg}; border-color: ${t.preview.accent}; box-shadow: inset 0 0 0 4px ${t.preview.accent};"></span>
+              <div>
+                <div class="text-xs font-bold leading-tight">${t.name}</div>
+                <div class="text-[11px] opacity-65">${t.tag}</div>
+              </div>
+            </div>
+            ${active ? `<i data-lucide="check" class="w-3.5 h-3.5" style="color: ${t.preview.accent};"></i>` : ''}
+          </button>
+        `;
+      }).join('');
+      container.querySelectorAll('[data-desktop-theme]').forEach(btn => {
+        btn.addEventListener('click', () => applyTheme(btn.dataset.desktopTheme, true));
+      });
+      if (window.lucide) lucide.createIcons();
+    }
+
+    // =========================================================
+    // HEADER & NAV
+    // =========================================================
+    function updateHeaderAndNav() {
+      const v = getActiveVehicle();
+      document.getElementById('header-plate').textContent = v.plate;
+      document.getElementById('header-model').textContent = `${v.brand} ${v.model} • ${v.year}`;
+      document.getElementById('header-odo').textContent = formatNumber(v.odometer);
+
+      const kmLeft = (v.nextServiceKm || 0) - (v.odometer || 0);
+      const insDays = daysUntil(v.insuranceDate);
+      const inspDays = daysUntil(v.inspectionDate);
+      const hasAlert = kmLeft <= 2500 || insDays <= 30 || inspDays <= 30;
+      document.getElementById('alert-dot').style.display = hasAlert ? 'block' : 'none';
+
+      document.querySelectorAll('[data-nav]').forEach(btn => {
+        const isActive = btn.dataset.nav === state.activeView;
+        btn.classList.toggle('active', isActive);
+        if (isActive) btn.setAttribute('aria-current', 'page');
+        else btn.removeAttribute('aria-current');
+      });
+
+      renderDesktopSide();
+    }
+
+    function navigate(view) {
+      state.activeView = view;
+      saveState();
+      updateHeaderAndNav();
+      renderCurrentView();
+      document.getElementById('screen-content').scrollTop = 0;
+    }
+
+    // =========================================================
+    // METRICS
+    // =========================================================
+    function filterByPeriod(recs, period) {
+      if (period === 'month') {
+        const prefix = TODAY_ISO.slice(0, 7);
+        return recs.filter(r => (r.date || '').startsWith(prefix));
+      }
+      if (period === '3m') {
+        return recs.filter(r => (r.date || '') >= '2026-10-01');
+      }
+      return recs;
+    }
+
+    function computeMetrics(vehicle, allRecs, period = 'month') {
+      const periodRecs = filterByPeriod(allRecs, period);
+      const periodTotal = periodRecs.reduce((s, r) => s + (Number(r.amount) || 0), 0);
+      const totalAll = allRecs.reduce((s, r) => s + (Number(r.amount) || 0), 0);
+
+      const fuelRecs = allRecs.filter(r => r.category === 'fuel').sort((a, b) => (a.odometer || 0) - (b.odometer || 0));
+      let avgFuel = 0;
+      if (fuelRecs.length >= 2) {
+        const dist = fuelRecs[fuelRecs.length - 1].odometer - fuelRecs[0].odometer;
+        const litersSum = fuelRecs.slice(1).reduce((s, r) => s + (Number(r.extra?.liters) || 0), 0);
+        if (dist > 0 && litersSum > 0) avgFuel = (litersSum / dist) * 100;
+      }
+
+      let costPerKm = 0;
+      const odoVals = allRecs.map(r => Number(r.odometer) || 0).filter(Boolean);
+      if (odoVals.length >= 2) {
+        const span = Math.max(...odoVals) - Math.min(...odoVals);
+        if (span > 0) costPerKm = totalAll / span;
+      }
+
+      const byCat = {};
+      Object.keys(CATEGORIES).forEach(k => { byCat[k] = 0; });
+      periodRecs.forEach(r => {
+        if (byCat[r.category] !== undefined) byCat[r.category] += Number(r.amount) || 0;
+      });
+
+      // Last 6 months series (Jul 2026 - Dec 2026)
+      const months6 = ['2026-07', '2026-08', '2026-09', '2026-10', '2026-11', '2026-12'];
+      const monthlyTrend = months6.map(ym => ({
+        ym,
+        label: monthShortLabel(ym),
+        total: allRecs.filter(r => (r.date || '').startsWith(ym)).reduce((s, r) => s + (Number(r.amount) || 0), 0)
+      }));
+
+      return { periodTotal, periodCount: periodRecs.length, totalAll, avgFuel, costPerKm, byCat, monthlyTrend };
+    }
+
+    // =========================================================
+    // VIEW RENDERING
+    // =========================================================
+    function destroyCharts() {
+      if (activeTrendChart) { activeTrendChart.destroy(); activeTrendChart = null; }
+      if (activeDoughnut) { activeDoughnut.destroy(); activeDoughnut = null; }
+    }
+
+    function renderCurrentView() {
+      destroyCharts();
+      updateHeaderAndNav();
+      const root = document.getElementById('screen-content');
+      if (state.activeView === 'dashboard') renderDashboard(root);
+      else if (state.activeView === 'records') renderRecords(root);
+      else if (state.activeView === 'vehicle') renderVehicle(root);
+      else if (state.activeView === 'themes') renderThemes(root);
+      if (window.lucide) lucide.createIcons();
+    }
+
+    // -------------------- DASHBOARD --------------------
+    function renderDashboard(root) {
+      const v = getActiveVehicle();
+      const recs = getVehicleRecords(v.id);
+      const m = computeMetrics(v, recs, state.dashboardPeriod);
+      const kmLeft = Math.max(0, (v.nextServiceKm || 0) - (v.odometer || 0));
+      const servicePct = Math.min(100, Math.max(6, Math.round((1 - kmLeft / 10000) * 100)));
+      const insDays = daysUntil(v.insuranceDate);
+      const recent = recs.slice(0, 3);
+
+      const periodLabel = state.dashboardPeriod === 'month'
+        ? 'Aralık 2026 Gideri'
+        : state.dashboardPeriod === '3m'
+          ? 'Son 3 Ay Gideri'
+          : 'Tüm Zamanlar Toplamı';
+
+      root.innerHTML = `
+        <div class="view-animate space-y-4">
+          <!-- Hero Summary Card -->
+          <div class="rounded-lg p-4 relative overflow-hidden" style="background: linear-gradient(140deg, var(--accent), var(--accent-hover)); color: var(--accent-contrast); box-shadow: var(--shadow-md);">
+            <div class="absolute -right-8 -top-10 w-36 h-36 rounded-full opacity-15 pointer-events-none" style="background: radial-gradient(circle, #fff 0%, transparent 70%);"></div>
+            <div class="flex items-center justify-between gap-2 relative">
+              <span class="text-[11px] font-bold uppercase tracking-wider opacity-85">${periodLabel}</span>
+              <!-- Period Segmented Switch -->
+              <div class="inline-flex p-0.5 rounded-lg text-[11px] font-bold" style="background: rgba(0,0,0,0.18);">
+                <button type="button" data-dash-period="month" class="px-2 py-1 rounded-lg transition ${state.dashboardPeriod === 'month' ? 'shadow-sm' : 'opacity-75'}" style="${state.dashboardPeriod === 'month' ? 'background: rgba(255,255,255,0.24);' : ''}">Bu Ay</button>
+                <button type="button" data-dash-period="3m" class="px-2 py-1 rounded-lg transition ${state.dashboardPeriod === '3m' ? 'shadow-sm' : 'opacity-75'}" style="${state.dashboardPeriod === '3m' ? 'background: rgba(255,255,255,0.24);' : ''}">3 Ay</button>
+                <button type="button" data-dash-period="all" class="px-2 py-1 rounded-lg transition ${state.dashboardPeriod === 'all' ? 'shadow-sm' : 'opacity-75'}" style="${state.dashboardPeriod === 'all' ? 'background: rgba(255,255,255,0.24);' : ''}">Tümü</button>
+              </div>
+            </div>
+
+            <div class="text-[30px] font-extrabold tracking-tight leading-none mt-2.5 tabular-nums relative">${formatMoney(m.periodTotal)}</div>
+
+            <div class="grid grid-cols-3 gap-2 mt-4 pt-3 border-t relative" style="border-color: rgba(255,255,255,0.22);">
+              <div>
+                <div class="text-[11px] opacity-80">Ort. Tüketim</div>
+                <div class="text-xs font-extrabold mt-0.5 tabular-nums">${m.avgFuel > 0 ? formatNumber(m.avgFuel, 1) + ' L/100' : 'Veri yok'}</div>
+              </div>
+              <div>
+                <div class="text-[11px] opacity-80">KM Maliyeti</div>
+                <div class="text-xs font-extrabold mt-0.5 tabular-nums">${m.costPerKm > 0 ? state.prefs.currency + formatNumber(m.costPerKm, 2) + '/km' : '-'}</div>
+              </div>
+              <div>
+                <div class="text-[11px] opacity-80">Genel Toplam</div>
+                <div class="text-xs font-extrabold mt-0.5 tabular-nums">${formatMoney(m.totalAll)}</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick Add Squircle Strip -->
+          <div>
+            <div class="flex items-center justify-between mb-2 px-0.5">
+              <h2 class="text-[11px] font-bold uppercase tracking-wider text-muted">Hızlı Kayıt Ekle</h2>
+            </div>
+            <div class="grid grid-cols-6 gap-1.5">
+              ${Object.values(CATEGORIES).map(c => `
+                <button type="button" data-quick-add="${c.id}" class="app-surface border rounded-lg py-2.5 px-1 flex flex-col items-center justify-center gap-1.5 hover:opacity-90 active:scale-95 transition">
+                  <span class="w-8 h-8 rounded-lg flex items-center justify-center" style="background: var(${c.softVar}); color: var(${c.colorVar});">
+                    <i data-lucide="${c.icon}" class="w-4 h-4"></i>
+                  </span>
+                  <span class="text-[11px] font-bold truncate max-w-full">${c.short}</span>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- Upcoming Reminders -->
+          <div class="grid grid-cols-2 gap-2.5">
+            <button type="button" id="dash-service-card" class="app-surface border rounded-lg p-3 text-left hover:opacity-95 active:scale-[0.98] transition">
+              <div class="flex items-center justify-between">
+                <span class="w-7 h-7 rounded-lg flex items-center justify-center" style="background: var(--warning-soft); color: var(--warning);">
+                  <i data-lucide="calendar-check" class="w-4 h-4"></i>
+                </span>
+                <span class="text-[11px] font-bold px-2 py-0.5 rounded-full" style="background: ${kmLeft <= 2000 ? 'var(--warning-soft)' : 'var(--surface-2)'}; color: ${kmLeft <= 2000 ? 'var(--warning)' : 'var(--text-muted)'};">
+                  ${kmLeft <= 2000 ? 'Yaklaştı' : 'Planlı'}
+                </span>
+              </div>
+              <div class="text-xs font-bold mt-2">Periyodik Bakım</div>
+              <div class="text-[11px] text-muted mt-0.5 tabular-nums">${formatNumber(kmLeft)} km kaldı</div>
+              <div class="w-full h-1.5 rounded-full app-surface-2 mt-2 overflow-hidden">
+                <div class="h-full rounded-full" style="width: ${servicePct}%; background: var(--warning);"></div>
+              </div>
+            </button>
+
+            <button type="button" id="dash-ins-card" class="app-surface border rounded-lg p-3 text-left hover:opacity-95 active:scale-[0.98] transition">
+              <div class="flex items-center justify-between">
+                <span class="w-7 h-7 rounded-lg flex items-center justify-center" style="background: var(--info-soft); color: var(--info);">
+                  <i data-lucide="shield-check" class="w-4 h-4"></i>
+                </span>
+                <span class="text-[11px] font-bold px-2 py-0.5 rounded-full" style="background: ${insDays <= 30 ? 'var(--danger-soft)' : 'var(--info-soft)'}; color: ${insDays <= 30 ? 'var(--danger)' : 'var(--info)'};">
+                  ${insDays <= 30 ? 'Acil' : 'Aktif'}
+                </span>
+              </div>
+              <div class="text-xs font-bold mt-2">Trafik Sigortası</div>
+              <div class="text-[11px] text-muted mt-0.5 tabular-nums">${insDays > 0 ? insDays + ' gün kaldı' : 'Yenileme gerekli'}</div>
+              <div class="text-[11px] font-semibold mt-2 truncate" style="color: var(--info);">Bitiş: ${formatDateTR(v.insuranceDate)}</div>
+            </button>
+          </div>
+
+          <!-- Category Distribution Doughnut Card -->
+          <div class="app-surface border rounded-lg p-4">
+            <div class="flex items-center justify-between mb-3">
+              <div>
+                <h2 class="text-sm font-bold">Gider Dağılımı</h2>
+                <p class="text-[11px] text-muted">${periodLabel} içindeki oranlar</p>
+              </div>
+              <span class="text-xs font-bold text-accent tabular-nums">${m.periodCount} kayıt</span>
+            </div>
+            <div class="flex items-center gap-4">
+              <div class="relative w-32 h-32 shrink-0 flex items-center justify-center">
+                <canvas id="catDoughnutChart"></canvas>
+                <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
+                  <span class="text-[10px] font-semibold text-muted uppercase">Toplam</span>
+                  <span class="text-xs font-extrabold tabular-nums">${formatMoney(m.periodTotal)}</span>
+                </div>
+              </div>
+              <div id="doughnut-legend" class="flex-1 space-y-2 min-w-0"></div>
+            </div>
+          </div>
+
+          <!-- 6-Month Spending Trend Bar Chart -->
+          <div class="app-surface border rounded-lg p-4">
+            <div class="flex items-center justify-between mb-3">
+              <div>
+                <h2 class="text-sm font-bold">6 Aylık Harcama Trendi</h2>
+                <p class="text-[11px] text-muted">Temmuz – Aralık 2026 toplamları</p>
+              </div>
+              <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full app-surface-2 text-muted">${state.prefs.currency}</span>
+            </div>
+            <div class="h-32 w-full">
+              <canvas id="monthlyTrendChart"></canvas>
+            </div>
+          </div>
+
+          <!-- Recent Records -->
+          <div>
+            <div class="flex items-center justify-between mb-2 px-0.5">
+              <h2 class="text-sm font-bold">Son Kayıtlar</h2>
+              <button type="button" id="see-all-records" class="text-xs font-bold text-accent flex items-center gap-0.5">
+                <span>Tümünü Gör</span>
+                <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+            <div class="space-y-2">
+              ${recent.length ? recent.map(r => recordCardHtml(r)).join('') : `
+                <div class="app-surface border rounded-lg p-6 text-center text-xs text-muted">Henüz kayıt bulunmuyor. + butonuna basarak ilk giderinizi ekleyin.</div>
+              `}
+            </div>
+          </div>
+        </div>
+      `;
+
+      // Events
+      root.querySelectorAll('[data-dash-period]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.dashboardPeriod = btn.dataset.dashPeriod;
+          saveState();
+          renderCurrentView();
+        });
+      });
+      root.querySelectorAll('[data-quick-add]').forEach(btn => {
+        btn.addEventListener('click', () => openAddEditModal('add', btn.dataset.quickAdd));
+      });
+      root.querySelector('#dash-service-card')?.addEventListener('click', () => navigate('vehicle'));
+      root.querySelector('#dash-ins-card')?.addEventListener('click', openAlertsModal);
+      root.querySelector('#see-all-records')?.addEventListener('click', () => navigate('records'));
+      attachRecordCardClicks(root);
+
+      // Build Doughnut Chart
+      const themeObj = getThemeObj(state.theme);
+      const entries = Object.keys(CATEGORIES)
+        .map((k, idx) => ({ id: k, label: CATEGORIES[k].label, val: m.byCat[k], color: themeObj.chartPalette[idx % themeObj.chartPalette.length] }))
+        .filter(e => e.val > 0);
+
+      const legendEl = root.querySelector('#doughnut-legend');
+      if (entries.length === 0) {
+        legendEl.innerHTML = '<div class="text-xs text-muted">Bu dönemde gider verisi yok.</div>';
+      } else {
+        legendEl.innerHTML = entries.map(e => {
+          const pct = m.periodTotal > 0 ? Math.round((e.val / m.periodTotal) * 100) : 0;
+          return `
+            <div class="space-y-0.5">
+              <div class="flex items-center justify-between gap-2 text-xs">
+                <div class="flex items-center gap-1.5 min-w-0">
+                  <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background: ${e.color};"></span>
+                  <span class="truncate font-semibold">${e.label}</span>
+                </div>
+                <span class="font-bold tabular-nums shrink-0">%${pct}</span>
+              </div>
+              <div class="w-full h-1 rounded-full app-surface-2 overflow-hidden">
+                <div class="h-full rounded-full" style="width: ${pct}%; background: ${e.color};"></div>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        const ctx = root.querySelector('#catDoughnutChart').getContext('2d');
+        activeDoughnut = new Chart(ctx, {
+          type: 'doughnut',
+          data: {
+            labels: entries.map(e => e.label),
+            datasets: [{
+              data: entries.map(e => e.val),
+              backgroundColor: entries.map(e => e.color),
+              borderWidth: 2,
+              borderColor: cssVar('--surface') || '#fff'
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            cutout: '70%',
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                backgroundColor: cssVar('--surface'),
+                titleColor: cssVar('--text'),
+                bodyColor: cssVar('--text'),
+                borderColor: cssVar('--border'),
+                borderWidth: 1,
+                callbacks: { label: (c) => ` ${c.label}: ${formatMoney(c.raw)}` }
+              }
+            }
+          }
+        });
+      }
+
+      // Build 6-Month Bar Trend Chart
+      const tCtx = root.querySelector('#monthlyTrendChart').getContext('2d');
+      const accentColor = cssVar('--accent') || '#1D4ED8';
+      const mutedColor = cssVar('--text-muted') || '#64748B';
+      const borderColor = cssVar('--border') || '#E2E8F0';
+      activeTrendChart = new Chart(tCtx, {
+        type: 'bar',
+        data: {
+          labels: m.monthlyTrend.map(x => x.label),
+          datasets: [{
+            data: m.monthlyTrend.map(x => x.total),
+            backgroundColor: m.monthlyTrend.map((_, i) => i === m.monthlyTrend.length - 1 ? accentColor : accentColor + '55'),
+            borderRadius: 8,
+            borderSkipped: false,
+            maxBarThickness: 26
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              backgroundColor: cssVar('--surface'),
+              titleColor: cssVar('--text'),
+              bodyColor: cssVar('--text'),
+              borderColor: borderColor,
+              borderWidth: 1,
+              callbacks: { label: (c) => ` Toplam: ${formatMoney(c.raw)}` }
+            }
+          },
+          scales: {
+            x: {
+              grid: { display: false },
+              border: { display: false },
+              ticks: { color: mutedColor, font: { size: 11, weight: '600' } }
+            },
+            y: {
+              grid: { color: borderColor, drawTicks: false },
+              border: { display: false },
+              ticks: {
+                color: mutedColor,
+                font: { size: 10 },
+                maxTicksLimit: 4,
+                callback: (val) => val >= 1000 ? (val / 1000) + 'k' : val
+              }
+            }
+          }
+        }
+      });
+    }
+
+    function getRecordSubMeta(r) {
+      if (r.category === 'fuel' && r.extra?.liters) {
+        return `${formatNumber(r.extra.liters, 1)} L`;
+      }
+      if (r.category === 'part' && r.extra?.warrantyMonths) {
+        return `${r.extra.warrantyMonths} ay garanti`;
+      }
+      if (r.category === 'accident' && r.extra?.zones?.length) {
+        return `${r.extra.zones.length} bölge`;
+      }
+      return r.place || '';
+    }
+
+    function recordCardHtml(r) {
+      const cat = getCatMeta(r.category);
+      const sub = getRecordSubMeta(r);
+      return `
+        <button type="button" data-record-id="${r.id}" class="w-full app-surface border rounded-lg p-3 flex items-center gap-3 text-left hover:opacity-95 active:scale-[0.99] transition">
+          <div class="w-10 h-10 rounded-lg flex items-center justify-center shrink-0" style="background: var(${cat.softVar}); color: var(${cat.colorVar});">
+            <i data-lucide="${cat.icon}" class="w-5 h-5"></i>
+          </div>
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[13px] font-bold truncate">${escapeHtml(r.title)}</span>
+              <span class="text-[13px] font-extrabold tabular-nums shrink-0">${formatMoney(r.amount)}</span>
+            </div>
+            <div class="flex items-center justify-between gap-2 mt-0.5 text-[11px] text-muted">
+              <span class="truncate">${cat.label}${sub ? ' • ' + escapeHtml(sub) : ''} • ${formatDateTR(r.date)}</span>
+              <span class="shrink-0 tabular-nums font-medium">${formatNumber(r.odometer)} km</span>
+            </div>
+          </div>
+        </button>
+      `;
+    }
+
+    function attachRecordCardClicks(container) {
+      container.querySelectorAll('[data-record-id]').forEach(el => {
+        el.addEventListener('click', () => openDetailModal(el.dataset.recordId));
+      });
+    }
+
+    // -------------------- RECORDS LIST (Smooth Search + Sort) --------------------
+    function renderRecords(root) {
+      root.innerHTML = `
+        <div class="view-animate space-y-3">
+          <div class="flex items-center gap-2">
+            <div class="relative flex-1">
+              <i data-lucide="search" class="w-4 h-4 text-muted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+              <input id="record-search-input" type="text" placeholder="Yakıt, parça, servis, arıza ara..." value="${escapeHtml(state.recordSearch)}" style="padding-left: 38px; padding-right: 34px; border-radius: 14px;" />
+              <button type="button" id="record-search-clear" aria-label="Aramayı temizle" class="${state.recordSearch ? '' : 'hidden'} absolute right-2.5 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full app-surface-2 flex items-center justify-center text-muted">
+                <i data-lucide="x" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+            <button type="button" id="record-sort-btn" aria-label="Sıralamayı değiştir" class="app-surface border border-app rounded-lg h-[44px] px-3 flex items-center gap-1.5 text-xs font-bold shrink-0">
+              <i data-lucide="arrow-up-down" class="w-3.5 h-3.5 text-accent"></i>
+              <span id="record-sort-label">${state.recordSort === 'date_desc' ? 'Yeni' : state.recordSort === 'amount_desc' ? 'Tutar ↓' : 'Tutar ↑'}</span>
+            </button>
+          </div>
+
+          <!-- Filter Pills -->
+          <div id="records-filter-strip" class="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+            <button type="button" data-filter="all" aria-pressed="${state.recordFilter === 'all'}" class="px-3.5 min-h-[38px] rounded-full text-xs font-semibold shrink-0 border transition ${state.recordFilter === 'all' ? 'bg-accent border-transparent' : 'app-surface border-app text-muted'}">Tümü</button>
+            ${Object.values(CATEGORIES).map(c => `
+              <button type="button" data-filter="${c.id}" aria-pressed="${state.recordFilter === c.id}" class="px-3.5 min-h-[38px] rounded-full text-xs font-semibold shrink-0 border transition ${state.recordFilter === c.id ? 'bg-accent border-transparent' : 'app-surface border-app text-muted'}">${c.short}</button>
+            `).join('')}
+          </div>
+
+          <div id="records-list-container" class="space-y-3 pb-2"></div>
+        </div>
+      `;
+
+      const sInput = root.querySelector('#record-search-input');
+      const sClear = root.querySelector('#record-search-clear');
+
+      sInput.addEventListener('input', (e) => {
+        state.recordSearch = e.target.value;
+        sClear.classList.toggle('hidden', !state.recordSearch);
+        updateRecordsListOnly(root);
+      });
+
+      sClear.addEventListener('click', () => {
+        state.recordSearch = '';
+        sInput.value = '';
+        sClear.classList.add('hidden');
+        sInput.focus();
+        updateRecordsListOnly(root);
+      });
+
+      root.querySelector('#record-sort-btn').addEventListener('click', () => {
+        const order = ['date_desc', 'amount_desc', 'amount_asc'];
+        const next = order[(order.indexOf(state.recordSort) + 1) % order.length];
+        state.recordSort = next;
+        root.querySelector('#record-sort-label').textContent =
+          next === 'date_desc' ? 'Yeni' : next === 'amount_desc' ? 'Tutar ↓' : 'Tutar ↑';
+        updateRecordsListOnly(root);
+      });
+
+      root.querySelectorAll('[data-filter]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.recordFilter = btn.dataset.filter;
+          root.querySelectorAll('[data-filter]').forEach(b => {
+            const on = b.dataset.filter === state.recordFilter;
+            b.setAttribute('aria-pressed', on);
+            b.className = `px-3.5 min-h-[38px] rounded-full text-xs font-semibold shrink-0 border transition ${on ? 'bg-accent border-transparent' : 'app-surface border-app text-muted'}`;
+          });
+          updateRecordsListOnly(root);
+        });
+      });
+
+      updateRecordsListOnly(root);
+    }
+
+    function updateRecordsListOnly(root) {
+      const v = getActiveVehicle();
+      const allRecs = getVehicleRecords(v.id);
+      const q = (state.recordSearch || '').trim().toLowerCase();
+
+      let filtered = allRecs.filter(r => {
+        const matchCat = state.recordFilter === 'all' || r.category === state.recordFilter;
+        const matchQ = !q ||
+          (r.title || '').toLowerCase().includes(q) ||
+          (r.place || '').toLowerCase().includes(q) ||
+          (r.notes || '').toLowerCase().includes(q) ||
+          getCatMeta(r.category).label.toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+
+      if (state.recordSort === 'amount_desc') {
+        filtered = [...filtered].sort((a, b) => (b.amount || 0) - (a.amount || 0));
+      } else if (state.recordSort === 'amount_asc') {
+        filtered = [...filtered].sort((a, b) => (a.amount || 0) - (b.amount || 0));
+      }
+
+      const filteredTotal = filtered.reduce((s, r) => s + (Number(r.amount) || 0), 0);
+      const listEl = root.querySelector('#records-list-container');
+
+      const summaryHtml = `
+        <div class="app-surface border rounded-lg px-3.5 py-2.5 flex items-center justify-between text-xs">
+          <span class="text-muted font-medium tabular-nums">${filtered.length} kayıt listeleniyor</span>
+          <span class="font-extrabold text-accent tabular-nums">Toplam: ${formatMoney(filteredTotal)}</span>
+        </div>
+      `;
+
+      if (!filtered.length) {
+        listEl.innerHTML = summaryHtml + `
+          <div class="app-surface border rounded-lg p-8 text-center">
+            <i data-lucide="search-x" class="w-8 h-8 text-muted mx-auto mb-2"></i>
+            <div class="text-xs font-bold">Sonuç bulunamadı</div>
+            <div class="text-xs text-muted mt-1">Arama kelimesini veya filtreyi değiştirin.</div>
+          </div>
+        `;
+        if (window.lucide) lucide.createIcons();
+        return;
+      }
+
+      if (state.recordSort !== 'date_desc') {
+        listEl.innerHTML = summaryHtml + `<div class="space-y-2">${filtered.map(r => recordCardHtml(r)).join('')}</div>`;
+      } else {
+        const groups = {};
+        filtered.forEach(r => {
+          const key = (r.date || '').slice(0, 7) || 'other';
+          if (!groups[key]) groups[key] = [];
+          groups[key].push(r);
+        });
+        const groupKeys = Object.keys(groups).sort((a, b) => b.localeCompare(a));
+
+        listEl.innerHTML = summaryHtml + groupKeys.map(k => {
+          const items = groups[k];
+          const gTotal = items.reduce((s, r) => s + (Number(r.amount) || 0), 0);
+          return `
+            <div class="pt-1">
+              <div class="flex items-center justify-between px-1 mb-2">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-muted">${monthGroupLabel(items[0].date)}</span>
+                <span class="text-[11px] font-bold text-muted tabular-nums">${formatMoney(gTotal)}</span>
+              </div>
+              <div class="space-y-2">
+                ${items.map(r => recordCardHtml(r)).join('')}
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      attachRecordCardClicks(listEl);
+      if (window.lucide) lucide.createIcons();
+    }
+
+    // -------------------- VEHICLE, PARTS & INTERACTIVE DAMAGE MAP --------------------
+    function renderVehicle(root) {
+      const v = getActiveVehicle();
+      const recs = getVehicleRecords(v.id);
+      const parts = recs.filter(r => r.category === 'part');
+      const accidents = recs.filter(r => r.category === 'accident');
+      const faults = recs.filter(r => r.category === 'fault' || r.category === 'repair');
+
+      const zoneStatusMap = getVehicleZoneStatusMap(accidents);
+      const damagedZones = new Set(Object.keys(zoneStatusMap));
+
+      const kmLeft = Math.max(0, (v.nextServiceKm || 0) - (v.odometer || 0));
+      const servicePct = Math.min(100, Math.max(6, Math.round((1 - kmLeft / 10000) * 100)));
+
+      // Active selected zone info
+      const selZoneObj = state.selectedDamageZone ? DAMAGE_ZONES.find(z => z.id === state.selectedDamageZone) : null;
+      const selZoneStatus = selZoneObj ? (zoneStatusMap[selZoneObj.id] || 'original') : 'original';
+      const selZoneAccidents = selZoneObj
+        ? accidents.filter(a => Boolean(getAccidentZoneStatuses(a)[selZoneObj.id]))
+        : [];
+
+      root.innerHTML = `
+        <div class="view-animate space-y-4">
+          <!-- Sub Tabs -->
+          <div class="app-surface-2 p-1 rounded-lg grid grid-cols-3 gap-1 border border-app">
+            <button type="button" data-vtab="overview" aria-pressed="${state.vehicleSubTab === 'overview'}" class="min-h-[42px] px-1 rounded-lg text-xs font-bold transition ${state.vehicleSubTab === 'overview' ? 'app-surface text-accent shadow-sm' : 'text-muted'}">Genel</button>
+            <button type="button" data-vtab="parts" aria-pressed="${state.vehicleSubTab === 'parts'}" class="min-h-[42px] px-1 rounded-lg text-xs font-bold transition ${state.vehicleSubTab === 'parts' ? 'app-surface text-accent shadow-sm' : 'text-muted'}">Parça (${parts.length})</button>
+            <button type="button" data-vtab="accidents" aria-pressed="${state.vehicleSubTab === 'accidents'}" class="min-h-[42px] px-1 rounded-lg text-xs font-bold transition ${state.vehicleSubTab === 'accidents' ? 'app-surface text-accent shadow-sm' : 'text-muted'}">Hasar (${damagedZones.size})</button>
+          </div>
+
+          ${state.vehicleSubTab === 'overview' ? `
+            <!-- Vehicle Identity Card -->
+            <div class="app-surface border rounded-lg p-4 space-y-3">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <div class="tr-plate mb-2">
+                    <span class="tr-plate-strip">TR</span>
+                    <span class="tr-plate-code tabular-nums">${escapeHtml(v.plate)}</span>
+                  </div>
+                  <div class="text-base font-extrabold">${escapeHtml(v.brand)} ${escapeHtml(v.model)}</div>
+                  <div class="text-xs text-muted mt-0.5">${v.year} • ${escapeHtml(v.fuelType)}</div>
+                </div>
+                <button type="button" id="open-vehicle-mgr" class="px-3 py-1.5 rounded-lg app-surface-2 border border-app text-xs font-bold text-accent">Değiştir</button>
+              </div>
+              <div class="grid grid-cols-2 gap-2 pt-3 border-t border-app text-xs">
+                <div class="flex items-center justify-between app-surface-2 rounded-lg px-3 py-2 border border-app">
+                  <div>
+                    <div class="text-[11px] text-muted">Kilometre</div>
+                    <div class="font-extrabold tabular-nums mt-0.5">${formatNumber(v.odometer)} km</div>
+                  </div>
+                  <button type="button" id="veh-update-odo" aria-label="Kilometreyi güncelle" class="w-8 h-8 rounded-lg app-surface border border-app flex items-center justify-center text-accent">
+                    <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+                  </button>
+                </div>
+                <div class="app-surface-2 rounded-lg px-3 py-2 border border-app min-w-0">
+                  <div class="text-[11px] text-muted">Şasi (VIN)</div>
+                  <div class="font-mono font-semibold text-xs mt-0.5 truncate">${escapeHtml(v.vin || '-')}</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Maintenance Progress -->
+            <div class="app-surface border rounded-lg p-4 space-y-3">
+              <div class="flex items-center justify-between">
+                <h3 class="text-sm font-bold">Bakım & Yasal Tarihler</h3>
+                <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-accent-soft">Takipte</span>
+              </div>
+
+              <div>
+                <div class="flex justify-between text-xs mb-1.5">
+                  <span class="font-semibold">Periyodik Bakım (${formatNumber(v.nextServiceKm)} km)</span>
+                  <span class="font-bold tabular-nums">${formatNumber(kmLeft)} km kaldı</span>
+                </div>
+                <div class="w-full h-2.5 rounded-full app-surface-2 overflow-hidden">
+                  <div class="h-full rounded-full transition-all" style="width: ${servicePct}%; background: var(--accent);"></div>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 gap-2 pt-1">
+                <div class="app-surface-2 rounded-lg p-3 border border-app">
+                  <div class="text-[11px] text-muted">Trafik Sigortası</div>
+                  <div class="text-xs font-bold mt-0.5 tabular-nums">${formatDateTR(v.insuranceDate)}</div>
+                  <div class="text-[11px] font-semibold mt-0.5 tabular-nums" style="color: ${daysUntil(v.insuranceDate) <= 30 ? 'var(--danger)' : 'var(--info)'};">${daysUntil(v.insuranceDate)} gün kaldı</div>
+                </div>
+                <div class="app-surface-2 rounded-lg p-3 border border-app">
+                  <div class="text-[11px] text-muted">TÜVTÜRK Muayene</div>
+                  <div class="text-xs font-bold mt-0.5 tabular-nums">${formatDateTR(v.inspectionDate)}</div>
+                  <div class="text-[11px] font-semibold mt-0.5 tabular-nums" style="color: var(--success);">${daysUntil(v.inspectionDate)} gün kaldı</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Faults & Repairs -->
+            <div class="app-surface border rounded-lg p-4">
+              <div class="flex items-center justify-between mb-2.5">
+                <h3 class="text-sm font-bold">Arıza & Tamir Geçmişi</h3>
+                <button type="button" data-quick-cat="fault" class="text-xs font-bold text-accent">+ Ekle</button>
+              </div>
+              <div class="space-y-2">
+                ${faults.length ? faults.map(r => recordCardHtml(r)).join('') : `<div class="text-xs text-muted py-3 text-center">Kayıtlı arıza veya tamir yok.</div>`}
+              </div>
+            </div>
+          ` : ''}
+
+          ${state.vehicleSubTab === 'parts' ? `
+            <div class="flex items-center justify-between px-1">
+              <div>
+                <h3 class="text-sm font-bold">Değişen Parça Sicili</h3>
+                <p class="text-[11px] text-muted">OEM marka ve garanti takibi</p>
+              </div>
+              <button type="button" data-quick-cat="part" class="px-3.5 py-2 rounded-lg text-xs font-bold bg-accent">+ Parça</button>
+            </div>
+            <div class="space-y-2.5">
+              ${parts.length ? parts.map(p => {
+                const wMonths = Number(p.extra?.warrantyMonths) || 0;
+                const elapsed = monthsElapsed(p.date);
+                const remMonths = Math.max(0, wMonths - elapsed);
+                const underWarranty = wMonths > 0 && remMonths > 0;
+                return `
+                <button type="button" data-record-id="${p.id}" class="w-full app-surface border rounded-lg p-3.5 text-left space-y-2 hover:opacity-95 transition">
+                  <div class="flex items-start justify-between gap-2">
+                    <div>
+                      <div class="text-[13px] font-extrabold">${escapeHtml(p.extra?.partName || p.title)}</div>
+                      <div class="text-xs text-muted mt-0.5">${escapeHtml(p.extra?.partBrand || 'Belirtilmedi')} • ${escapeHtml(p.place || '')}</div>
+                    </div>
+                    <span class="text-[13px] font-extrabold tabular-nums shrink-0">${formatMoney(p.amount)}</span>
+                  </div>
+                  <div class="flex items-center justify-between text-[11px] pt-2 border-t border-app">
+                    <span class="text-muted tabular-nums">${formatDateTR(p.date)} • ${formatNumber(p.odometer)} km</span>
+                    <span class="px-2 py-0.5 rounded-full font-bold tabular-nums" style="background: ${underWarranty ? 'var(--success-soft)' : 'var(--surface-2)'}; color: ${underWarranty ? 'var(--success)' : 'var(--text-muted)'};">
+                      ${wMonths ? (underWarranty ? `Garantili • ${remMonths} ay` : 'Garanti Doldu') : 'Garantisiz'}
+                    </span>
+                  </div>
+                </button>
+              `}).join('') : `
+                <div class="app-surface border rounded-lg p-8 text-center text-xs text-muted">Henüz değişen parça kaydı yok.</div>
+              `}
+            </div>
+          ` : ''}
+
+          ${state.vehicleSubTab === 'accidents' ? `
+            <!-- Interactive Car Expertise Map (3-View Exploded) -->
+            <div class="app-surface border rounded-lg p-4 space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <div>
+                  <h3 class="text-sm font-bold">Ekspertiz & Hasar Haritası</h3>
+                  <p class="text-[11px] text-muted">Detay görmek için parçalara dokunun</p>
+                </div>
+                <button type="button" data-quick-cat="accident" class="px-3 py-1.5 rounded-lg text-xs font-bold shrink-0" style="background: var(--danger-soft); color: var(--danger);">+ Kaza</button>
+              </div>
+
+              ${buildExpertiseLegendHtml()}
+
+              <div class="pt-1">
+                ${buildExpertiseMapSvg(zoneStatusMap, state.selectedDamageZone, 'veh')}
+              </div>
+
+              ${selZoneObj ? `
+                <div class="p-3 rounded-lg app-surface-2 border border-app flex items-start justify-between gap-2">
+                  <div class="text-xs">
+                    <div class="font-extrabold flex flex-wrap items-center gap-1.5">
+                      <span>${selZoneObj.label}</span>
+                      <span class="px-2 py-0.5 rounded-full text-[10px] font-bold" style="background: ${DAMAGE_STATUSES[selZoneStatus].color}22; color: ${selZoneStatus === 'original' ? 'var(--text-muted)' : DAMAGE_STATUSES[selZoneStatus].color};">
+                        ${DAMAGE_STATUSES[selZoneStatus].label}
+                      </span>
+                    </div>
+                    <div class="text-[11px] text-muted mt-1">
+                      ${selZoneAccidents.length ? selZoneAccidents.map(a => `${escapeHtml(a.title)} (${formatDateTR(a.date)})`).join(' • ') : 'Bu parçada kayıtlı boya veya değişen işlemi bulunmuyor.'}
+                    </div>
+                  </div>
+                  <button type="button" id="clear-zone-btn" aria-label="Bölge seçimini kapat" class="w-7 h-7 rounded-full app-surface flex items-center justify-center text-muted shrink-0">
+                    <i data-lucide="x" class="w-3.5 h-3.5"></i>
+                  </button>
+                </div>
+              ` : `
+                <div class="grid grid-cols-3 gap-1.5 text-center text-[11px] pt-1">
+                  <div class="app-surface-2 rounded-lg py-2 px-1 border border-app">
+                    <div class="font-extrabold tabular-nums" style="color: #F97316;">${Object.values(zoneStatusMap).filter(x => x === 'local-paint').length}</div>
+                    <div class="text-muted">Lokal Boya</div>
+                  </div>
+                  <div class="app-surface-2 rounded-lg py-2 px-1 border border-app">
+                    <div class="font-extrabold tabular-nums" style="color: #2563EB;">${Object.values(zoneStatusMap).filter(x => x === 'painted').length}</div>
+                    <div class="text-muted">Boyalı</div>
+                  </div>
+                  <div class="app-surface-2 rounded-lg py-2 px-1 border border-app">
+                    <div class="font-extrabold tabular-nums" style="color: #EF4444;">${Object.values(zoneStatusMap).filter(x => x === 'replaced').length}</div>
+                    <div class="text-muted">Değişen</div>
+                  </div>
+                </div>
+              `}
+            </div>
+
+            <!-- Accident Timeline -->
+            <div class="space-y-2.5">
+              ${accidents.length ? accidents.map(a => `
+                <button type="button" data-record-id="${a.id}" class="w-full app-surface border rounded-lg p-3.5 text-left space-y-1.5 hover:opacity-95 transition">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-[13px] font-extrabold">${escapeHtml(a.title)}</span>
+                    <span class="text-[13px] font-extrabold tabular-nums" style="color: var(--danger);">${formatMoney(a.amount)}</span>
+                  </div>
+                  <div class="text-xs text-muted tabular-nums">${formatDateTR(a.date)} • ${formatNumber(a.odometer)} km • ${escapeHtml(a.extra?.faultRatio || 'Belirtilmedi')}</div>
+                  <div class="flex flex-wrap gap-1 pt-1">
+                    ${Object.entries(getAccidentZoneStatuses(a)).map(([zid, st]) => {
+                      const z = DAMAGE_ZONES.find(x => x.id === zid);
+                      const sm = DAMAGE_STATUSES[st] || DAMAGE_STATUSES.painted;
+                      return z ? `<span class="px-2 py-0.5 rounded-md text-[11px] font-semibold" style="background: ${sm.color}20; color: ${sm.color};">${z.label} (${sm.label})</span>` : '';
+                    }).join('')}
+                  </div>
+                </button>
+              `).join('') : `<div class="app-surface border rounded-lg p-6 text-center text-xs text-muted">Bu araçta kayıtlı kaza veya hasar yok.</div>`}
+            </div>
+          ` : ''}
+        </div>
+      `;
+
+      root.querySelectorAll('[data-vtab]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.vehicleSubTab = btn.dataset.vtab;
+          saveState();
+          renderVehicle(root);
+          if (window.lucide) lucide.createIcons();
+        });
+      });
+      root.querySelectorAll('[data-veh-zone]').forEach(zoneEl => {
+        const selectZone = () => {
+          const z = zoneEl.dataset.vehZone;
+          state.selectedDamageZone = state.selectedDamageZone === z ? null : z;
+          renderVehicle(root);
+          if (window.lucide) lucide.createIcons();
+        };
+        zoneEl.addEventListener('click', selectZone);
+        zoneEl.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selectZone(); }
+        });
+      });
+      root.querySelector('#clear-zone-btn')?.addEventListener('click', () => {
+        state.selectedDamageZone = null;
+        renderVehicle(root);
+        if (window.lucide) lucide.createIcons();
+      });
+      root.querySelectorAll('[data-quick-cat]').forEach(btn => {
+        btn.addEventListener('click', () => openAddEditModal('add', btn.dataset.quickCat));
+      });
+      root.querySelector('#open-vehicle-mgr')?.addEventListener('click', openVehicleModal);
+      root.querySelector('#veh-update-odo')?.addEventListener('click', openOdoModal);
+      attachRecordCardClicks(root);
+    }
+
+    // -------------------- THEMES & SETTINGS --------------------
+    function renderThemes(root) {
+      root.innerHTML = `
+        <div class="view-animate space-y-4">
+          <div>
+            <h2 class="text-lg font-extrabold tracking-tight">Ayarlar</h2>
+            <p class="text-xs text-muted mt-0.5">Hazır temalar, uygulama tercihleri ve veri yedekleme.</p>
+          </div>
+
+          <h3 class="text-sm font-bold pt-1">Görünüm & Temalar</h3>
+
+          <div class="grid grid-cols-1 gap-2.5">
+            ${THEMES.map(t => {
+              const active = state.theme === t.id;
+              return `
+                <button type="button" data-theme-card="${t.id}"
+                  class="app-surface rounded-lg p-3.5 text-left transition-all flex items-center gap-3.5 active:scale-[0.99]"
+                  style="border: 2px solid ${active ? 'var(--accent)' : 'var(--border)'};">
+                  <div class="w-16 h-14 rounded-lg p-1.5 shrink-0 flex flex-col justify-between border"
+                    style="background: ${t.preview.bg}; border-color: rgba(128,128,128,0.22);">
+                    <div class="flex items-center justify-between">
+                      <span class="w-5 h-1.5 rounded-full" style="background: ${t.preview.text}; opacity: 0.7;"></span>
+                      <span class="w-2.5 h-2.5 rounded-full" style="background: ${t.preview.accent};"></span>
+                    </div>
+                    <div class="rounded-md p-1 space-y-1" style="background: ${t.preview.card};">
+                      <div class="h-1.5 w-8 rounded-full" style="background: ${t.preview.accent};"></div>
+                      <div class="h-1 w-10 rounded-full" style="background: ${t.preview.text}; opacity: 0.25;"></div>
+                    </div>
+                  </div>
+
+                  <div class="flex-1 min-w-0">
+                    <div class="flex items-center gap-2">
+                      <span class="text-sm font-bold">${t.name}</span>
+                      <span class="text-[11px] px-2 py-0.5 rounded-full font-semibold app-surface-2 text-muted">${t.tag}</span>
+                    </div>
+                    <div class="text-xs text-muted mt-0.5 leading-snug">${t.desc}</div>
+                  </div>
+
+                  <div class="w-6 h-6 rounded-full flex items-center justify-center shrink-0"
+                    style="background: ${active ? 'var(--accent)' : 'var(--surface-2)'}; color: ${active ? 'var(--accent-contrast)' : 'transparent'};">
+                    <i data-lucide="check" class="w-3.5 h-3.5 stroke-[3]"></i>
+                  </div>
+                </button>
+              `;
+            }).join('')}
+          </div>
+
+          <!-- Preferences -->
+          <div class="app-surface border rounded-lg p-4 space-y-3">
+            <h3 class="text-sm font-bold">Uygulama Tercihleri</h3>
+            <div class="flex items-center justify-between text-xs py-1">
+              <div>
+                <div class="font-semibold">Para Birimi</div>
+                <div class="text-[11px] text-muted">Tüm tutarlarda kullanılan sembol</div>
+              </div>
+              <select id="pref-currency" class="w-24 text-xs font-bold">
+                <option value="₺" ${state.prefs.currency === '₺' ? 'selected' : ''}>₺ TRY</option>
+                <option value="€" ${state.prefs.currency === '€' ? 'selected' : ''}>€ EUR</option>
+                <option value="$" ${state.prefs.currency === '$' ? 'selected' : ''}>$ USD</option>
+              </select>
+            </div>
+            <div class="flex items-center justify-between text-xs py-1 border-t border-app pt-3">
+              <div>
+                <div class="font-semibold">Hatırlatma Bildirimleri</div>
+                <div class="text-[11px] text-muted">Bakım, sigorta ve muayene uyarıları</div>
+              </div>
+              <button type="button" id="pref-notif" role="switch" aria-checked="${state.prefs.notifications}" aria-label="Hatırlatma bildirimleri" class="min-w-[48px] min-h-[44px] flex items-center justify-end rounded-lg">
+                <span class="w-11 h-6 rounded-full p-0.5 transition-colors flex items-center ${state.prefs.notifications ? 'bg-accent justify-end' : 'app-surface-2 justify-start border border-app'}">
+                  <span class="w-5 h-5 rounded-full shadow" style="background: var(--surface);"></span>
+                </span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Data Tools (2x2 Grid) -->
+          <div class="grid grid-cols-2 gap-2.5 pb-2">
+            <button type="button" id="export-csv-btn" class="app-surface border min-h-[48px] rounded-lg py-3 px-3 text-xs font-bold flex items-center justify-center gap-2 hover:opacity-90 active:scale-[0.98] transition">
+              <i data-lucide="download" aria-hidden="true" class="w-4 h-4 text-accent shrink-0"></i>
+              <span>CSV Dışa Aktar</span>
+            </button>
+            <button type="button" id="backup-json-btn" class="app-surface border min-h-[48px] rounded-lg py-3 px-3 text-xs font-bold flex items-center justify-center gap-2 hover:opacity-90 active:scale-[0.98] transition">
+              <i data-lucide="file-code" aria-hidden="true" class="w-4 h-4 text-accent shrink-0"></i>
+              <span>JSON Yedekle</span>
+            </button>
+            <button type="button" id="restore-json-btn" class="app-surface border min-h-[48px] rounded-lg py-3 px-3 text-xs font-bold flex items-center justify-center gap-2 hover:opacity-90 active:scale-[0.98] transition">
+              <i data-lucide="upload" aria-hidden="true" class="w-4 h-4 text-accent shrink-0"></i>
+              <span>Yedekten Yükle</span>
+            </button>
+            <button type="button" id="reset-demo-btn" class="app-surface border min-h-[48px] rounded-lg py-3 px-3 text-xs font-bold flex items-center justify-center gap-2 hover:opacity-90 active:scale-[0.98] transition" style="color: var(--danger);">
+              <i data-lucide="rotate-ccw" aria-hidden="true" class="w-4 h-4 shrink-0"></i>
+              <span>Verileri Sıfırla</span>
+            </button>
+            <input type="file" id="restore-json-input" accept=".json,application/json" class="hidden" aria-hidden="true" />
+          </div>
+        </div>
+      `;
+
+      root.querySelectorAll('[data-theme-card]').forEach(btn => {
+        btn.addEventListener('click', () => applyTheme(btn.dataset.themeCard, true));
+      });
+      root.querySelector('#pref-currency').addEventListener('change', (e) => {
+        state.prefs.currency = e.target.value;
+        saveState();
+        renderDesktopSide();
+        showToast(`Para birimi ${e.target.value} olarak güncellendi`);
+      });
+      root.querySelector('#pref-notif').addEventListener('click', () => {
+        state.prefs.notifications = !state.prefs.notifications;
+        saveState();
+        renderThemes(root);
+        if (window.lucide) lucide.createIcons();
+      });
+      root.querySelector('#export-csv-btn').addEventListener('click', exportCsv);
+      root.querySelector('#backup-json-btn').addEventListener('click', exportJsonBackup);
+      const fileInput = root.querySelector('#restore-json-input');
+      root.querySelector('#restore-json-btn').addEventListener('click', () => fileInput.click());
+      fileInput.addEventListener('change', (e) => importJsonBackup(e));
+      root.querySelector('#reset-demo-btn').addEventListener('click', openResetConfirmModal);
+    }
+
+    function exportJsonBackup() {
+      const payload = { app: 'OtoKütük', version: 2, exportedAt: new Date().toISOString(), data: state };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `otokutuk_yedek_${new Date().toISOString().slice(0, 10)}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('JSON yedeği indirildi', 'file-code');
+    }
+
+    function importJsonBackup(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(String(reader.result || ''));
+          const restored = parsed && parsed.data ? parsed.data : parsed;
+          if (!restored || !Array.isArray(restored.vehicles) || !Array.isArray(restored.records)) {
+            showToast('Geçersiz yedek dosyası', 'triangle-alert');
+            return;
+          }
+          state = { ...getDefaultState(), ...restored };
+          saveState();
+          applyTheme(state.theme, false);
+          renderCurrentView();
+          showToast('Yedek başarıyla yüklendi', 'check-circle-2');
+        } catch (err) {
+          showToast('JSON dosyası okunamadı', 'triangle-alert');
+        } finally {
+          event.target.value = '';
+        }
+      };
+      reader.readAsText(file, 'utf-8');
+    }
+
+    function exportCsv() {
+      const v = getActiveVehicle();
+      const recs = getVehicleRecords(v.id);
+      const rows = [
+        ['Tarih', 'Kategori', 'Başlık', 'Kilometre', 'Tutar', 'Yer/Servis', 'Not'].join(';'),
+        ...recs.map(r => [
+          r.date,
+          getCatMeta(r.category).label,
+          `"${(r.title || '').replace(/"/g, '""')}"`,
+          r.odometer,
+          r.amount,
+          `"${(r.place || '').replace(/"/g, '""')}"`,
+          `"${(r.notes || '').replace(/"/g, '""')}"`
+        ].join(';'))
+      ];
+      const blob = new Blob(['\uFEFF' + rows.join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `otokutuk_${v.plate.replace(/\s+/g, '_')}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('CSV raporu indirildi', 'download');
+    }
+
+    // =========================================================
+    // INTERACTIVE GAS STATION MAP PICKER OVERLAY
+    // =========================================================
+    function buildNearbyStations(centerLat, centerLng) {
+      return [
+        { id: 'st1', brand: 'Opet', name: 'Opet Çekmeköy Merkez', area: 'Taşdelen Cad., Çekmeköy', dist: '450 m', lat: centerLat + 0.0028, lng: centerLng + 0.0032, color: '#0369A1' },
+        { id: 'st2', brand: 'Shell', name: 'Shell Şile Yolu', area: 'Şile Otoyolu, Çekmeköy', dist: '1,1 km', lat: centerLat - 0.0035, lng: centerLng + 0.0054, color: '#CA8A04' },
+        { id: 'st3', brand: 'Petrol Ofisi', name: 'PO Madenler İstasyonu', area: 'Madenler Mah., Ümraniye', dist: '1,6 km', lat: centerLat + 0.0052, lng: centerLng - 0.0041, color: '#DC2626' },
+        { id: 'st4', brand: 'BP', name: 'BP Alemdağ Yolu', area: 'Alemdağ Cad., Çekmeköy', dist: '2,2 km', lat: centerLat - 0.0058, lng: centerLng - 0.0036, color: '#15803D' },
+        { id: 'st5', brand: 'TotalEnergies', name: 'TotalEnergies Çekmeköy', area: 'Mehmet Akif Mah., Çekmeköy', dist: '2,7 km', lat: centerLat + 0.0014, lng: centerLng - 0.0072, color: '#EA580C' }
+      ];
+    }
+
+    function openStationPickerOverlay(initialLocation, onPick) {
+      const frame = document.getElementById('phone-frame');
+      const existing = document.getElementById('station-picker-overlay');
+      if (existing) existing.remove();
+
+      let centerLat = initialLocation?.lat ?? 41.0332;
+      let centerLng = initialLocation?.lng ?? 29.1741;
+      let stations = buildNearbyStations(centerLat, centerLng);
+      let selectedStation = stations[0];
+      let leafMap = null;
+      let markerRefs = {};
+      let userMarker = null;
+
+      const overlay = document.createElement('div');
+      overlay.id = 'station-picker-overlay';
+      overlay.className = 'absolute inset-0 z-[66] flex flex-col';
+      overlay.style.background = 'var(--bg)';
+      overlay.style.color = 'var(--text)';
+      overlay.setAttribute('role', 'dialog');
+      overlay.setAttribute('aria-modal', 'true');
+      overlay.setAttribute('aria-label', 'Yakındaki akaryakıt istasyonunu seç');
+
+      overlay.innerHTML = `
+        <div class="app-surface border-b border-app px-4 py-3 flex items-center justify-between gap-2 shrink-0">
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="w-8 h-8 rounded-lg bg-accent-soft flex items-center justify-center shrink-0">
+              <i data-lucide="map-pin" class="w-4 h-4"></i>
+            </span>
+            <div class="min-w-0">
+              <div class="text-sm font-extrabold truncate">İstasyon Seç</div>
+              <div id="sp-subtitle" class="text-[11px] text-muted truncate">Çekmeköy, İstanbul çevresindeki istasyonlar</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button type="button" id="sp-gps-btn" aria-label="Mevcut konumumu bul" title="Konumumu Bul" class="w-9 h-9 rounded-lg app-surface-2 border border-app flex items-center justify-center">
+              <i data-lucide="locate-fixed" class="w-4 h-4 text-accent"></i>
+            </button>
+            <button type="button" id="sp-close-btn" aria-label="Haritayı kapat" class="w-9 h-9 rounded-lg app-surface-2 border border-app flex items-center justify-center">
+              <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+
+        <div id="station-map-canvas" style="height: 280px; width: 100%; background: var(--surface-2); flex-shrink: 0; position: relative; z-index: 1;"></div>
+
+        <div class="flex-1 overflow-y-auto no-scrollbar p-3.5 space-y-2">
+          <div class="flex items-center justify-between px-1 mb-1">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-muted">Yakındaki Benzinlikler</span>
+            <span class="text-[11px] text-muted">${stations.length} istasyon</span>
+          </div>
+          <div id="sp-station-list" class="space-y-2"></div>
+        </div>
+
+        <div class="app-surface border-t border-app p-3.5 shrink-0">
+          <button type="button" id="sp-confirm-btn" class="w-full py-3 rounded-lg text-sm font-bold bg-accent flex items-center justify-center gap-2">
+            <i data-lucide="check" class="w-4 h-4"></i>
+            <span id="sp-confirm-text">${escapeHtml(selectedStation.name)} Seç</span>
+          </button>
+        </div>
+      `;
+
+      frame.appendChild(overlay);
+      if (window.lucide) lucide.createIcons();
+
+      const cleanup = () => {
+        if (leafMap) { leafMap.remove(); leafMap = null; }
+        overlay.remove();
+      };
+
+      const renderList = () => {
+        const listEl = overlay.querySelector('#sp-station-list');
+        listEl.innerHTML = stations.map(st => {
+          const active = selectedStation && selectedStation.id === st.id;
+          return `
+            <button type="button" data-pick-st="${st.id}" class="w-full rounded-lg p-3 border text-left flex items-center gap-3 transition" style="background: ${active ? 'var(--accent-soft)' : 'var(--surface)'}; border-color: ${active ? 'var(--accent)' : 'var(--border)'};">
+              <span class="w-9 h-9 rounded-lg flex items-center justify-center shrink-0 text-white text-xs font-extrabold" style="background: ${st.color};">
+                <i data-lucide="fuel" class="w-4 h-4"></i>
+              </span>
+              <div class="flex-1 min-w-0">
+                <div class="text-xs font-extrabold truncate">${escapeHtml(st.name)}</div>
+                <div class="text-[11px] text-muted truncate">${escapeHtml(st.area)}</div>
+              </div>
+              <span class="text-[11px] font-bold px-2 py-0.5 rounded-full app-surface-2 shrink-0 tabular-nums">${st.dist}</span>
+            </button>
+          `;
+        }).join('');
+        overlay.querySelector('#sp-confirm-text').textContent = `${selectedStation.name} Seç`;
+        if (window.lucide) lucide.createIcons();
+
+        listEl.querySelectorAll('[data-pick-st]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const st = stations.find(x => x.id === btn.dataset.pickSt);
+            if (!st) return;
+            selectedStation = st;
+            renderList();
+            if (leafMap && markerRefs[st.id]) {
+              leafMap.flyTo([st.lat, st.lng], 15, { duration: 0.45 });
+              markerRefs[st.id].openPopup();
+            }
+          });
+        });
+      };
+
+      const initMap = () => {
+        if (!window.L) {
+          overlay.querySelector('#station-map-canvas').innerHTML =
+            '<div class="h-full flex items-center justify-center text-xs text-muted p-4 text-center">Harita katmanı yüklenemedi; aşağıdaki listeden istasyon seçebilirsiniz.</div>';
+          return;
+        }
+        leafMap = L.map('station-map-canvas', { zoomControl: false }).setView([centerLat, centerLng], 14);
+        L.control.zoom({ position: 'bottomright' }).addTo(leafMap);
+        L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {
+          maxZoom: 18,
+          attribution: 'Esri'
+        }).addTo(leafMap);
+
+        userMarker = L.circleMarker([centerLat, centerLng], {
+          radius: 7,
+          fillColor: '#2563EB',
+          color: '#FFFFFF',
+          weight: 2.5,
+          fillOpacity: 1
+        }).addTo(leafMap).bindPopup('Konumunuz');
+
+        stations.forEach(st => {
+          const icon = L.divIcon({
+            className: 'custom-fuel-pin',
+            html: `<div style="width:28px;height:28px;border-radius:9999px;background:${st.color};color:#fff;display:flex;align-items:center;justify-content:center;border:2px solid #fff;box-shadow:0 3px 10px rgba(0,0,0,0.28);font-weight:800;font-size:11px;">⛽</div>`,
+            iconSize: [28, 28],
+            iconAnchor: [14, 14]
+          });
+          const m = L.marker([st.lat, st.lng], { icon })
+            .addTo(leafMap)
+            .bindPopup(`<b>${escapeHtml(st.name)}</b><br><span style="font-size:11px;">${escapeHtml(st.dist)}</span>`);
+          m.on('click', () => {
+            selectedStation = st;
+            renderList();
+          });
+          markerRefs[st.id] = m;
+        });
+
+        setTimeout(() => { if (leafMap) leafMap.invalidateSize(); }, 180);
+      };
+
+      const relocate = (lat, lng, subtitle) => {
+        centerLat = lat;
+        centerLng = lng;
+        stations = buildNearbyStations(lat, lng);
+        selectedStation = stations[0];
+        overlay.querySelector('#sp-subtitle').textContent = subtitle;
+        if (leafMap) {
+          Object.values(markerRefs).forEach(m => leafMap.removeLayer(m));
+          markerRefs = {};
+          if (userMarker) leafMap.removeLayer(userMarker);
+          leafMap.setView([lat, lng], 14);
+          userMarker = L.circleMarker([lat, lng], {
+            radius: 7, fillColor: '#2563EB', color: '#FFFFFF', weight: 2.5, fillOpacity: 1
+          }).addTo(leafMap).bindPopup('Konumunuz');
+          stations.forEach(st => {
+            const icon = L.divIcon({
+              className: 'custom-fuel-pin',
+              html: `<div style="width:28px;height:28px;border-radius:9999px;background:${st.color};color:#fff;display:flex;align-items:center;justify-content:center;border:2px solid #fff;box-shadow:0 3px 10px rgba(0,0,0,0.28);font-weight:800;font-size:11px;">⛽</div>`,
+              iconSize: [28, 28],
+              iconAnchor: [14, 14]
+            });
+            const m = L.marker([st.lat, st.lng], { icon })
+              .addTo(leafMap)
+              .bindPopup(`<b>${escapeHtml(st.name)}</b><br><span style="font-size:11px;">${escapeHtml(st.dist)}</span>`);
+            m.on('click', () => { selectedStation = st; renderList(); });
+            markerRefs[st.id] = m;
+          });
+        }
+        renderList();
+      };
+
+      overlay.querySelector('#sp-close-btn').addEventListener('click', cleanup);
+      overlay.querySelector('#sp-gps-btn').addEventListener('click', () => {
+        const sub = overlay.querySelector('#sp-subtitle');
+        if (!navigator.geolocation) {
+          sub.textContent = 'Canlı konum desteklenmiyor — Çekmeköy gösteriliyor';
+          return;
+        }
+        sub.textContent = 'Konumunuz alınıyor...';
+        navigator.geolocation.getCurrentPosition(
+          (pos) => relocate(pos.coords.latitude, pos.coords.longitude, 'Mevcut konumunuz çevresindeki istasyonlar'),
+          () => { sub.textContent = 'Konum izni alınamadı — Çekmeköy gösteriliyor'; },
+          { enableHighAccuracy: false, timeout: 4500 }
+        );
+      });
+
+      overlay.querySelector('#sp-confirm-btn').addEventListener('click', () => {
+        if (selectedStation && typeof onPick === 'function') {
+          onPick({
+            brand: selectedStation.brand,
+            name: selectedStation.name,
+            label: `${selectedStation.name} (${selectedStation.dist})`,
+            lat: Number(selectedStation.lat.toFixed(5)),
+            lng: Number(selectedStation.lng.toFixed(5))
+          });
+        }
+        cleanup();
+      });
+
+      renderList();
+      initMap();
+    }
+
+    // =========================================================
+    // RECEIPT CAMERA & OCR SCANNER OVERLAY
+    // =========================================================
+    const SAMPLE_RECEIPTS = [
+      { title: 'Opet UltraForce 95', place: 'Opet Çekmeköy', date: TODAY_ISO, liters: 41.80, unitPrice: 49.20, amount: 2056.56 },
+      { title: 'Shell V-Power Kurşunsuz', place: 'Shell Ümraniye', date: TODAY_ISO, liters: 38.50, unitPrice: 49.45, amount: 1903.83 },
+      { title: 'PO V/Max 95', place: 'Petrol Ofisi Kadıköy', date: TODAY_ISO, liters: 45.20, unitPrice: 48.95, amount: 2212.54 }
+    ];
+
+    function openReceiptScannerOverlay(onApply) {
+      const frame = document.getElementById('phone-frame');
+      const existing = document.getElementById('receipt-scanner-overlay');
+      if (existing) existing.remove();
+
+      let mediaStream = null;
+      let scanTimer = null;
+      let extractedData = null;
+      const sample = SAMPLE_RECEIPTS[Math.floor(Math.random() * SAMPLE_RECEIPTS.length)];
+
+      const overlay = document.createElement('div');
+      overlay.id = 'receipt-scanner-overlay';
+      overlay.className = 'absolute inset-0 z-[65] flex flex-col';
+      overlay.style.background = '#09090B';
+      overlay.style.color = '#F4F4F5';
+      overlay.setAttribute('role', 'dialog');
+      overlay.setAttribute('aria-modal', 'true');
+      overlay.setAttribute('aria-label', 'Yakıt fişi kamera tarayıcı');
+
+      overlay.innerHTML = `
+        <div class="flex items-center justify-between px-4 py-3 border-b shrink-0" style="border-color: rgba(255,255,255,0.12);">
+          <div class="flex items-center gap-2">
+            <i data-lucide="scan-line" class="w-4 h-4" style="color: var(--accent);"></i>
+            <span class="text-sm font-bold">Yakıt Fişi Tara</span>
+          </div>
+          <button type="button" id="ocr-close-btn" aria-label="Tarayıcıyı kapat" class="w-9 h-9 rounded-full flex items-center justify-center" style="background: rgba(255,255,255,0.12);">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <div class="flex-1 p-4 flex flex-col items-center justify-center gap-4 overflow-y-auto no-scrollbar">
+          <!-- Viewfinder -->
+          <div id="ocr-viewfinder" class="relative w-full max-w-[300px] aspect-[3/4] rounded-lg overflow-hidden flex items-center justify-center border" style="background: #141418; border-color: rgba(255,255,255,0.15);">
+            <video id="ocr-video" autoplay playsinline muted class="hidden w-full h-full object-cover"></video>
+            <img id="ocr-preview-img" alt="Seçilen fiş görseli" class="hidden w-full h-full object-cover" />
+
+            <!-- Simulated Thermal Receipt Preview -->
+            <div id="ocr-mock-receipt" class="w-[74%] rounded-lg p-3.5 text-left font-mono shadow-2xl" style="background: #F8FAFC; color: #0F172A; font-size: 10px; line-height: 1.45;">
+              <div class="text-center font-bold border-b border-dashed border-slate-300 pb-1.5 mb-1.5">
+                <div>${escapeHtml(sample.place.toUpperCase())}</div>
+                <div style="font-size: 8.5px; color: #475569;">AKARYAKIT SATIŞ FİŞİ</div>
+              </div>
+              <div class="flex justify-between"><span>TARİH:</span><span>${formatDateTR(sample.date)}</span></div>
+              <div class="flex justify-between"><span>ÜRÜN:</span><span>95 OKTAN</span></div>
+              <div class="flex justify-between"><span>MİKTAR:</span><span>${sample.liters.toFixed(2)} LT</span></div>
+              <div class="flex justify-between"><span>BİRİM FİYAT:</span><span>${state.prefs.currency}${sample.unitPrice.toFixed(2)}</span></div>
+              <div class="border-t border-dashed border-slate-300 mt-1.5 pt-1.5 flex justify-between font-bold" style="font-size: 11px;">
+                <span>TOPLAM:</span><span>${state.prefs.currency}${Math.round(sample.amount)}</span>
+              </div>
+              <div class="mt-2 text-center" style="font-size: 8px; color: #64748B;">* * * ÖRNEK FİŞ GÖRÜNÜMÜ * * *</div>
+            </div>
+
+            <!-- Corner Brackets -->
+            <div class="pointer-events-none absolute inset-4 rounded-lg border border-white/20">
+              <span class="absolute -top-0.5 -left-0.5 w-6 h-6 border-t-4 border-l-4 rounded-tl-xl" style="border-color: var(--accent);"></span>
+              <span class="absolute -top-0.5 -right-0.5 w-6 h-6 border-t-4 border-r-4 rounded-tr-xl" style="border-color: var(--accent);"></span>
+              <span class="absolute -bottom-0.5 -left-0.5 w-6 h-6 border-b-4 border-l-4 rounded-bl-xl" style="border-color: var(--accent);"></span>
+              <span class="absolute -bottom-0.5 -right-0.5 w-6 h-6 border-b-4 border-r-4 rounded-br-xl" style="border-color: var(--accent);"></span>
+            </div>
+
+            <!-- Laser Scan Line -->
+            <div id="ocr-laser" class="ocr-scan-line hidden"></div>
+          </div>
+
+          <!-- Status / Extracted Result -->
+          <div id="ocr-status" class="w-full max-w-[300px] text-center text-xs" style="color: #CBD5E1;">
+            Fişi çerçeve içine hizalayın veya örnek fiş ile otomatik okumayı deneyin.
+          </div>
+
+          <div id="ocr-result-card" class="hidden w-full max-w-[300px] rounded-lg p-3 space-y-2 border text-xs" style="background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.16);"></div>
+        </div>
+
+        <div class="p-4 border-t space-y-2 shrink-0" style="border-color: rgba(255,255,255,0.12);">
+          <div id="ocr-action-row" class="grid grid-cols-2 gap-2">
+            <button type="button" id="ocr-cam-btn" class="py-2.5 px-3 rounded-lg text-xs font-bold flex items-center justify-center gap-1.5" style="background: rgba(255,255,255,0.12);">
+              <i data-lucide="camera" class="w-4 h-4"></i>
+              Kamerayı Aç
+            </button>
+            <button type="button" id="ocr-file-btn" class="py-2.5 px-3 rounded-lg text-xs font-bold flex items-center justify-center gap-1.5" style="background: rgba(255,255,255,0.12);">
+              <i data-lucide="image" class="w-4 h-4"></i>
+              Fiş Fotoğrafı
+            </button>
+          </div>
+          <button type="button" id="ocr-scan-btn" class="w-full py-3 rounded-lg text-sm font-bold flex items-center justify-center gap-2 bg-accent">
+            <i data-lucide="scan-line" class="w-4 h-4"></i>
+            Fişi Tara ve Oku
+          </button>
+          <button type="button" id="ocr-apply-btn" class="hidden w-full py-3 rounded-lg text-sm font-bold flex items-center justify-center gap-2 bg-accent">
+            <i data-lucide="check" class="w-4 h-4"></i>
+            Bilgileri Forma Aktar
+          </button>
+          <input type="file" id="ocr-file-input" accept="image/*" capture="environment" class="hidden" aria-hidden="true" />
+        </div>
+      `;
+
+      frame.appendChild(overlay);
+      if (window.lucide) lucide.createIcons();
+
+      const cleanup = () => {
+        clearTimeout(scanTimer);
+        if (mediaStream) {
+          mediaStream.getTracks().forEach(t => t.stop());
+          mediaStream = null;
+        }
+        overlay.remove();
+      };
+
+      const statusEl = overlay.querySelector('#ocr-status');
+      const laserEl = overlay.querySelector('#ocr-laser');
+      const resultCard = overlay.querySelector('#ocr-result-card');
+      const scanBtn = overlay.querySelector('#ocr-scan-btn');
+      const applyBtn = overlay.querySelector('#ocr-apply-btn');
+      const videoEl = overlay.querySelector('#ocr-video');
+      const previewImg = overlay.querySelector('#ocr-preview-img');
+      const mockReceipt = overlay.querySelector('#ocr-mock-receipt');
+      const fileInput = overlay.querySelector('#ocr-file-input');
+
+      overlay.querySelector('#ocr-close-btn').addEventListener('click', cleanup);
+
+      overlay.querySelector('#ocr-cam-btn').addEventListener('click', async () => {
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+          statusEl.textContent = 'Bu görünümde canlı kamera erişimi yok; fotoğraf seçebilir veya örnek fişi tarayabilirsiniz.';
+          return;
+        }
+        try {
+          mediaStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } });
+          videoEl.srcObject = mediaStream;
+          videoEl.classList.remove('hidden');
+          previewImg.classList.add('hidden');
+          mockReceipt.classList.add('hidden');
+          statusEl.textContent = 'Kamera açık. Fişi çerçeveye getirip "Fişi Tara ve Oku"ya basın.';
+        } catch (err) {
+          statusEl.textContent = 'Kamera izni verilmedi. Fotoğraf yükleyebilir veya örnek fiş ile devam edebilirsiniz.';
+        }
+      });
+
+      overlay.querySelector('#ocr-file-btn').addEventListener('click', () => fileInput.click());
+      fileInput.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          if (mediaStream) { mediaStream.getTracks().forEach(t => t.stop()); mediaStream = null; }
+          videoEl.classList.add('hidden');
+          mockReceipt.classList.add('hidden');
+          previewImg.src = String(reader.result || '');
+          previewImg.classList.remove('hidden');
+          statusEl.textContent = 'Fotoğraf yüklendi. Verileri çıkarmak için "Fişi Tara ve Oku"ya basın.';
+        };
+        reader.readAsDataURL(file);
+      });
+
+      scanBtn.addEventListener('click', () => {
+        laserEl.classList.remove('hidden');
+        resultCard.classList.add('hidden');
+        scanBtn.disabled = true;
+        scanBtn.style.opacity = '0.7';
+        statusEl.textContent = 'Fiş metni ve tutarlar okunuyor...';
+
+        scanTimer = setTimeout(() => {
+          laserEl.classList.add('hidden');
+          extractedData = sample;
+          statusEl.textContent = 'Okuma tamamlandı! Değerleri kontrol edip forma aktarabilirsiniz.';
+          resultCard.innerHTML = `
+            <div class="flex justify-between"><span class="opacity-70">İstasyon</span><span class="font-bold">${escapeHtml(extractedData.place)}</span></div>
+            <div class="flex justify-between"><span class="opacity-70">Litre</span><span class="font-bold tabular-nums">${extractedData.liters.toFixed(2)} L</span></div>
+            <div class="flex justify-between"><span class="opacity-70">Birim Fiyat</span><span class="font-bold tabular-nums">${state.prefs.currency}${extractedData.unitPrice.toFixed(2)}/L</span></div>
+            <div class="flex justify-between pt-1.5 border-t" style="border-color: rgba(255,255,255,0.14);">
+              <span class="opacity-70">Toplam Tutar</span>
+              <span class="font-extrabold tabular-nums" style="color: var(--accent);">${formatMoney(Math.round(extractedData.amount))}</span>
+            </div>
+          `;
+          resultCard.classList.remove('hidden');
+          scanBtn.classList.add('hidden');
+          applyBtn.classList.remove('hidden');
+        }, 1250);
+      });
+
+      applyBtn.addEventListener('click', () => {
+        if (extractedData && typeof onApply === 'function') onApply(extractedData);
+        cleanup();
+      });
+    }
+
+    // =========================================================
+    // MODALS (BOTTOM SHEETS)
+    // =========================================================
+    function closeModal() {
+      const root = document.getElementById('modal-root');
+      root.classList.add('hidden');
+      root.innerHTML = '';
+    }
+
+    function openModalShell(title, bodyHtml, footerHtml = '') {
+      const root = document.getElementById('modal-root');
+      root.classList.remove('hidden');
+      root.innerHTML = `
+        <div role="dialog" aria-modal="true" aria-labelledby="modal-title" class="sheet-panel shadow-2xl">
+          <div class="flex justify-center pt-2.5 pb-1" aria-hidden="true">
+            <div class="w-10 h-1 rounded-full" style="background: var(--border);"></div>
+          </div>
+          <div class="flex items-center justify-between px-4 py-2 border-b border-app shrink-0">
+            <h3 id="modal-title" class="text-sm font-extrabold">${title}</h3>
+            <button type="button" id="modal-close-btn" aria-label="Pencereyi kapat" class="w-10 h-10 rounded-full app-surface-2 flex items-center justify-center">
+              <i data-lucide="x" aria-hidden="true" class="w-4 h-4"></i>
+            </button>
+          </div>
+          <div id="modal-body" class="overflow-y-auto no-scrollbar p-4 space-y-3 flex-1">
+            ${bodyHtml}
+          </div>
+          ${footerHtml ? `<div class="p-4 pt-2 border-t border-app shrink-0">${footerHtml}</div>` : ''}
+        </div>
+      `;
+      root.onclick = (e) => { if (e.target === root) closeModal(); };
+      root.querySelector('#modal-close-btn').addEventListener('click', closeModal);
+      if (window.lucide) lucide.createIcons();
+    }
+
+    // -------------------- QUICK ODOMETER MODAL --------------------
+    function openOdoModal() {
+      const v = getActiveVehicle();
+      openModalShell(
+        'Kilometre Güncelle',
+        `
+          <div class="app-surface-2 border border-app rounded-lg p-3 flex items-center justify-between text-xs">
+            <span class="text-muted">Mevcut Kilometre</span>
+            <span class="font-extrabold tabular-nums">${formatNumber(v.odometer)} km</span>
+          </div>
+          <div>
+            <label for="quick-odo-input" class="text-xs font-semibold text-muted block mb-1">Yeni Kilometre (km)</label>
+            <input id="quick-odo-input" type="number" value="${v.odometer}" min="0" />
+            <p id="err-quick-odo" role="alert" class="hidden text-xs font-semibold mt-1" style="color: var(--danger);"></p>
+          </div>
+        `,
+        `<button type="button" id="save-quick-odo-btn" class="w-full py-3 rounded-lg font-bold text-sm bg-accent">Güncelle</button>`
+      );
+      const inp = document.getElementById('quick-odo-input');
+      inp.focus();
+      inp.select();
+      document.getElementById('save-quick-odo-btn').addEventListener('click', () => {
+        const val = parseInt(inp.value, 10);
+        const err = document.getElementById('err-quick-odo');
+        if (isNaN(val) || val < 0) {
+          inp.setAttribute('aria-invalid', 'true');
+          err.textContent = 'Geçerli bir kilometre değeri girin.';
+          err.classList.remove('hidden');
+          return;
+        }
+        v.odometer = val;
+        saveState();
+        closeModal();
+        renderCurrentView();
+        showToast(`Kilometre ${formatNumber(val)} km yapıldı`, 'gauge');
+      });
+    }
+
+    // -------------------- ADD / EDIT RECORD MODAL --------------------
+    function openAddEditModal(mode = 'add', initialCategory = 'fuel', existingRec = null) {
+      const v = getActiveVehicle();
+      const isEdit = mode === 'edit' && existingRec;
+      let selectedCat = isEdit ? existingRec.category : initialCategory;
+      let activeBrush = 'painted';
+      let modalZoneStatuses = isEdit ? getAccidentZoneStatuses(existingRec) : {};
+      let modalLocation = (isEdit && existingRec.extra?.location) ? { ...existingRec.extra.location } : null;
+
+      function renderForm(draft = null) {
+        const curTitle = draft ? draft.title : (isEdit ? existingRec.title : '');
+        const curAmt = draft ? draft.amount : (isEdit ? existingRec.amount : '');
+        const curOdo = draft ? draft.odometer : (isEdit ? existingRec.odometer : v.odometer);
+        const curDate = draft ? draft.date : (isEdit ? existingRec.date : TODAY_ISO);
+        const curPlace = draft ? draft.place : (isEdit ? existingRec.place : '');
+        const curNotes = draft ? draft.notes : (isEdit ? existingRec.notes : '');
+        const ex = isEdit ? (existingRec.extra || {}) : {};
+
+        const dynamicFields = selectedCat === 'fuel' ? `
+          <button type="button" id="open-receipt-scan-btn" class="w-full rounded-lg p-3 border text-left flex items-center gap-3 transition active:scale-[0.99] hover:opacity-95" style="background: var(--accent-soft); border-color: var(--accent);">
+            <span class="w-10 h-10 rounded-lg flex items-center justify-center shrink-0 bg-accent">
+              <i data-lucide="scan-line" aria-hidden="true" class="w-5 h-5"></i>
+            </span>
+            <span class="flex-1 min-w-0">
+              <span class="block text-xs font-extrabold" style="color: var(--accent);">Fişi Kamera ile Tara</span>
+              <span class="block text-[11px] text-muted mt-0.5 truncate">Litre, birim fiyat, tarih ve tutarı otomatik doldur</span>
+            </span>
+            <i data-lucide="camera" aria-hidden="true" class="w-4 h-4 shrink-0" style="color: var(--accent);"></i>
+          </button>
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label for="f-liters" class="text-xs font-semibold text-muted block mb-1">Litre</label>
+              <input id="f-liters" type="number" step="0.1" placeholder="42.5" value="${ex.liters || ''}" />
+            </div>
+            <div>
+              <label for="f-uprice" class="text-xs font-semibold text-muted block mb-1">Birim Fiyat (${state.prefs.currency}/L)</label>
+              <input id="f-uprice" type="number" step="0.01" placeholder="49.00" value="${ex.unitPrice || ''}" />
+            </div>
+          </div>
+          <div class="rounded-lg app-surface-2 border border-app p-3 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2 min-w-0">
+                <i data-lucide="map-pin" aria-hidden="true" class="w-4 h-4 text-accent shrink-0"></i>
+                <div class="min-w-0">
+                  <div class="text-xs font-bold leading-tight">Konumu Kaydet <span class="text-muted font-medium">(Opsiyonel)</span></div>
+                  <div id="f-loc-status" class="text-[11px] text-muted truncate">${modalLocation ? escapeHtml(modalLocation.label) : 'İstasyon koordinatını bu kayda ekle'}</div>
+                </div>
+              </div>
+              <button type="button" id="f-loc-map-btn" class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-accent-soft shrink-0 flex items-center gap-1 hover:opacity-90">
+                <i data-lucide="map" aria-hidden="true" class="w-3.5 h-3.5"></i>
+                Harita
+              </button>
+              <button type="button" id="f-loc-toggle-btn" role="switch" aria-checked="${Boolean(modalLocation)}" aria-label="Yakıt alım konumunu kaydet" class="min-w-[44px] h-7 flex items-center justify-end shrink-0">
+                <span id="f-loc-track" class="w-11 h-6 rounded-full p-0.5 transition-colors flex items-center ${modalLocation ? 'bg-accent justify-end' : 'app-surface justify-start border border-app'}">
+                  <span class="w-5 h-5 rounded-full shadow" style="background: ${modalLocation ? 'var(--accent-contrast)' : 'var(--text-muted)'}; opacity: ${modalLocation ? '1' : '0.45'};"></span>
+                </span>
+              </button>
+            </div>
+            <div id="f-loc-detail" class="${modalLocation ? '' : 'hidden'} flex items-center gap-2 pt-1">
+              <input id="f-loc-label" type="text" placeholder="Örn: Çekmeköy, İstanbul" value="${escapeHtml(modalLocation?.label || '')}" class="flex-1 text-xs py-2" />
+              <span id="f-loc-coords" class="text-[10px] font-mono text-muted shrink-0 tabular-nums">${modalLocation?.lat != null ? `${Number(modalLocation.lat).toFixed(4)}, ${Number(modalLocation.lng).toFixed(4)}` : ''}</span>
+            </div>
+          </div>
+        ` : selectedCat === 'part' ? `
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label for="f-pbrand" class="text-xs font-semibold text-muted block mb-1">Parça Markası / OEM</label>
+              <input id="f-pbrand" type="text" placeholder="Bosch, Valeo, OEM" value="${escapeHtml(ex.partBrand || '')}" />
+            </div>
+            <div>
+              <label for="f-warranty" class="text-xs font-semibold text-muted block mb-1">Garanti (Ay)</label>
+              <input id="f-warranty" type="number" value="${ex.warrantyMonths ?? 12}" min="0" />
+            </div>
+          </div>
+        ` : (selectedCat === 'fault' || selectedCat === 'repair') ? `
+          <div>
+            <label for="f-symptom" class="text-xs font-semibold text-muted block mb-1">Arıza / Yapılan İşlem</label>
+            <input id="f-symptom" type="text" placeholder="Örn: Sensör değişimi, kablo onarımı" value="${escapeHtml(ex.action || ex.symptom || '')}" />
+          </div>
+        ` : selectedCat === 'accident' ? `
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label for="f-fault-ratio" class="text-xs font-semibold text-muted block mb-1">Kusur Durumu</label>
+              <select id="f-fault-ratio">
+                <option value="Karşı Taraf %100" ${ex.faultRatio === 'Karşı Taraf %100' ? 'selected' : ''}>Karşı Taraf %100</option>
+                <option value="Kendi Kusurum" ${ex.faultRatio === 'Kendi Kusurum' ? 'selected' : ''}>Kendi Kusurum</option>
+                <option value="Paylaşımlı %50" ${ex.faultRatio === 'Paylaşımlı %50' ? 'selected' : ''}>Paylaşımlı %50</option>
+                <option value="Tek Taraflı" ${ex.faultRatio === 'Tek Taraflı' ? 'selected' : ''}>Tek Taraflı</option>
+              </select>
+            </div>
+            <div>
+              <label for="f-insurance" class="text-xs font-semibold text-muted block mb-1">Sigorta / Kasko</label>
+              <input id="f-insurance" type="text" placeholder="Kasko / Trafik" value="${escapeHtml(ex.insurance || '')}" />
+            </div>
+          </div>
+          <div class="rounded-lg app-surface-2 border border-app p-3 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold">Hasarlı Alanı İşaretle</span>
+              <span class="text-[11px] text-muted">Önce durum seç, sonra parçaya dokun</span>
+            </div>
+            <div class="grid grid-cols-4 gap-1" id="brush-picker">
+              ${Object.values(DAMAGE_STATUSES).map(st => `
+                <button type="button" data-brush="${st.id}" aria-pressed="${activeBrush === st.id}"
+                  class="py-1.5 px-1 rounded-lg text-[10px] font-bold border transition flex flex-col items-center gap-1"
+                  style="background: ${activeBrush === st.id ? st.color + '22' : 'var(--surface)'}; border-color: ${activeBrush === st.id ? st.color : 'var(--border)'}; color: ${st.id === 'original' ? 'var(--text-muted)' : st.color};">
+                  <span class="w-3 h-3 rounded-[3px]" style="background: ${st.color};"></span>
+                  <span class="leading-tight text-center">${st.label.replace('Lokal Boyalı', 'Lokal Boya')}</span>
+                </button>
+              `).join('')}
+            </div>
+            <div id="modal-expertise-map">
+              ${buildExpertiseMapSvg(modalZoneStatuses, null, 'mod')}
+            </div>
+            <div id="modal-zone-summary" class="flex flex-wrap gap-1 min-h-[20px]"></div>
+          </div>
+        ` : `
+          <div>
+            <label for="f-next-km" class="text-xs font-semibold text-muted block mb-1">Sonraki Bakım Kilometresi</label>
+            <input id="f-next-km" type="number" value="${ex.nextKm || (v.odometer || 0) + 10000}" />
+          </div>
+        `;
+
+        openModalShell(
+          isEdit ? 'Kaydı Düzenle' : 'Yeni Kayıt Ekle',
+          `
+            <div class="grid grid-cols-3 gap-1.5">
+              ${Object.values(CATEGORIES).map(c => `
+                <button type="button" data-pick-cat="${c.id}" class="py-2 px-1.5 rounded-lg border text-center transition flex flex-col items-center gap-1 ${selectedCat === c.id ? 'bg-accent border-transparent' : 'app-surface-2 border-app text-muted'}">
+                  <i data-lucide="${c.icon}" class="w-4 h-4"></i>
+                  <span class="text-[11px] font-bold leading-tight">${c.short}</span>
+                </button>
+              `).join('')}
+            </div>
+
+            <div>
+              <label for="f-title" class="text-xs font-semibold text-muted block mb-1">Başlık / Açıklama</label>
+              <input id="f-title" type="text" value="${escapeHtml(curTitle)}" placeholder="Örn: ${selectedCat === 'fuel' ? 'Opet 95 Oktan' : selectedCat === 'part' ? 'Arka Fren Diski' : selectedCat === 'accident' ? 'Sol Ön Çamurluk Boya' : selectedCat === 'fault' ? 'Ateşleme Bobini Arızası' : 'Periyodik Bakım'}" />
+            </div>
+
+            <div class="grid grid-cols-2 gap-2.5">
+              <div>
+                <label for="f-amount" class="text-xs font-semibold text-muted block mb-1">Tutar (${state.prefs.currency}) *</label>
+                <input id="f-amount" type="number" step="0.01" min="0.01" placeholder="1500" value="${curAmt}" aria-describedby="err-f-amount" />
+                <p id="err-f-amount" role="alert" class="hidden text-xs font-semibold mt-1" style="color: var(--danger);"></p>
+              </div>
+              <div>
+                <label for="f-odo" class="text-xs font-semibold text-muted block mb-1">Kilometre (km)</label>
+                <input id="f-odo" type="number" value="${curOdo}" />
+              </div>
+            </div>
+
+            ${dynamicFields}
+
+            <div class="grid grid-cols-2 gap-2.5">
+              <div>
+                <label for="f-date" class="text-xs font-semibold text-muted block mb-1">Tarih</label>
+                <input id="f-date" type="date" value="${curDate}" />
+              </div>
+              <div>
+                <label for="f-place" class="text-xs font-semibold text-muted block mb-1">İstasyon / Servis</label>
+                <input id="f-place" type="text" placeholder="Örn: Yetkili Servis" value="${escapeHtml(curPlace)}" />
+              </div>
+            </div>
+
+            <div>
+              <label for="f-notes" class="text-xs font-semibold text-muted block mb-1">Notlar</label>
+              <textarea id="f-notes" rows="2" placeholder="Ek detay veya fatura notu...">${escapeHtml(curNotes)}</textarea>
+            </div>
+          `,
+          `<button type="button" id="save-record-btn" class="w-full py-3 rounded-lg font-bold text-sm bg-accent active:scale-[0.98] transition">${isEdit ? 'Değişiklikleri Kaydet' : 'Kaydı Kaydet'}</button>`
+        );
+
+        const body = document.getElementById('modal-body');
+        body.querySelectorAll('[data-pick-cat]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const currentDraft = {
+              title: body.querySelector('#f-title').value,
+              amount: body.querySelector('#f-amount').value,
+              odometer: body.querySelector('#f-odo').value,
+              date: body.querySelector('#f-date').value,
+              place: body.querySelector('#f-place').value,
+              notes: body.querySelector('#f-notes').value
+            };
+            selectedCat = btn.dataset.pickCat;
+            renderForm(currentDraft);
+          });
+        });
+
+        // Interactive expertise map bindings in Add/Edit modal
+        const refreshModalMap = () => {
+          const mapWrap = body.querySelector('#modal-expertise-map');
+          const sumWrap = body.querySelector('#modal-zone-summary');
+          if (!mapWrap || !sumWrap) return;
+          mapWrap.innerHTML = buildExpertiseMapSvg(modalZoneStatuses, null, 'mod');
+          const entries = Object.entries(modalZoneStatuses);
+          sumWrap.innerHTML = entries.length
+            ? entries.map(([zid, st]) => {
+                const z = DAMAGE_ZONES.find(x => x.id === zid);
+                const sm = DAMAGE_STATUSES[st];
+                return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-bold" style="background: ${sm.color}20; color: ${sm.color};">${z ? z.label : zid}: ${sm.label}</span>`;
+              }).join('')
+            : '<span class="text-[11px] text-muted">Henüz işaretlenen parça yok (tümü orijinal).</span>';
+          mapWrap.querySelectorAll('[data-mod-zone]').forEach(el => {
+            const toggle = () => {
+              const zid = el.dataset.modZone;
+              if (activeBrush === 'original' || modalZoneStatuses[zid] === activeBrush) {
+                delete modalZoneStatuses[zid];
+              } else {
+                modalZoneStatuses[zid] = activeBrush;
+              }
+              refreshModalMap();
+            };
+            el.addEventListener('click', toggle);
+            el.addEventListener('keydown', (e) => {
+              if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); }
+            });
+          });
+        };
+        body.querySelectorAll('[data-brush]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            activeBrush = btn.dataset.brush;
+            body.querySelectorAll('[data-brush]').forEach(b => {
+              const st = DAMAGE_STATUSES[b.dataset.brush];
+              const on = b.dataset.brush === activeBrush;
+              b.setAttribute('aria-pressed', on);
+              b.style.background = on ? st.color + '22' : 'var(--surface)';
+              b.style.borderColor = on ? st.color : 'var(--border)';
+            });
+          });
+        });
+        if (selectedCat === 'accident') refreshModalMap();
+
+        const scanBtn = body.querySelector('#open-receipt-scan-btn');
+        if (scanBtn) {
+          scanBtn.addEventListener('click', () => {
+            openReceiptScannerOverlay((ocr) => {
+              const titleEl = body.querySelector('#f-title');
+              const amtEl = body.querySelector('#f-amount');
+              const litEl = body.querySelector('#f-liters');
+              const upEl = body.querySelector('#f-uprice');
+              const dateEl = body.querySelector('#f-date');
+              const placeEl = body.querySelector('#f-place');
+              if (titleEl) titleEl.value = ocr.title;
+              if (litEl) litEl.value = ocr.liters.toFixed(2);
+              if (upEl) upEl.value = ocr.unitPrice.toFixed(2);
+              if (amtEl) {
+                amtEl.value = Math.round(ocr.amount);
+                amtEl.removeAttribute('aria-invalid');
+                const err = body.querySelector('#err-f-amount');
+                if (err) err.classList.add('hidden');
+              }
+              if (dateEl) dateEl.value = ocr.date;
+              if (placeEl) placeEl.value = ocr.place;
+              showToast('Fiş bilgileri otomatik dolduruldu', 'scan-line');
+            });
+          });
+        }
+
+        // Optional fuel location switch
+        const locToggleBtn = body.querySelector('#f-loc-toggle-btn');
+        if (locToggleBtn) {
+          const syncLocUI = () => {
+            const on = Boolean(modalLocation);
+            locToggleBtn.setAttribute('aria-checked', on);
+            const track = body.querySelector('#f-loc-track');
+            const detail = body.querySelector('#f-loc-detail');
+            const status = body.querySelector('#f-loc-status');
+            const labelIn = body.querySelector('#f-loc-label');
+            const coordsEl = body.querySelector('#f-loc-coords');
+            track.className = `w-11 h-6 rounded-full p-0.5 transition-colors flex items-center ${on ? 'bg-accent justify-end' : 'app-surface justify-start border border-app'}`;
+            track.firstElementChild.style.background = on ? 'var(--accent-contrast)' : 'var(--text-muted)';
+            track.firstElementChild.style.opacity = on ? '1' : '0.45';
+            detail.classList.toggle('hidden', !on);
+            if (on) {
+              status.textContent = modalLocation.label || 'Konum eklendi';
+              if (labelIn) labelIn.value = modalLocation.label || '';
+              if (coordsEl) coordsEl.textContent = modalLocation.lat != null ? `${Number(modalLocation.lat).toFixed(4)}, ${Number(modalLocation.lng).toFixed(4)}` : '';
+            } else {
+              status.textContent = 'İstasyon koordinatını bu kayda ekle';
+            }
+          };
+
+          const launchStationPicker = () => {
+            openStationPickerOverlay(modalLocation, (picked) => {
+              modalLocation = { label: picked.label, lat: picked.lat, lng: picked.lng };
+              const placeIn = body.querySelector('#f-place');
+              if (placeIn) placeIn.value = picked.name;
+              const titleIn = body.querySelector('#f-title');
+              if (titleIn && !titleIn.value.trim()) titleIn.value = picked.brand + ' Akaryakıt';
+              syncLocUI();
+              showToast(`${picked.name} seçildi`, 'map-pin');
+            });
+          };
+
+          const mapBtn = body.querySelector('#f-loc-map-btn');
+          if (mapBtn) mapBtn.addEventListener('click', launchStationPicker);
+
+          locToggleBtn.addEventListener('click', () => {
+            if (modalLocation) {
+              modalLocation = null;
+              syncLocUI();
+              return;
+            }
+            launchStationPicker();
+          });
+
+          const locLabelIn = body.querySelector('#f-loc-label');
+          if (locLabelIn) {
+            locLabelIn.addEventListener('input', (e) => {
+              if (!modalLocation) modalLocation = { label: '', lat: null, lng: null };
+              modalLocation.label = e.target.value;
+              body.querySelector('#f-loc-status').textContent = e.target.value || 'Konum eklendi';
+            });
+          }
+        }
+
+        const fLit = body.querySelector('#f-liters');
+        const fUp = body.querySelector('#f-uprice');
+        const fAmt = body.querySelector('#f-amount');
+        if (fLit && fUp) {
+          const calc = () => {
+            const l = parseFloat(fLit.value);
+            const p = parseFloat(fUp.value);
+            if (!isNaN(l) && !isNaN(p) && l > 0 && p > 0) {
+              fAmt.value = Math.round(l * p);
+            }
+          };
+          fLit.addEventListener('input', calc);
+          fUp.addEventListener('input', calc);
+        }
+
+        document.getElementById('save-record-btn').addEventListener('click', () => {
+          const title = (body.querySelector('#f-title').value || '').trim() || getCatMeta(selectedCat).label;
+          const amount = parseFloat(body.querySelector('#f-amount').value);
+          const odo = parseInt(body.querySelector('#f-odo').value, 10) || v.odometer;
+          const date = body.querySelector('#f-date').value || TODAY_ISO;
+          const place = (body.querySelector('#f-place').value || '').trim();
+          const notes = (body.querySelector('#f-notes').value || '').trim();
+
+          const amtInput = body.querySelector('#f-amount');
+          const amtErr = body.querySelector('#err-f-amount');
+          if (isNaN(amount) || amount <= 0) {
+            amtInput.setAttribute('aria-invalid', 'true');
+            amtErr.textContent = '0’dan büyük bir tutar girin.';
+            amtErr.classList.remove('hidden');
+            amtInput.focus();
+            return;
+          }
+          amtInput.removeAttribute('aria-invalid');
+          amtErr.classList.add('hidden');
+
+          const extra = {};
+          if (selectedCat === 'fuel') {
+            extra.liters = parseFloat(body.querySelector('#f-liters')?.value) || 0;
+            extra.unitPrice = parseFloat(body.querySelector('#f-uprice')?.value) || 0;
+            extra.fullTank = true;
+            if (modalLocation) {
+              const finalLabel = (body.querySelector('#f-loc-label')?.value || modalLocation.label || '').trim();
+              if (finalLabel || modalLocation.lat != null) {
+                extra.location = {
+                  label: finalLabel || 'Kaydedilen Konum',
+                  lat: modalLocation.lat,
+                  lng: modalLocation.lng
+                };
+              }
+            }
+          } else if (selectedCat === 'part') {
+            extra.partName = title;
+            extra.partBrand = (body.querySelector('#f-pbrand')?.value || '').trim() || 'Belirtilmedi';
+            extra.warrantyMonths = parseInt(body.querySelector('#f-warranty')?.value, 10) || 0;
+          } else if (selectedCat === 'fault' || selectedCat === 'repair') {
+            extra.action = (body.querySelector('#f-symptom')?.value || '').trim();
+            extra.status = 'Tamamlandı';
+          } else if (selectedCat === 'accident') {
+            extra.faultRatio = body.querySelector('#f-fault-ratio')?.value || 'Belirtilmedi';
+            extra.insurance = (body.querySelector('#f-insurance')?.value || '').trim() || '-';
+            extra.zoneStatuses = { ...modalZoneStatuses };
+            extra.zones = Object.keys(modalZoneStatuses);
+          } else if (selectedCat === 'maintenance') {
+            const nkm = parseInt(body.querySelector('#f-next-km')?.value, 10);
+            extra.nextKm = nkm;
+            if (nkm > v.odometer) v.nextServiceKm = nkm;
+          }
+
+          if (isEdit) {
+            Object.assign(existingRec, { category: selectedCat, title, date, odometer: odo, amount, place, notes, extra });
+            showToast('Kayıt güncellendi');
+          } else {
+            state.records.unshift({
+              id: 'r_' + Date.now(),
+              vehicleId: v.id,
+              category: selectedCat,
+              title,
+              date,
+              odometer: odo,
+              amount,
+              place,
+              notes,
+              extra
+            });
+            showToast('Kayıt başarıyla eklendi');
+          }
+
+          if (odo > v.odometer) v.odometer = odo;
+          saveState();
+          closeModal();
+          renderCurrentView();
+        });
+      }
+
+      renderForm();
+    }
+
+    // -------------------- DETAIL MODAL --------------------
+    function openDetailModal(recId) {
+      const r = state.records.find(x => x.id === recId);
+      if (!r) return;
+      const cat = getCatMeta(r.category);
+      const extraRows = [];
+      if (r.extra?.liters) extraRows.push(['Litre', `${formatNumber(r.extra.liters, 1)} L`]);
+      if (r.extra?.unitPrice) extraRows.push(['Birim Fiyat', `${state.prefs.currency}${formatNumber(r.extra.unitPrice, 2)} / L`]);
+      if (r.extra?.location) {
+        const loc = r.extra.location;
+        const coordText = loc.lat != null && loc.lng != null ? ` (${Number(loc.lat).toFixed(4)}, ${Number(loc.lng).toFixed(4)})` : '';
+        extraRows.push(['Alım Konumu', `${loc.label || 'Kaydedilen Konum'}${coordText}`]);
+      }
+      if (r.extra?.partBrand) extraRows.push(['Parça Markası', r.extra.partBrand]);
+      if (r.extra?.warrantyMonths) extraRows.push(['Garanti Süresi', `${r.extra.warrantyMonths} Ay`]);
+      if (r.extra?.symptom) extraRows.push(['Belirti', r.extra.symptom]);
+      if (r.extra?.action) extraRows.push(['Yapılan İşlem', r.extra.action]);
+      if (r.extra?.faultRatio) extraRows.push(['Kusur Durumu', r.extra.faultRatio]);
+      if (r.extra?.insurance) extraRows.push(['Sigorta / Kasko', r.extra.insurance]);
+      const detZones = getAccidentZoneStatuses(r);
+      if (Object.keys(detZones).length) {
+        const names = Object.entries(detZones).map(([zid, st]) => {
+          const z = DAMAGE_ZONES.find(x => x.id === zid);
+          return `${z ? z.label : zid} (${DAMAGE_STATUSES[st].label})`;
+        }).join(', ');
+        extraRows.push(['İşaretlenen Parçalar', names]);
+      }
+
+      openModalShell(
+        'Kayıt Detayı',
+        `
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 rounded-lg flex items-center justify-center shrink-0" style="background: var(${cat.softVar}); color: var(${cat.colorVar});">
+              <i data-lucide="${cat.icon}" class="w-6 h-6"></i>
+            </div>
+            <div class="flex-1 min-w-0">
+              <div class="text-xs font-bold text-muted">${cat.label}</div>
+              <div class="text-base font-extrabold leading-tight">${escapeHtml(r.title)}</div>
+            </div>
+            <div class="text-lg font-extrabold text-accent tabular-nums shrink-0">${formatMoney(r.amount)}</div>
+          </div>
+
+          <div class="app-surface-2 rounded-lg p-3.5 border border-app space-y-2 text-xs">
+            <div class="flex justify-between"><span class="text-muted">Tarih</span><span class="font-bold tabular-nums">${formatDateTR(r.date)}</span></div>
+            <div class="flex justify-between"><span class="text-muted">Kilometre</span><span class="font-bold tabular-nums">${formatNumber(r.odometer)} km</span></div>
+            <div class="flex justify-between"><span class="text-muted">İstasyon / Servis</span><span class="font-bold text-right">${escapeHtml(r.place || '-')}</span></div>
+            ${extraRows.map(([k, val]) => `
+              <div class="flex justify-between gap-3 pt-1.5 border-t border-app">
+                <span class="text-muted shrink-0">${k}</span>
+                <span class="font-bold text-right">${escapeHtml(val)}</span>
+              </div>
+            `).join('')}
+          </div>
+
+          ${r.notes ? `
+            <div class="text-xs">
+              <div class="font-semibold text-muted mb-1">Notlar</div>
+              <div class="app-surface-2 border border-app rounded-lg p-3 leading-relaxed">${escapeHtml(r.notes)}</div>
+            </div>
+          ` : ''}
+        `,
+        `
+          <div class="grid grid-cols-3 gap-2">
+            <button type="button" id="detail-delete-btn" class="py-2.5 rounded-lg font-bold text-xs border border-app" style="background: var(--danger-soft); color: var(--danger);">Sil</button>
+            <button type="button" id="detail-edit-btn" class="py-2.5 rounded-lg font-bold text-xs app-surface-2 border border-app">Düzenle</button>
+            <button type="button" id="detail-ok-btn" class="py-2.5 rounded-lg font-bold text-xs bg-accent">Tamam</button>
+          </div>
+        `
+      );
+
+      document.getElementById('detail-ok-btn').addEventListener('click', closeModal);
+      document.getElementById('detail-edit-btn').addEventListener('click', () => openAddEditModal('edit', r.category, r));
+      document.getElementById('detail-delete-btn').addEventListener('click', () => {
+        state.records = state.records.filter(x => x.id !== recId);
+        saveState();
+        closeModal();
+        renderCurrentView();
+        showToast('Kayıt silindi', 'trash-2');
+      });
+    }
+
+    // -------------------- VEHICLE PICKER / ADD --------------------
+    function openVehicleModal() {
+      openModalShell(
+        'Araç Seç & Yönet',
+        `
+          <div class="space-y-2">
+            ${state.vehicles.map(v => {
+              const active = v.id === state.activeVehicleId;
+              return `
+                <div class="flex items-center gap-2">
+                  <button type="button" data-select-vehicle="${v.id}" class="flex-1 rounded-lg p-3 border text-left flex items-center justify-between gap-3 transition" style="background: ${active ? 'var(--accent-soft)' : 'var(--surface-2)'}; border-color: ${active ? 'var(--accent)' : 'var(--border)'};">
+                    <div>
+                      <div class="text-xs font-extrabold">${escapeHtml(v.plate)} — ${escapeHtml(v.brand)} ${escapeHtml(v.model)}</div>
+                      <div class="text-[11px] text-muted mt-0.5 tabular-nums">${v.year} • ${formatNumber(v.odometer)} km</div>
+                    </div>
+                    ${active ? `<i data-lucide="check-circle-2" class="w-5 h-5 text-accent shrink-0"></i>` : ''}
+                  </button>
+                  ${state.vehicles.length > 1 ? `
+                    <button type="button" data-delete-vehicle="${v.id}" aria-label="${escapeHtml(v.plate)} aracını sil" class="w-10 h-10 rounded-lg app-surface-2 border border-app flex items-center justify-center shrink-0" style="color: var(--danger);">
+                      <i data-lucide="trash-2" class="w-4 h-4"></i>
+                    </button>
+                  ` : ''}
+                </div>
+              `;
+            }).join('')}
+          </div>
+
+          <div class="pt-3 border-t border-app space-y-2.5">
+            <div class="text-xs font-bold">Yeni Araç Ekle</div>
+            <p id="err-nv" role="alert" class="hidden text-xs font-semibold" style="color: var(--danger);"></p>
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label for="nv-plate" class="text-xs font-semibold text-muted block mb-1">Plaka *</label>
+                <input id="nv-plate" type="text" placeholder="34 XYZ 12" aria-describedby="err-nv" />
+              </div>
+              <div>
+                <label for="nv-brand" class="text-xs font-semibold text-muted block mb-1">Marka *</label>
+                <input id="nv-brand" type="text" placeholder="Toyota" aria-describedby="err-nv" />
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label for="nv-model" class="text-xs font-semibold text-muted block mb-1">Model *</label>
+                <input id="nv-model" type="text" placeholder="Corolla" aria-describedby="err-nv" />
+              </div>
+              <div>
+                <label for="nv-year" class="text-xs font-semibold text-muted block mb-1">Yıl</label>
+                <input id="nv-year" type="number" value="2024" />
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label for="nv-odo" class="text-xs font-semibold text-muted block mb-1">Kilometre (km)</label>
+                <input id="nv-odo" type="number" placeholder="12500" value="12500" />
+              </div>
+              <div>
+                <label for="nv-fuel" class="text-xs font-semibold text-muted block mb-1">Yakıt Tipi</label>
+                <select id="nv-fuel">
+                  <option value="Benzin">Benzin</option>
+                  <option value="Dizel">Dizel</option>
+                  <option value="Hibrit">Hibrit</option>
+                  <option value="Elektrik">Elektrik</option>
+                  <option value="LPG">LPG</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        `,
+        `<button type="button" id="add-vehicle-btn" class="w-full py-3 rounded-lg font-bold text-xs bg-accent">Yeni Aracı Kaydet</button>`
+      );
+
+      document.querySelectorAll('[data-select-vehicle]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.activeVehicleId = btn.dataset.selectVehicle;
+          state.selectedDamageZone = null;
+          saveState();
+          closeModal();
+          renderCurrentView();
+          showToast('Aktif araç değiştirildi', 'car-front');
+        });
+      });
+
+      document.querySelectorAll('[data-delete-vehicle]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (state.vehicles.length <= 1) return;
+          const delId = btn.dataset.deleteVehicle;
+          state.vehicles = state.vehicles.filter(v => v.id !== delId);
+          state.records = state.records.filter(r => r.vehicleId !== delId);
+          if (state.activeVehicleId === delId) {
+            state.activeVehicleId = state.vehicles[0].id;
+          }
+          saveState();
+          openVehicleModal();
+          renderCurrentView();
+          showToast('Araç silindi', 'trash-2');
+        });
+      });
+
+      document.getElementById('add-vehicle-btn').addEventListener('click', () => {
+        const plate = (document.getElementById('nv-plate').value || '').trim().toUpperCase();
+        const brand = (document.getElementById('nv-brand').value || '').trim();
+        const model = (document.getElementById('nv-model').value || '').trim();
+        const year = parseInt(document.getElementById('nv-year').value, 10) || 2024;
+        const odo = parseInt(document.getElementById('nv-odo').value, 10) || 0;
+        const fuelType = document.getElementById('nv-fuel').value;
+        const errEl = document.getElementById('err-nv');
+        const pIn = document.getElementById('nv-plate');
+        const bIn = document.getElementById('nv-brand');
+        const mIn = document.getElementById('nv-model');
+        if (!plate || !brand || !model) {
+          errEl.textContent = 'Lütfen plaka, marka ve model alanlarını doldurun.';
+          errEl.classList.remove('hidden');
+          if (!plate) { pIn.setAttribute('aria-invalid', 'true'); pIn.focus(); }
+          else if (!brand) { bIn.setAttribute('aria-invalid', 'true'); bIn.focus(); }
+          else { mIn.setAttribute('aria-invalid', 'true'); mIn.focus(); }
+          return;
+        }
+        errEl.classList.add('hidden');
+        [pIn, bIn, mIn].forEach(el => el.removeAttribute('aria-invalid'));
+        const nv = {
+          id: 'v_' + Date.now(),
+          plate, brand, model, year, fuelType,
+          odometer: odo,
+          nextServiceKm: odo + 10000,
+          insuranceDate: '2027-06-15',
+          inspectionDate: '2028-01-10',
+          vin: '-'
+        };
+        state.vehicles.push(nv);
+        state.activeVehicleId = nv.id;
+        state.selectedDamageZone = null;
+        saveState();
+        closeModal();
+        renderCurrentView();
+        showToast(`${plate} eklendi`, 'check-circle-2');
+      });
+    }
+
+    // -------------------- ALERTS MODAL --------------------
+    function openAlertsModal() {
+      const v = getActiveVehicle();
+      const kmLeft = Math.max(0, (v.nextServiceKm || 0) - (v.odometer || 0));
+      const insDays = daysUntil(v.insuranceDate);
+      const inspDays = daysUntil(v.inspectionDate);
+      openModalShell(
+        'Araç Hatırlatmaları',
+        `
+          <div class="space-y-2.5">
+            <div class="app-surface-2 border border-app rounded-lg p-3 flex items-start gap-3">
+              <span class="w-8 h-8 rounded-lg flex items-center justify-center shrink-0" style="background: var(--warning-soft); color: var(--warning);"><i data-lucide="wrench" class="w-4 h-4"></i></span>
+              <div>
+                <div class="text-xs font-bold">Periyodik Bakım Yaklaşıyor</div>
+                <div class="text-xs text-muted mt-0.5 tabular-nums">${formatNumber(v.nextServiceKm)} km bakımı için ${formatNumber(kmLeft)} km kaldı.</div>
+              </div>
+            </div>
+            <div class="app-surface-2 border border-app rounded-lg p-3 flex items-start gap-3">
+              <span class="w-8 h-8 rounded-lg flex items-center justify-center shrink-0" style="background: var(--info-soft); color: var(--info);"><i data-lucide="shield-check" class="w-4 h-4"></i></span>
+              <div>
+                <div class="text-xs font-bold">Trafik Sigortası</div>
+                <div class="text-xs text-muted mt-0.5 tabular-nums">Bitiş: ${formatDateTR(v.insuranceDate)} (${insDays} gün kaldı).</div>
+              </div>
+            </div>
+            <div class="app-surface-2 border border-app rounded-lg p-3 flex items-start gap-3">
+              <span class="w-8 h-8 rounded-lg flex items-center justify-center shrink-0" style="background: var(--success-soft); color: var(--success);"><i data-lucide="clipboard-check" class="w-4 h-4"></i></span>
+              <div>
+                <div class="text-xs font-bold">TÜVTÜRK Muayene</div>
+                <div class="text-xs text-muted mt-0.5 tabular-nums">Son tarih: ${formatDateTR(v.inspectionDate)} (${inspDays} gün kaldı).</div>
+              </div>
+            </div>
+          </div>
+        `
+      );
+    }
+
+    // -------------------- RESET CONFIRM MODAL --------------------
+    function openResetConfirmModal() {
+      openModalShell(
+        'Verileri Sıfırla',
+        `<p class="text-xs leading-relaxed text-muted">Eklediğiniz tüm özel araç ve gider kayıtları silinecek, varsayılan örnek veriler geri yüklenecektir. Devam etmek istiyor musunuz?</p>`,
+        `
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" id="reset-cancel" class="py-2.5 rounded-lg text-xs font-bold app-surface-2 border border-app">Vazgeç</button>
+            <button type="button" id="reset-confirm" class="py-2.5 rounded-lg text-xs font-bold" style="background: var(--danger); color: #fff;">Evet, Sıfırla</button>
+          </div>
+        `
+      );
+      document.getElementById('reset-cancel').addEventListener('click', closeModal);
+      document.getElementById('reset-confirm').addEventListener('click', () => {
+        const keepTheme = state.theme;
+        state = getDefaultState();
+        state.theme = keepTheme;
+        saveState();
+        closeModal();
+        renderCurrentView();
+        showToast('Örnek veriler geri yüklendi', 'rotate-ccw');
+      });
+    }
+
+    // =========================================================
+    // INIT & CLOCK
+    // =========================================================
+    function updateStatusClock() {
+      const el = document.getElementById('status-clock');
+      if (!el) return;
+      const now = new Date();
+      el.textContent = now.toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' });
+    }
+    updateStatusClock();
+    setInterval(updateStatusClock, 30000);
+
+    document.querySelectorAll('[data-nav]').forEach(btn => {
+      btn.addEventListener('click', () => navigate(btn.dataset.nav));
+    });
+    document.getElementById('fab-add-btn').addEventListener('click', () => openAddEditModal('add', 'fuel'));
+    document.getElementById('vehicle-picker-btn').addEventListener('click', openVehicleModal);
+    document.getElementById('quick-odo-btn').addEventListener('click', openOdoModal);
+    document.getElementById('alerts-btn').addEventListener('click', openAlertsModal);
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        const sp = document.getElementById('station-picker-overlay');
+        if (sp) {
+          sp.querySelector('#sp-close-btn')?.click();
+          return;
+        }
+        const scanner = document.getElementById('receipt-scanner-overlay');
+        if (scanner) {
+          scanner.querySelector('#ocr-close-btn')?.click();
+          return;
+        }
+        if (!document.getElementById('modal-root').classList.contains('hidden')) {
+          closeModal();
+        }
+      }
+    });
+
+    // Boot
+    applyTheme(state.theme, false);
+    renderCurrentView();
+  </script>
+</body>
+</html>
