@@ -66,6 +66,22 @@ class LogicTest {
         assertEquals(0, computeMetrics(list.take(2), Period.MONTH, today).distanceKm)
     }
 
+    @Test fun dateRangesOfTheRecordList() {
+        val list = listOf("2025-12-31", "2026-01-01", "2026-07-31", "2026-08-01", "2026-10-01", "2026-12-20")
+            .map { Record(it, "v", "fuel", "t", it, 0) }
+        val today = java.time.LocalDate.of(2026, 12, 20)
+        fun count(r: DateRange, a: String = "", b: String = "") = filterByRange(list, r, today, a, b).size
+        assertEquals(1, count(DateRange.MONTH))
+        assertEquals(2, count(DateRange.LAST_3))
+        assertEquals(4, count(DateRange.LAST_6))
+        assertEquals(5, count(DateRange.YEAR))
+        assertEquals(6, count(DateRange.ALL))
+        assertEquals(6, count(DateRange.CUSTOM))
+        assertEquals(3, count(DateRange.CUSTOM, "2026-07-31", "2026-10-01"))
+        assertEquals(3, count(DateRange.CUSTOM, "2026-10-01", "2026-07-31"))
+        assertEquals(2, count(DateRange.CUSTOM, "2026-10-01"))
+    }
+
     @Test fun odometerMayNotRunBackwards() {
         fun entry(km: Int, date: String = "2026-12-18", category: String = "fuel", id: String = "new") =
             Record(id, "v1", category, "t", date, km)

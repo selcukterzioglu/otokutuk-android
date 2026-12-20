@@ -14,6 +14,10 @@ const val SERVICE_ALERT_KM = 2500
 const val DATE_ALERT_DAYS = 30
 
 enum class Period { MONTH, QUARTER, ALL }
+/** Date filter of the records list. */
+enum class DateRange(val label: String) {
+    MONTH("Bu Ay"), LAST_3("Son 3 Ay"), LAST_6("Son 6 Ay"), YEAR("Bu Yıl"), ALL("Hepsi"), CUSTOM("Özel")
+}
 enum class Sort(val label: String) { DATE("Yeni"), AMOUNT_DESC("Tutar ↓"), AMOUNT_ASC("Tutar ↑") }
 
 enum class DamageStatus(val id: String, val label: String, val argb: Long) {
@@ -118,6 +122,34 @@ fun filterByPeriod(records: List<Record>, period: Period, today: LocalDate): Lis
     return records.filter { r ->
         val m = parseDate(r.date)?.let(YearMonth::from) ?: return@filter false
         m >= from && m <= thisMonth
+    }
+}
+
+/**
+ * "Last N months" counts the current month as one of them. [start] and [end] are ISO dates used only
+ * by CUSTOM, both inclusive; a blank one leaves that side open.
+ */
+fun filterByRange(records: List<Record>, range: DateRange, today: LocalDate, start: String = "", end: String = ""): List<Record> {
+    if (range == DateRange.ALL) return records
+    val thisMonth = YearMonth.from(today)
+    var from: LocalDate? = null
+    var to: LocalDate? = thisMonth.atEndOfMonth()
+    when (range) {
+        DateRange.MONTH -> from = thisMonth.atDay(1)
+        DateRange.LAST_3 -> from = thisMonth.minusMonths(2).atDay(1)
+        DateRange.LAST_6 -> from = thisMonth.minusMonths(5).atDay(1)
+        DateRange.YEAR -> { from = today.withDayOfYear(1); to = LocalDate.of(today.year, 12, 31) }
+        else -> {
+            from = parseDate(start)
+            to = parseDate(end)
+            // Dates picked the wrong way round still describe the same span.
+            if (from != null && to != null && from > to) from = to.also { to = from }
+        }
+    }
+    if (from == null && to == null) return records
+    return records.filter { r ->
+        val d = parseDate(r.date) ?: return@filter false
+        (from == null || d >= from) && (to == null || d <= to)
     }
 }
 

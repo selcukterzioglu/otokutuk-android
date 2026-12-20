@@ -16,13 +16,15 @@ import androidx.compose.ui.unit.dp
 import com.otokutuk.app.R
 import com.otokutuk.app.data.Record
 import com.otokutuk.app.domain.*
+import com.otokutuk.app.ui.sheets.DateField
 import java.time.YearMonth
 
 @Composable
 fun RecordsScreen(model: AppViewModel) {
     val p = LocalPalette.current
     val query = model.search.trim().lowercase(TR)
-    val filtered = model.records.filter { r ->
+    val inRange = filterByRange(model.records, model.range, model.today, model.rangeStart, model.rangeEnd)
+    val filtered = inRange.filter { r ->
         (model.filter == null || r.category == model.filter) &&
             (query.isEmpty() || listOf(r.title, r.place, r.notes, Category.of(r.category).label).any { query in it.lowercase(TR) })
     }.let { list ->
@@ -64,15 +66,42 @@ fun RecordsScreen(model: AppViewModel) {
             }
         }
 
+        Row(Modifier.horizontalScroll(rememberScrollState()), Arrangement.spacedBy(6.dp)) {
+            DateRange.entries.forEach { range ->
+                val on = model.range == range
+                Box(
+                    Modifier.height(34.dp).box(if (on) p.accentSoft else p.surface, if (on) p.accent else p.border, CircleShape)
+                        .clickable { model.range = range }.padding(horizontal = 12.dp),
+                    Alignment.Center,
+                ) { Label(range.label, 12, FontWeight.SemiBold, if (on) p.accent else p.muted) }
+            }
+        }
+        if (model.range == DateRange.CUSTOM) {
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                DateField("Başlangıç", model.rangeStart, Modifier.weight(1f)) { model.rangeStart = it }
+                DateField("Bitiş", model.rangeEnd, Modifier.weight(1f)) { model.rangeEnd = it }
+            }
+        }
+
         LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = 14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             item {
-                Row(Modifier.fillMaxWidth().box(p.surface, p.border).padding(horizontal = 14.dp, vertical = 10.dp)) {
-                    Muted("${filtered.size} kayıt listeleniyor", 12, Modifier.weight(1f), weight = FontWeight.Medium)
-                    Label("Toplam: ${model.money(filtered.sumOf { it.amount })}", 12, FontWeight.ExtraBold, p.accent)
+                val total = filtered.sumOf { it.amount }
+                val fuel = filtered.filter { it.category == Category.FUEL.id }
+                val fuelTotal = fuel.sumOf { it.amount }
+                Column(Modifier.fillMaxWidth().box(p.surface, p.border).padding(horizontal = 14.dp, vertical = 10.dp), Arrangement.spacedBy(4.dp)) {
+                    Row {
+                        Muted("${filtered.size} kayıt listeleniyor", 12, Modifier.weight(1f), weight = FontWeight.Medium)
+                        Label("Toplam: ${model.money(total)}", 12, FontWeight.ExtraBold, p.accent)
+                    }
+                    if (fuel.isNotEmpty()) {
+                        val litres = fuel.sumOf { it.extra.liters ?: 0.0 }
+                        Muted("Yakıt: ${model.money(fuelTotal)}" + if (litres > 0) " • ${formatNumber(litres, 2)} L" else "", 12)
+                        if (fuel.size < filtered.size) Muted("Diğer giderler: ${model.money(total - fuelTotal)}", 12)
+                    }
                 }
             }
             if (filtered.isEmpty()) {
-                item { EmptyCard("Sonuç bulunamadı. Arama kelimesini veya filtreyi değiştirin.") }
+                item { EmptyCard("Sonuç bulunamadı. Arama kelimesini, kategoriyi veya tarih aralığını değiştirin.") }
             } else if (model.sort == Sort.DATE) {
                 filtered.groupBy { r -> parseDate(r.date)?.let(YearMonth::from) }.forEach { (month, group) ->
                     item(key = "m-$month") {

@@ -62,6 +62,9 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     var vehicleTab by mutableIntStateOf(0)
     var selectedZone by mutableStateOf<String?>(null)
     var filter by mutableStateOf<String?>(null)
+    var range by mutableStateOf(DateRange.ALL)
+    var rangeStart by mutableStateOf("")
+    var rangeEnd by mutableStateOf("")
     var sort by mutableStateOf(Sort.DATE)
     var search by mutableStateOf("")
 
