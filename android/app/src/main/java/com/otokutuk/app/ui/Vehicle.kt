@@ -71,7 +71,7 @@ private fun ColumnScope.Overview(model: AppViewModel, faults: List<Record>) {
             SectionTitle("Bakım & Yasal Tarihler", Modifier.weight(1f))
             Chip("Takipte", p.accent, p.accentSoft)
         }
-        Row {
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Label("Periyodik Bakım (${formatNumber(v.nextServiceKm)} km)", 12, FontWeight.SemiBold, modifier = Modifier.weight(1f))
             Label("${formatNumber(kmToService(v).coerceAtLeast(0))} km kaldı", 12, FontWeight.Bold)
         }
@@ -96,7 +96,8 @@ private fun ColumnScope.Overview(model: AppViewModel, faults: List<Record>) {
 private fun DateBox(modifier: Modifier, title: String, date: String, color: Color, model: AppViewModel) {
     val p = LocalPalette.current
     val days = daysUntil(date, model.today)
-    Column(modifier.box(p.surface2, p.border).padding(12.dp)) {
+    val edit = { model.sheet = Sheet.VehicleEdit(model.vehicle.id) }
+    Column(modifier.box(p.surface2, p.border).clickable(onClickLabel = "$title tarihini düzenle", onClick = edit).padding(12.dp)) {
         Muted(title)
         Label(formatDate(date), 12, FontWeight.Bold)
         Label(
@@ -145,7 +146,7 @@ private fun ColumnScope.Parts(model: AppViewModel, parts: List<Record>) {
 private fun ColumnScope.Damage(model: AppViewModel, accidents: List<Record>, zones: Map<String, DamageStatus>) {
     val p = LocalPalette.current
     Card(Modifier.fillMaxWidth(), spacing = 12.dp) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Column(Modifier.weight(1f)) {
                 SectionTitle("Ekspertiz & Hasar Haritası")
                 Muted("Detay görmek için parçalara dokunun")

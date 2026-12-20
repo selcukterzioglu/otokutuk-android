@@ -66,7 +66,10 @@ fun AlertsSheet(model: AppViewModel) {
     BottomSheet("Araç Hatırlatmaları", { model.sheet = null }) {
         @Composable
         fun item(icon: Int, tint: Color, soft: Color, title: String, text: String) {
-            Row(Modifier.fillMaxWidth().box(p.surface2, p.border).padding(12.dp), Arrangement.spacedBy(12.dp)) {
+            Row(
+                Modifier.fillMaxWidth().box(p.surface2, p.border).clickable { model.sheet = Sheet.VehicleEdit(v.id) }.padding(12.dp),
+                Arrangement.spacedBy(12.dp),
+            ) {
                 IconTile(icon, tint, soft, 32.dp)
                 Column {
                     Label(title, 12, FontWeight.Bold)

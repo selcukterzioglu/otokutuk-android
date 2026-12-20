@@ -9,3 +9,8 @@ keystore.properties
 *.aab
 *.apk
 play/mapping-*.txt
+# kişisel veriler
+*.csv
+*.ods
+otokutuk_*.json
+screenshots/

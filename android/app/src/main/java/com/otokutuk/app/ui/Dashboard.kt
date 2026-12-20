@@ -140,11 +140,17 @@ fun DashboardScreen(model: AppViewModel) {
 private fun Hero(model: AppViewModel, m: Metrics, periodLabel: String) {
     val p = LocalPalette.current
     val on = p.onAccent
+    val fuel = m.byCategory[Category.FUEL.id] ?: 0.0
+    val fuelShare = if (m.periodTotal > 0) (fuel / m.periodTotal).toFloat() else 0f
+    val fuelPercent = Math.round(fuelShare * 100)
     Column(
         Modifier.fillMaxWidth().clip(Shape).background(Brush.linearGradient(listOf(p.fill, p.fillHover))).padding(16.dp),
     ) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Label(periodLabel.uppercase(TR), 11, FontWeight.Bold, on.copy(alpha = 0.85f), Modifier.weight(1f))
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Column(Modifier.weight(1f)) {
+                Label(periodLabel.uppercase(TR), 11, FontWeight.Bold, on.copy(alpha = 0.85f))
+                Text(model.money(m.periodTotal), color = on, fontSize = 28.sp, fontWeight = FontWeight.ExtraBold)
+            }
             Row(Modifier.box(Color.Black.copy(alpha = 0.18f)).padding(2.dp)) {
                 listOf(Period.MONTH to "Bu Ay", Period.QUARTER to "3 Ay", Period.ALL to "Tümü").forEach { (period, text) ->
                     val selected = model.period == period
@@ -156,19 +162,42 @@ private fun Hero(model: AppViewModel, m: Metrics, periodLabel: String) {
                 }
             }
         }
-        Text(model.money(m.periodTotal), Modifier.padding(top = 8.dp), color = on, fontSize = 30.sp, fontWeight = FontWeight.ExtraBold)
+        // Share of fuel in the selected period's spending.
+        Box(Modifier.padding(top = 14.dp).fillMaxWidth().height(8.dp).clip(CircleShape).background(on.copy(alpha = 0.45f))) {
+            Box(Modifier.fillMaxWidth(fuelShare).fillMaxHeight().clip(CircleShape).background(FuelBar))
+        }
+        Row(Modifier.padding(top = 10.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            HeroShare(Modifier.weight(1f), R.drawable.ic_fuel, "Yakıt", "${model.money(fuel)} (%$fuelPercent)", on)
+            HeroShare(
+                Modifier.weight(1f), R.drawable.ic_wrench, "Diğer Giderler",
+                "${model.money(m.periodTotal - fuel)} (%${if (m.periodTotal > 0) 100 - fuelPercent else 0})", on,
+            )
+        }
         HorizontalDivider(Modifier.padding(vertical = 12.dp), color = on.copy(alpha = 0.22f))
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             listOf(
                 "Ort. Tüketim" to (m.avgFuel?.let { "${formatNumber(it, 1)} L/100" } ?: "Veri yok"),
                 "KM Maliyeti" to (m.costPerKm?.let { "${model.state.prefs.currency}${formatNumber(it, 2)}/km" } ?: "-"),
-                "Genel Toplam" to model.money(m.totalAll),
+                "Mesafe" to if (m.distanceKm > 0) "${formatNumber(m.distanceKm)} km" else "-",
             ).forEach { (label, value) ->
                 Column(Modifier.weight(1f)) {
                     Label(label, 11, color = on.copy(alpha = 0.8f))
-                    Label(value, 12, FontWeight.ExtraBold, on)
+                    Label(value, 13, FontWeight.ExtraBold, on)
                 }
             }
+        }
+    }
+}
+
+private val FuelBar = Color(0xFF22E3F5)
+
+@Composable
+private fun HeroShare(modifier: Modifier, icon: Int, title: String, value: String, on: Color) {
+    Row(modifier, Arrangement.spacedBy(6.dp), Alignment.CenterVertically) {
+        Lucide(icon, 20.dp, on)
+        Column {
+            Label(title, 11, color = on.copy(alpha = 0.8f))
+            Label(value, 12, FontWeight.ExtraBold, on)
         }
     }
 }

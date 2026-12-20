@@ -148,6 +148,8 @@ data class Metrics(
     val costPerKm: Double?,
     val byCategory: Map<String, Double>,
     val trend: List<MonthTotal>,
+    /** Kilometres between the lowest and highest recorded odometer readings. */
+    val distanceKm: Int = 0,
 )
 
 fun computeMetrics(records: List<Record>, period: Period, today: LocalDate): Metrics {
@@ -160,6 +162,7 @@ fun computeMetrics(records: List<Record>, period: Period, today: LocalDate): Met
         periodTotal = inPeriod.sumOf { it.amount },
         periodCount = inPeriod.size,
         totalAll = totalAll,
+        distanceKm = span,
         avgFuel = averageConsumption(records),
         costPerKm = if (span > 0) totalAll / span else null,
         byCategory = inPeriod.groupBy { it.category }.mapValues { e -> e.value.sumOf { it.amount } },

@@ -44,6 +44,13 @@ class LogicTest {
         assertEquals(6.0, averageConsumption(listOf(fill(1000, null), fill(1500, 30.0)))!!, 0.001)
     }
 
+    @Test fun distanceSpansRecordedReadings() {
+        fun at(km: Int) = Record("$km", "v", "fuel", "t", "2026-01-01", km)
+        val today = java.time.LocalDate.of(2026, 1, 15)
+        assertEquals(10187, computeMetrics(listOf(at(30360), at(0), at(40547)), Period.ALL, today).distanceKm)
+        assertEquals(0, computeMetrics(listOf(at(30360)), Period.ALL, today).distanceKm)
+    }
+
     @Test fun odometerMayNotRunBackwards() {
         fun entry(km: Int, date: String = "2026-12-18", category: String = "fuel", id: String = "new") =
             Record(id, "v1", category, "t", date, km)

@@ -1,5 +1,7 @@
 package com.otokutuk.app.ui
 
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import android.graphics.RectF
 import android.graphics.Region
 import androidx.compose.foundation.Canvas
@@ -172,10 +174,16 @@ fun DamageMap(statuses: Map<String, DamageStatus>, selected: String?, onZone: (S
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun DamageLegend() {
     val p = LocalPalette.current
-    Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(12.dp, Alignment.CenterHorizontally)) {
+    // With large text the four entries do not fit on one line; wrap whole entries, not words.
+    FlowRow(
+        Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterHorizontally),
+        verticalArrangement = Arrangement.spacedBy(6.dp),
+    ) {
         DamageStatus.entries.forEach {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(5.dp)) {
                 Box(Modifier.size(12.dp).box(Color(it.argb)))
