@@ -15,6 +15,7 @@ data class Vehicle(
     val nextServiceKm: Int = 0,
     val insuranceDate: String = "",
     val inspectionDate: String = "",
+    val kaskoDate: String = "",
     val vin: String = "",
     /** Base64 JPEG, empty when there is no photo. */
     val photo: String = "",

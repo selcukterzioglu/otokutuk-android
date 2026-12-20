@@ -40,7 +40,7 @@ object Reminders {
         if (v.nextServiceKm > 0 && km <= SERVICE_ALERT_KM) {
             add("service" to if (km > 0) "Periyodik bakıma ${formatNumber(km)} km kaldı." else "Periyodik bakım kilometresi geçildi.")
         }
-        listOf(Triple("insurance", "Trafik sigortası", v.insuranceDate), Triple("inspection", "Araç muayenesi", v.inspectionDate))
+        listOf(Triple("insurance", "Trafik sigortası", v.insuranceDate), Triple("kasko", "Kasko", v.kaskoDate), Triple("inspection", "Araç muayenesi", v.inspectionDate))
             .forEach { (key, name, date) ->
                 val days = daysUntil(date, today) ?: return@forEach
                 if (days <= DATE_ALERT_DAYS) {

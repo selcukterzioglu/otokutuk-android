@@ -51,6 +51,21 @@ class LogicTest {
         assertEquals(0, computeMetrics(listOf(at(30360)), Period.ALL, today).distanceKm)
     }
 
+    @Test fun periodFiguresStartFromTheLastReadingBeforeIt() {
+        fun fill(km: Int, date: String, l: Double) =
+            Record("$km", "v", "fuel", "t", date, km, amount = l * 10, extra = Extra(liters = l, fullTank = true))
+        val list = listOf(fill(1000, "2025-09-01", 40.0), fill(1500, "2025-11-20", 45.0), fill(2000, "2026-01-05", 30.0))
+        val today = java.time.LocalDate.of(2026, 1, 15)
+        val month = computeMetrics(list, Period.MONTH, today)
+        assertEquals(500, month.distanceKm)
+        assertEquals(6.0, month.avgFuel!!, 0.001)
+        assertEquals(0.6, month.costPerKm!!, 0.001)
+        val quarter = computeMetrics(list, Period.QUARTER, today)
+        assertEquals(1000, quarter.distanceKm)
+        assertEquals(7.5, quarter.avgFuel!!, 0.001)
+        assertEquals(0, computeMetrics(list.take(2), Period.MONTH, today).distanceKm)
+    }
+
     @Test fun odometerMayNotRunBackwards() {
         fun entry(km: Int, date: String = "2026-12-18", category: String = "fuel", id: String = "new") =
             Record(id, "v1", category, "t", date, km)

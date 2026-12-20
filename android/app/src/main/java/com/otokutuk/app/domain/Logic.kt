@@ -106,7 +106,7 @@ fun serviceProgress(v: Vehicle): Float =
 
 fun hasAlert(v: Vehicle, today: LocalDate): Boolean =
     (v.nextServiceKm > 0 && kmToService(v) <= SERVICE_ALERT_KM) ||
-        listOf(v.insuranceDate, v.inspectionDate).any { d -> daysUntil(d, today)?.let { it <= DATE_ALERT_DAYS } == true }
+        listOf(v.insuranceDate, v.kaskoDate, v.inspectionDate).any { d -> daysUntil(d, today)?.let { it <= DATE_ALERT_DAYS } == true }
 
 fun filterByPeriod(records: List<Record>, period: Period, today: LocalDate): List<Record> {
     val thisMonth = YearMonth.from(today)
@@ -148,23 +148,31 @@ data class Metrics(
     val costPerKm: Double?,
     val byCategory: Map<String, Double>,
     val trend: List<MonthTotal>,
-    /** Kilometres between the lowest and highest recorded odometer readings. */
+    /** Kilometres driven in the selected period. */
     val distanceKm: Int = 0,
 )
 
 fun computeMetrics(records: List<Record>, period: Period, today: LocalDate): Metrics {
     val inPeriod = filterByPeriod(records, period, today)
     val totalAll = records.sumOf { it.amount }
-    val odometers = records.map { it.odometer }.filter { it > 0 }
-    val span = if (odometers.size >= 2) odometers.max() - odometers.min() else 0
+    // The last reading before the period is where the period's driving starts.
+    val ids = inPeriod.mapTo(HashSet()) { it.id }
+    val firstDay = inPeriod.minOfOrNull { it.date }
+    val earlier = if (firstDay == null) emptyList() else records.filter { it.id !in ids && it.date < firstDay }
+    val readings = inPeriod.map { it.odometer }.filter { it > 0 }
+    val start = earlier.map { it.odometer }.filter { it > 0 }.maxOrNull() ?: readings.minOrNull()
+    val span = if (start != null && readings.isNotEmpty()) (readings.max() - start).coerceAtLeast(0) else 0
+    // Full-to-full needs the last full tank before the period as its starting point.
+    val anchor = earlier.filter { it.category == "fuel" && it.extra.fullTank != false }.maxByOrNull { it.odometer }
+    val fuelRun = if (anchor == null) inPeriod else inPeriod + earlier.filter { it.odometer >= anchor.odometer }
     val thisMonth = YearMonth.from(today)
     return Metrics(
         periodTotal = inPeriod.sumOf { it.amount },
         periodCount = inPeriod.size,
         totalAll = totalAll,
         distanceKm = span,
-        avgFuel = averageConsumption(records),
-        costPerKm = if (span > 0) totalAll / span else null,
+        avgFuel = averageConsumption(fuelRun),
+        costPerKm = if (span > 0) inPeriod.sumOf { it.amount } / span else null,
         byCategory = inPeriod.groupBy { it.category }.mapValues { e -> e.value.sumOf { it.amount } },
         trend = (5 downTo 0).map { back ->
             val month = thisMonth.minusMonths(back.toLong())

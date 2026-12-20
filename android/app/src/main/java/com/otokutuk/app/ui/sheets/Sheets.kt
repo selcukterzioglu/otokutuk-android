@@ -89,6 +89,7 @@ fun AlertsSheet(model: AppViewModel) {
             "${formatNumber(v.nextServiceKm)} km bakımı için ${formatNumber(km.coerceAtLeast(0))} km kaldı.",
         )
         item(R.drawable.ic_shield_check, p.info, p.infoSoft, "Trafik Sigortası", dateText("Bitiş", v.insuranceDate))
+        item(R.drawable.ic_shield_check, p.info, p.infoSoft, "Kasko", dateText("Bitiş", v.kaskoDate))
         item(R.drawable.ic_clipboard_check, p.success, p.successSoft, "TÜVTÜRK Muayene", dateText("Son tarih", v.inspectionDate))
         SecondaryButton("Araç Bilgilerini Düzenle", Modifier.fillMaxWidth(), R.drawable.ic_pencil) { model.sheet = Sheet.VehicleEdit(v.id) }
     }
@@ -141,6 +142,7 @@ fun VehicleEditSheet(model: AppViewModel, id: String?) {
     var nextService by rememberSaveable { mutableStateOf(old?.nextServiceKm?.toString() ?: "") }
     var fuel by rememberSaveable { mutableStateOf(old?.fuelType ?: "Benzin") }
     var insurance by rememberSaveable { mutableStateOf(old?.insuranceDate ?: "") }
+    var kasko by rememberSaveable { mutableStateOf(old?.kaskoDate ?: "") }
     var inspection by rememberSaveable { mutableStateOf(old?.inspectionDate ?: "") }
     var vin by rememberSaveable { mutableStateOf(old?.vin ?: "") }
     var photo by rememberSaveable { mutableStateOf(old?.photo ?: "") }
@@ -159,7 +161,7 @@ fun VehicleEditSheet(model: AppViewModel, id: String?) {
                 Vehicle(
                     old?.id ?: "v_${System.currentTimeMillis()}", plate.trim().uppercase(TR), brand.trim(), name.trim(),
                     year.trim().toIntOrNull() ?: model.today.year, fuel, km,
-                    nextService.trim().toIntOrNull() ?: (km + 10000), insurance, inspection, vin.trim(), photo,
+                    nextService.trim().toIntOrNull() ?: (km + 10000), insurance, inspection, kasko, vin.trim(), photo,
                 ),
             )
         }
@@ -198,11 +200,15 @@ fun VehicleEditSheet(model: AppViewModel, id: String?) {
                 }
             }
         }
-        PhotoField(photo, { photo = it; error = null }) { error = it }
         pair {
-            DateField("Sigorta Bitişi", insurance, Modifier.weight(1f)) { insurance = it }
-            DateField("Muayene Tarihi", inspection, Modifier.weight(1f)) { inspection = it }
+            DateField("Trafik Sigortası Bitişi", insurance, Modifier.weight(1f)) { insurance = it }
+            DateField("Kasko Bitişi", kasko, Modifier.weight(1f)) { kasko = it }
         }
+        pair {
+            DateField("Muayene Tarihi", inspection, Modifier.weight(1f)) { inspection = it }
+            Spacer(Modifier.weight(1f))
+        }
+        PhotoField(photo, { photo = it; error = null }) { error = it }
         Input(vin, { vin = it }, label = "Şasi (VIN)")
     }
 }

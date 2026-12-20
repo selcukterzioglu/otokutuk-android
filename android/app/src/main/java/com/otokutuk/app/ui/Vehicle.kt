@@ -78,8 +78,9 @@ private fun ColumnScope.Overview(model: AppViewModel, faults: List<Record>) {
         Progress(serviceProgress(v), if (kmToService(v) <= SERVICE_ALERT_KM) p.warning else p.accent, 10.dp)
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             DateBox(Modifier.weight(1f), "Trafik Sigortası", v.insuranceDate, p.info, model)
-            DateBox(Modifier.weight(1f), "TÜVTÜRK Muayene", v.inspectionDate, p.success, model)
+            DateBox(Modifier.weight(1f), "Kasko", v.kaskoDate, p.info, model)
         }
+        DateBox(Modifier.fillMaxWidth(), "TÜVTÜRK Muayene", v.inspectionDate, p.success, model)
     }
 
     Card(Modifier.fillMaxWidth(), spacing = 8.dp) {

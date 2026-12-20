@@ -62,23 +62,28 @@ fun DashboardScreen(model: AppViewModel) {
         }
 
         Row(Modifier.height(IntrinsicSize.Max), Arrangement.spacedBy(10.dp)) {
-            val km = kmToService(v).coerceAtLeast(0)
-            val soon = kmToService(v) <= SERVICE_ALERT_KM
-            ReminderCard(
-                Modifier.weight(1f), R.drawable.ic_calendar_check, p.warning, p.warningSoft, "Periyodik Bakım",
-                "${formatNumber(km)} km kaldı", if (soon) "Yaklaştı" else "Planlı", soon, p.warning, p.warningSoft,
-                { model.tab = Tab.VEHICLE },
-            ) { Progress(serviceProgress(v), if (soon) p.warning else p.accent, modifier = Modifier.padding(top = 8.dp)) }
-
-            val days = daysUntil(v.insuranceDate, model.today)
-            val urgent = days != null && days <= DATE_ALERT_DAYS
-            ReminderCard(
-                Modifier.weight(1f), R.drawable.ic_shield_check, p.info, p.infoSoft, "Trafik Sigortası",
-                when { days == null -> "Tarih girilmedi"; days > 0 -> "$days gün kaldı"; else -> "Yenileme gerekli" },
-                when { days == null -> "Eksik"; urgent -> "Acil"; else -> "Aktif" }, true,
-                if (urgent) p.danger else p.info, if (urgent) p.dangerSoft else p.infoSoft,
-                { model.sheet = Sheet.Alerts },
-            ) { Label("Bitiş: ${formatDate(v.insuranceDate)}", 11, FontWeight.SemiBold, p.info, Modifier.padding(top = 8.dp), maxLines = 1) }
+            fun date(name: String, iso: String, color: Color): CardRow {
+                val days = daysUntil(iso, model.today)
+                return when {
+                    days == null -> CardRow(name, "Girin", p.muted, missing = true)
+                    days <= DATE_ALERT_DAYS -> CardRow(name, if (days > 0) "$days gün" else "Doldu", p.danger, urgent = true)
+                    else -> CardRow(name, "$days gün", color)
+                }
+            }
+            val km = kmToService(v)
+            val soon = v.nextServiceKm > 0 && km <= SERVICE_ALERT_KM
+            val service = when {
+                v.nextServiceKm <= 0 -> CardRow("Bakım", "Girin", p.muted, missing = true)
+                else -> CardRow("Bakım", "${formatNumber(km.coerceAtLeast(0))} km", if (soon) p.danger else p.text, urgent = soon)
+            }
+            StatusCard(
+                Modifier.weight(1f), R.drawable.ic_calendar_check, p.warning, p.warningSoft, "Bakım & Muayene", "Planlı",
+                listOf(service, date("Muayene", v.inspectionDate, p.success)),
+            ) { model.sheet = Sheet.Alerts }
+            StatusCard(
+                Modifier.weight(1f), R.drawable.ic_shield_check, p.info, p.infoSoft, "Sigorta & Poliçe", "Aktif",
+                listOf(date("Trafik", v.insuranceDate, p.info), date("Kasko", v.kaskoDate, p.success)),
+            ) { model.sheet = Sheet.Alerts }
         }
 
         val slices = Category.entries.mapNotNull { c ->
@@ -202,21 +207,35 @@ private fun HeroShare(modifier: Modifier, icon: Int, title: String, value: Strin
     }
 }
 
+private data class CardRow(
+    val name: String, val value: String, val color: Color, val urgent: Boolean = false, val missing: Boolean = false,
+)
+
+/** A titled card with one line per item; the badge sums up the lines. */
 @Composable
-private fun ReminderCard(
-    modifier: Modifier, icon: Int, tint: Color, soft: Color, title: String, detail: String,
-    badge: String, highlight: Boolean, badgeColor: Color, badgeBg: Color, onClick: () -> Unit,
-    footer: @Composable () -> Unit,
+private fun StatusCard(
+    modifier: Modifier, icon: Int, tint: Color, soft: Color, title: String, okBadge: String,
+    rows: List<CardRow>, onClick: () -> Unit,
 ) {
     val p = LocalPalette.current
+    val urgent = rows.any { it.urgent }
+    val missing = rows.any { it.missing }
     Card(modifier.fillMaxHeight(), onClick, 12.dp) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             IconTile(icon, tint, soft, 28.dp)
             Spacer(Modifier.weight(1f))
-            Chip(badge, if (highlight) badgeColor else p.muted, if (highlight) badgeBg else p.surface2)
+            Chip(
+                if (urgent) "Acil" else if (missing) "Eksik" else okBadge,
+                if (urgent) p.danger else p.muted, if (urgent) p.dangerSoft else p.surface2,
+            )
         }
-        Label(title, 12, FontWeight.Bold, modifier = Modifier.padding(top = 8.dp))
-        Muted(detail)
-        footer()
+        Label(title, 12, FontWeight.Bold, modifier = Modifier.padding(top = 8.dp, bottom = 2.dp))
+        rows.forEachIndexed { i, row ->
+            if (i > 0) HorizontalDivider(color = p.border)
+            Row(Modifier.padding(vertical = 3.dp), verticalAlignment = Alignment.CenterVertically) {
+                Muted(row.name, 12, Modifier.weight(1f))
+                Label(row.value, 12, FontWeight.Bold, row.color)
+            }
+        }
     }
 }
