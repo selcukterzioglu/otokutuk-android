@@ -34,6 +34,7 @@ fun SheetHost(model: AppViewModel) {
         null -> Unit
         Sheet.NewRecord -> NewRecordSheet(model)
         Sheet.Terms -> BottomSheet("Kullanım Şartları", { model.sheet = null }) { TermsText() }
+        Sheet.Filters -> FilterSheet(model)
         Sheet.FontLicenses -> BottomSheet("Yazı Tipi Lisansları", { model.sheet = null }) { FontLicenseText() }
         Sheet.Odometer -> OdometerSheet(model)
         Sheet.Alerts -> AlertsSheet(model)
@@ -50,6 +51,8 @@ fun BottomSheet(
     title: String,
     onDismiss: () -> Unit,
     footer: (@Composable () -> Unit)? = null,
+    /** Panel colour; the default is the theme's surface. */
+    container: Color? = null,
     content: @Composable ColumnScope.() -> Unit,
 ) {
     val p = LocalPalette.current
@@ -65,7 +68,7 @@ fun BottomSheet(
         Column(
             Modifier.fillMaxWidth().fillMaxHeightAtMost(0.94f)
                 .graphicsLayer { translationY = size.height * slide.value }
-                .clip(RoundedCornerShape(topStart = 16.dp, topEnd = 16.dp)).background(p.surface)
+                .clip(RoundedCornerShape(topStart = 16.dp, topEnd = 16.dp)).background(container ?: p.surface)
                 // Swallow taps so they do not reach the dismissing backdrop.
                 .pointerInput(Unit) { detectTapGestures {} }
                 .semantics { paneTitle = title },

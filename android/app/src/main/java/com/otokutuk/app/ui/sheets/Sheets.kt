@@ -23,12 +23,12 @@ import com.otokutuk.app.ui.*
 @Composable
 fun NewRecordSheet(model: AppViewModel) {
     val p = LocalPalette.current
-    BottomSheet("Ne eklemek istiyorsunuz?", { model.sheet = null }) {
+    BottomSheet("Ne eklemek istiyorsunuz?", { model.sheet = null }, container = p.bg) {
         Category.choosable.chunked(2).forEach { row ->
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 row.forEach { c ->
                     Column(
-                        Modifier.weight(1f).box(p.surface2, p.border).clickable { model.openNewRecord(c) }.padding(vertical = 18.dp),
+                        Modifier.weight(1f).box(p.surface, p.border).clickable { model.openNewRecord(c) }.padding(vertical = 18.dp),
                         Arrangement.spacedBy(10.dp), Alignment.CenterHorizontally,
                     ) {
                         IconTile(c.icon, c.color(p), c.soft(p), 48.dp)

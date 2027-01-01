@@ -66,6 +66,7 @@ val PALETTES = listOf(
         accent = c(0xB45309), accentHover = c(0x92400E), accentSoft = c(0xFFEDD5),
         // copy() does not re-derive these from the new accent.
         fill = c(0xB45309), fillHover = c(0x92400E),
+        hero = c(0x7C2D12), heroEdge = c(0xB45309), heroAccent = c(0xFCD34D),
         success = c(0x166534), successSoft = c(0xDCFCE7), warning = c(0x92400E),
     ),
     // Dark dashboard green with a reflector-yellow fill; the yellow is never used as text on a light surface.

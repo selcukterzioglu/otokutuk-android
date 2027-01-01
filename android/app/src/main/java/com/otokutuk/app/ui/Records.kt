@@ -14,9 +14,12 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import com.otokutuk.app.R
 import com.otokutuk.app.data.Record
 import com.otokutuk.app.domain.*
+import com.otokutuk.app.ui.sheets.BottomSheet
 import com.otokutuk.app.ui.sheets.DateField
 import java.time.YearMonth
 
@@ -56,36 +59,19 @@ fun RecordsScreen(model: AppViewModel) {
             }
         }
 
-        Row(Modifier.horizontalScroll(rememberScrollState()), Arrangement.spacedBy(6.dp)) {
-            (listOf<Category?>(null) + Category.choosable).forEach { c ->
-                val on = model.filter == c?.id
-                Box(
-                    Modifier.height(38.dp).box(if (on) p.fill else p.surface, if (on) null else p.border, CircleShape)
-                        .clickable { model.filter = c?.id }.padding(horizontal = 14.dp),
-                    Alignment.Center,
-                ) { Label(c?.short ?: "Tümü", 12, FontWeight.SemiBold, if (on) p.onAccent else p.muted) }
-            }
-        }
-
-        Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            DateRange.entries.chunked(3).forEach { rowRanges ->
-                Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                    rowRanges.forEach { range ->
-                        val on = model.range == range
-                        Box(
-                            Modifier.weight(1f).heightIn(min = 48.dp).box(if (on) p.accentSoft else p.surface, if (on) p.accent else p.border, CircleShape)
-                                .clickable { model.range = range }.padding(horizontal = 8.dp),
-                            Alignment.Center,
-                        ) { Label(range.label, 12, FontWeight.SemiBold, if (on) p.accent else p.muted, align = TextAlign.Center) }
-                    }
-                }
-            }
-        }
-        if (model.range == DateRange.CUSTOM) {
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                DateField("Başlangıç", model.rangeStart, Modifier.weight(1f)) { model.rangeStart = it }
-                DateField("Bitiş", model.rangeEnd, Modifier.weight(1f)) { model.rangeEnd = it }
-            }
+        val active = listOfNotNull(
+            model.filter?.let { Category.of(it).short },
+            model.range.takeIf { it != DateRange.ALL }?.label,
+        )
+        Row(
+            Modifier.fillMaxWidth().heightIn(min = 48.dp).box(if (active.isEmpty()) p.surface else p.accentSoft, if (active.isEmpty()) p.border else p.accent)
+                .clickable(onClickLabel = "Filtreleri aç") { model.sheet = Sheet.Filters }.padding(horizontal = 12.dp),
+            Arrangement.spacedBy(8.dp), Alignment.CenterVertically,
+        ) {
+            Lucide(R.drawable.ic_list_filter, 16.dp, p.accent)
+            Label("Filtrele", 12, FontWeight.Bold, p.accent)
+            Muted(if (active.isEmpty()) "Tüm kayıtlar" else active.joinToString(" • "), 12, Modifier.weight(1f), maxLines = 1)
+            Lucide(R.drawable.ic_chevron_down, 16.dp, p.muted)
         }
 
         LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = 14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -119,6 +105,50 @@ fun RecordsScreen(model: AppViewModel) {
                 }
             } else {
                 items(filtered, key = Record::id) { r -> RecordCard(r, model::money, tripLine(model.records, r, model.state.prefs.currency)) { model.sheet = Sheet.Detail(r.id) } }
+            }
+        }
+    }
+}
+
+/** Category and date range filters, opened from the records list. Changes apply at once. */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+fun FilterSheet(model: AppViewModel) {
+    val p = LocalPalette.current
+    val count = filterByRange(model.records, model.range, model.today, model.rangeStart, model.rangeEnd)
+        .count { r -> model.filter == null || r.category == model.filter || (model.filter == Category.PART.id && r.category == Category.FAULT.id) }
+    BottomSheet("Filtrele", { model.sheet = null }, footer = {
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            SecondaryButton("Temizle", Modifier.weight(1f)) { model.filter = null; model.range = DateRange.ALL }
+            Button("$count kaydı göster", Modifier.weight(2f)) { model.sheet = null }
+        }
+    }) {
+        Muted("Kategori", 12, weight = FontWeight.SemiBold)
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            (listOf<Category?>(null) + Category.choosable).forEach { c ->
+                val on = model.filter == c?.id
+                Box(
+                    Modifier.heightIn(min = 48.dp).box(if (on) p.fill else p.surface, if (on) null else p.border, CircleShape)
+                        .clickable { model.filter = c?.id }.padding(horizontal = 16.dp),
+                    Alignment.Center,
+                ) { Label(c?.short ?: "Tümü", 12, FontWeight.SemiBold, if (on) p.onAccent else p.muted) }
+            }
+        }
+        Muted("Tarih aralığı", 12, Modifier.padding(top = 4.dp), weight = FontWeight.SemiBold)
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            DateRange.entries.forEach { range ->
+                val on = model.range == range
+                Box(
+                    Modifier.heightIn(min = 48.dp).box(if (on) p.accentSoft else p.surface, if (on) p.accent else p.border, CircleShape)
+                        .clickable { model.range = range }.padding(horizontal = 16.dp),
+                    Alignment.Center,
+                ) { Label(range.label, 12, FontWeight.SemiBold, if (on) p.accent else p.muted) }
+            }
+        }
+        if (model.range == DateRange.CUSTOM) {
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                DateField("Başlangıç", model.rangeStart, Modifier.weight(1f)) { model.rangeStart = it }
+                DateField("Bitiş", model.rangeEnd, Modifier.weight(1f)) { model.rangeEnd = it }
             }
         }
     }

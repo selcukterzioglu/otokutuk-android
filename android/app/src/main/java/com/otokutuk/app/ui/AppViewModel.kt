@@ -27,6 +27,7 @@ sealed interface Sheet {
     data object NewRecord : Sheet
     data object Terms : Sheet
     data object FontLicenses : Sheet
+    data object Filters : Sheet
     data object Odometer : Sheet
     data object Alerts : Sheet
     data object Vehicles : Sheet
