@@ -1,0 +1,15 @@
+OtoKütük is licensed under the MIT License (see LICENSE). It uses third-party
+components that keep their own licenses:
+
+- Inter (SIL Open Font License 1.1) and Barlow Condensed (SIL Open Font
+  License 1.1): full notice in android/app/src/main/assets/licenses/fonts.txt
+- AndroidX, Jetpack Compose, CameraX, WorkManager (Apache License 2.0)
+- Kotlin and kotlinx.serialization (Apache License 2.0)
+- osmdroid (Apache License 2.0); map data from OpenStreetMap contributors
+  (ODbL), station search through Overpass API and Nominatim
+- Google ML Kit text recognition (Google APIs Terms of Service; the library is
+  not included in this repository)
+- Lucide icons (ISC License)
+
+The app name, logo and Play Store listing texts are not covered by the MIT
+License.
