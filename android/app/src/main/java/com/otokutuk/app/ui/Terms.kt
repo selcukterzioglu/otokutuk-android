@@ -79,11 +79,21 @@ fun TermsScreen(onAccept: () -> Unit, onDecline: () -> Unit) {
     }
 }
 
-/** Licence notice of the bundled fonts. */
+const val SOURCE_URL = "https://github.com/selcukterzioglu/otokutuk-android"
+
+/** Open-source statement, the app's own MIT licence and the notices of the components it bundles. */
 @Composable
-fun FontLicenseText() {
+fun LicensesContent() {
     val p = LocalPalette.current
     val context = LocalContext.current
-    val text = remember { context.assets.open("licenses/fonts.txt").bufferedReader().readText() }
-    Text(text, color = p.muted, fontSize = 12.sp, lineHeight = 17.sp)
+    val browser = androidx.compose.ui.platform.LocalUriHandler.current
+    fun asset(name: String) = context.assets.open("licenses/$name").bufferedReader().readText().trim()
+    // The licence files are hard-wrapped; join their lines so the text reflows to the screen width.
+    val body = remember {
+        listOf("mit_tr.txt", "mit.txt").map { asset(it).replace(Regex("(?<!\n)\n(?!\n)"), " ") } + listOf("notice.txt", "fonts.txt").map(::asset)
+    }
+    Label("OtoKütük açık kaynaklı bir uygulamadır.", 13, FontWeight.ExtraBold)
+    Muted("Kaynak kodu MIT lisansı ile herkese açıktır; inceleyebilir, değiştirebilir ve paylaşabilirsiniz.", 12)
+    Button("Kaynak kodunu aç (GitHub)") { browser.openUri(SOURCE_URL) }
+    body.forEach { Text(it, color = p.muted, fontSize = 12.sp, lineHeight = 17.sp) }
 }

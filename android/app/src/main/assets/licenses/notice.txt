@@ -1,0 +1,42 @@
+OtoKütük is licensed under the MIT License (see LICENSE). It uses third-party
+components that keep their own licenses. Their copyright notices follow; the
+fonts' full license text is in android/app/src/main/assets/licenses/fonts.txt.
+
+Inter
+Copyright 2016 The Inter Project Authors (https://github.com/rsms/inter)
+SIL Open Font License 1.1 (https://openfontlicense.org)
+
+Barlow Condensed
+Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow)
+SIL Open Font License 1.1 (https://openfontlicense.org)
+
+AndroidX, Jetpack Compose, CameraX, WorkManager
+Copyright The Android Open Source Project
+Apache License 2.0 (https://www.apache.org/licenses/LICENSE-2.0)
+
+Kotlin and kotlinx.serialization
+Copyright JetBrains s.r.o. and Kotlin Programming Language contributors
+Apache License 2.0 (https://www.apache.org/licenses/LICENSE-2.0)
+
+osmdroid
+Copyright osmdroid contributors (https://github.com/osmdroid/osmdroid)
+Apache License 2.0 (https://www.apache.org/licenses/LICENSE-2.0)
+
+Map data
+Copyright OpenStreetMap contributors
+Open Database License 1.0 (https://www.openstreetmap.org/copyright)
+Station search uses the Overpass API and Nominatim services.
+
+Lucide icons
+Copyright (c) for portions of Lucide are held by Cole Bemis 2013-2022 as part
+of Feather (MIT). All other copyright (c) for Lucide are held by Lucide
+Contributors 2022.
+ISC License (https://lucide.dev/license)
+
+Google ML Kit text recognition
+Copyright Google LLC. Used under the Google APIs Terms of Service
+(https://developers.google.com/terms); the library is not part of this
+repository.
+
+The app name, logo and Play Store listing texts are not covered by the MIT
+License.

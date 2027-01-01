@@ -67,9 +67,9 @@ fun SettingsScreen(model: AppViewModel) {
                 Muted("Son kullanıcı lisans sözleşmesini oku")
             }
             HorizontalDivider(color = p.border)
-            Column(Modifier.fillMaxWidth().clickable { model.sheet = Sheet.FontLicenses }.padding(vertical = 4.dp)) {
-                Label("Yazı Tipi Lisansları", 12, FontWeight.SemiBold)
-                Muted("Inter ve Barlow Condensed, SIL Open Font License")
+            Column(Modifier.fillMaxWidth().clickable { model.sheet = Sheet.Licenses }.padding(vertical = 4.dp)) {
+                Label("Açık Kaynak ve Lisanslar", 12, FontWeight.SemiBold)
+                Muted("MIT lisansı, kaynak kodu ve kullanılan bileşenler")
             }
             HorizontalDivider(color = p.border)
             val browser = LocalUriHandler.current

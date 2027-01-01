@@ -35,7 +35,7 @@ fun SheetHost(model: AppViewModel) {
         Sheet.NewRecord -> NewRecordSheet(model)
         Sheet.Terms -> BottomSheet("Kullanım Şartları", { model.sheet = null }) { TermsText() }
         Sheet.Filters -> FilterSheet(model)
-        Sheet.FontLicenses -> BottomSheet("Yazı Tipi Lisansları", { model.sheet = null }) { FontLicenseText() }
+        Sheet.Licenses -> BottomSheet("Açık Kaynak ve Lisanslar", { model.sheet = null }) { LicensesContent() }
         Sheet.Odometer -> OdometerSheet(model)
         Sheet.Alerts -> AlertsSheet(model)
         Sheet.Vehicles -> VehiclesSheet(model)
