@@ -36,6 +36,18 @@ class LogicTest {
         assertNull(averageConsumption(list.take(1)))
     }
 
+    @Test fun perFillDistanceAndCost() {
+        fun fill(km: Int, l: Double, cost: Double, full: Boolean) = Record("$km", "v", "fuel", "t", "2026-01-01", km, cost, extra = Extra(liters = l, fullTank = full))
+        val list = listOf(fill(1000, 50.0, 2500.0, true), fill(1300, 10.0, 500.0, false), fill(1500, 20.0, 1100.0, true))
+        assertNull(distanceSincePreviousFill(list, "1000"))
+        assertEquals(300, distanceSincePreviousFill(list, "1300"))
+        val c = fillConsumption(list, "1500")!!
+        assertEquals(500, c.distanceKm)
+        assertEquals(6.0, c.litersPer100, 0.001)
+        assertEquals(3.2, c.costPerKm, 0.001)
+        assertNull(fillConsumption(list, "1300"))
+    }
+
     @Test fun consumptionNeedsLitresOfEveryFill() {
         fun fill(km: Int, l: Double?) = Record("$km", "v", "fuel", "t", "2026-01-01", km, extra = Extra(liters = l, fullTank = true))
         assertNull(averageConsumption(listOf(fill(1000, 50.0), fill(1500, null), fill(2000, 30.0))))
@@ -143,7 +155,9 @@ class LogicTest {
     }
 
     @Test fun mainButtonsUseTheThemesOwnColour() {
-        PALETTES.filter { it.id != "crimson-sport" }.forEach { assertEquals(it.id, it.accent, it.fill) }
+        // These two set a main-button fill that differs from the accent on purpose.
+        PALETTES.filter { it.id !in setOf("crimson-sport", "service-ledger") }.forEach { assertEquals(it.id, it.accent, it.fill) }
+        assertNotEquals(PALETTES.first { it.id == "service-ledger" }.accent, PALETTES.first { it.id == "service-ledger" }.fill)
     }
 
     @Test fun systemThemeFollowsThePhone() {

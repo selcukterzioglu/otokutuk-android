@@ -225,6 +225,14 @@ fun DetailSheet(model: AppViewModel, id: String) {
     val rows = buildList {
         add("Tarih" to formatDate(r.date))
         add("Kilometre" to "${formatNumber(r.odometer)} km")
+        if (cat == Category.FUEL) {
+            val mine = model.state.records.filter { it.vehicleId == r.vehicleId }
+            distanceSincePreviousFill(mine, r.id)?.let { add("Önceki Alımdan Beri" to "${formatNumber(it)} km") }
+            fillConsumption(mine, r.id)?.let {
+                add("Tüketim" to "${formatNumber(it.litersPer100, 1)} L / 100 km")
+                add("Yakıt Maliyeti" to "$currency${formatNumber(it.costPerKm, 2)} / km")
+            }
+        }
         add("İstasyon / Servis" to r.place.ifBlank { "-" })
         ex.liters?.takeIf { it > 0 }?.let { add("Litre" to "${formatNumber(it, 2)} L") }
         ex.unitPrice?.takeIf { it > 0 }?.let { add("Birim Fiyat" to "$currency${formatNumber(it, 2)} / L") }

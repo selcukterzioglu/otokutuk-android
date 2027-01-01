@@ -153,11 +153,17 @@ fun filterByRange(records: List<Record>, range: DateRange, today: LocalDate, sta
     }
 }
 
+/** Fuel used over [distanceKm]: the basis of both the L/100 km and the cost per 100 km figures. */
+data class Consumption(val distanceKm: Int, val liters: Double, val cost: Double) {
+    val litersPer100 get() = liters / distanceKm * 100
+    val costPerKm get() = cost / distanceKm
+}
+
 /**
- * L/100km using the full-to-full method: litres bought after the first full tank up to the last
- * full tank, divided by the distance between them. Partial fills in between are counted.
+ * Full-to-full method: litres bought after the first full tank up to the last full tank, divided by
+ * the distance between them. Partial fills in between are counted.
  */
-fun averageConsumption(records: List<Record>): Double? {
+fun consumption(records: List<Record>): Consumption? {
     val fuel = records.filter { it.category == "fuel" }.sortedBy { it.odometer }
     val first = fuel.indexOfFirst { it.extra.fullTank != false }
     val last = fuel.indexOfLast { it.extra.fullTank != false }
@@ -167,7 +173,26 @@ fun averageConsumption(records: List<Record>): Double? {
     // A fill with unknown litres would count its distance but not its fuel.
     if (fills.any { (it.extra.liters ?: 0.0) <= 0.0 }) return null
     val liters = fills.sumOf { it.extra.liters ?: 0.0 }
-    return if (distance > 0 && liters > 0) liters / distance * 100 else null
+    return if (distance > 0 && liters > 0) Consumption(distance, liters, fills.sumOf { it.amount }) else null
+}
+
+fun averageConsumption(records: List<Record>): Double? = consumption(records)?.litersPer100
+
+/** Kilometres since the fuel fill before [id]; null for the first fill or an unreadable odometer. */
+fun distanceSincePreviousFill(records: List<Record>, id: String): Int? {
+    val fuel = records.filter { it.category == "fuel" }.sortedBy { it.odometer }
+    val i = fuel.indexOfFirst { it.id == id }
+    if (i < 1) return null
+    return (fuel[i].odometer - fuel[i - 1].odometer).takeIf { it > 0 && fuel[i - 1].odometer > 0 }
+}
+
+/** Consumption between the previous full tank and the full tank [id]; null for a partial fill or missing data. */
+fun fillConsumption(records: List<Record>, id: String): Consumption? {
+    val fuel = records.filter { it.category == "fuel" }.sortedBy { it.odometer }
+    val i = fuel.indexOfFirst { it.id == id }
+    if (i < 1 || fuel[i].extra.fullTank == false) return null
+    val prev = fuel.subList(0, i).indexOfLast { it.extra.fullTank != false }
+    return if (prev < 0) null else consumption(fuel.subList(prev, i + 1))
 }
 
 data class MonthTotal(val month: YearMonth, val total: Double)
@@ -177,6 +202,8 @@ data class Metrics(
     val periodCount: Int,
     val totalAll: Double,
     val avgFuel: Double?,
+    /** Fuel spending per km over the same stretch as [avgFuel]. */
+    val avgFuelCost: Double? = null,
     val costPerKm: Double?,
     val byCategory: Map<String, Double>,
     val trend: List<MonthTotal>,
@@ -197,13 +224,15 @@ fun computeMetrics(records: List<Record>, period: Period, today: LocalDate): Met
     // Full-to-full needs the last full tank before the period as its starting point.
     val anchor = earlier.filter { it.category == "fuel" && it.extra.fullTank != false }.maxByOrNull { it.odometer }
     val fuelRun = if (anchor == null) inPeriod else inPeriod + earlier.filter { it.odometer >= anchor.odometer }
+    val run = consumption(fuelRun)
     val thisMonth = YearMonth.from(today)
     return Metrics(
         periodTotal = inPeriod.sumOf { it.amount },
         periodCount = inPeriod.size,
         totalAll = totalAll,
         distanceKm = span,
-        avgFuel = averageConsumption(fuelRun),
+        avgFuel = run?.litersPer100,
+        avgFuelCost = run?.costPerKm,
         costPerKm = if (span > 0) inPeriod.sumOf { it.amount } / span else null,
         byCategory = inPeriod.groupBy { it.category }.mapValues { e -> e.value.sumOf { it.amount } },
         trend = (5 downTo 0).map { back ->
