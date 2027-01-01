@@ -17,7 +17,7 @@ import com.otokutuk.app.domain.*
 @Composable
 fun VehicleScreen(model: AppViewModel) {
     val records = model.records
-    val parts = records.filter { it.category == "part" }
+    val parts = records.filter { it.category == "part" || it.category == "tire" }
     val accidents = records.filter { it.category == "accident" }
     val zones = mergeZones(accidents)
     ScreenColumn {
@@ -86,7 +86,7 @@ private fun ColumnScope.Overview(model: AppViewModel, faults: List<Record>) {
     Card(Modifier.fillMaxWidth(), spacing = 8.dp) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             SectionTitle("Arıza & Tamir Geçmişi", Modifier.weight(1f))
-            TextLink("+ Ekle") { model.openNewRecord(Category.FAULT) }
+            TextLink("+ Ekle") { model.openNewRecord(Category.REPAIR) }
         }
         if (faults.isEmpty()) Muted("Kayıtlı arıza veya tamir yok.", 12)
         faults.forEach { r -> RecordCard(r, model::money) { model.sheet = Sheet.Detail(r.id) } }
@@ -113,12 +113,12 @@ private fun ColumnScope.Parts(model: AppViewModel, parts: List<Record>) {
     val p = LocalPalette.current
     Row(verticalAlignment = Alignment.CenterVertically) {
         Column(Modifier.weight(1f)) {
-            SectionTitle("Değişen Parça Sicili")
-            Muted("OEM marka ve garanti takibi")
+            SectionTitle("Parça ve Lastik Sicili")
+            Muted("Marka, garanti ve değişim nedeni")
         }
         Button("+ Parça") { model.openNewRecord(Category.PART) }
     }
-    if (parts.isEmpty()) EmptyCard("Henüz değişen parça kaydı yok.")
+    if (parts.isEmpty()) EmptyCard("Henüz parça veya lastik kaydı yok.")
     parts.forEach { r ->
         val months = r.extra.warrantyMonths ?: 0
         val left = warrantyMonthsLeft(r, model.today)
@@ -126,7 +126,8 @@ private fun ColumnScope.Parts(model: AppViewModel, parts: List<Record>) {
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 Column(Modifier.weight(1f)) {
                     Label(r.extra.partName ?: r.title, 13, FontWeight.ExtraBold)
-                    Muted("${r.extra.partBrand ?: "Belirtilmedi"} • ${r.place}", 12)
+                    Muted(listOfNotNull(r.extra.partBrand ?: "Belirtilmedi", r.extra.tireSize, r.extra.tireSeason, r.place.takeIf { it.isNotBlank() }).joinToString(" • "), 12)
+                    r.extra.action?.takeIf { it.isNotBlank() && r.category == "part" }?.let { Muted("Neden: $it", 12) }
                 }
                 Label(model.money(r.amount), 13, FontWeight.ExtraBold)
             }

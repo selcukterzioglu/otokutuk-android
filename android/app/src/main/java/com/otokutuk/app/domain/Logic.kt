@@ -84,7 +84,7 @@ fun daysUntil(iso: String, today: LocalDate): Int? =
     parseDate(iso)?.let { ChronoUnit.DAYS.between(today, it).toInt() }
 
 /** Categories whose odometer reading may not run backwards. */
-private val ODOMETER_CHECKED = setOf("fuel", "maintenance", "repair", "fault", "part")
+private val ODOMETER_CHECKED = setOf("fuel", "maintenance", "repair", "fault", "part", "tire")
 
 /**
  * The earlier record that [entry] would contradict: the highest reading dated on or before it,

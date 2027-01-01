@@ -45,6 +45,8 @@ data class Extra(
     val zones: List<String>? = null,
     val zoneStatuses: Map<String, String>? = null,
     val reportNo: String? = null,
+    val tireSize: String? = null,
+    val tireSeason: String? = null,
 )
 
 @Serializable

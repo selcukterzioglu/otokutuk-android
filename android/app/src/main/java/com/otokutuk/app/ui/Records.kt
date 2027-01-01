@@ -26,7 +26,7 @@ fun RecordsScreen(model: AppViewModel) {
     val query = model.search.trim().lowercase(TR)
     val inRange = filterByRange(model.records, model.range, model.today, model.rangeStart, model.rangeEnd)
     val filtered = inRange.filter { r ->
-        (model.filter == null || r.category == model.filter) &&
+        (model.filter == null || r.category == model.filter || (model.filter == Category.PART.id && r.category == Category.FAULT.id)) &&
             (query.isEmpty() || listOf(r.title, r.place, r.notes, Category.of(r.category).label).any { query in it.lowercase(TR) })
     }.let { list ->
         when (model.sort) {
@@ -57,7 +57,7 @@ fun RecordsScreen(model: AppViewModel) {
         }
 
         Row(Modifier.horizontalScroll(rememberScrollState()), Arrangement.spacedBy(6.dp)) {
-            (listOf<Category?>(null) + Category.entries).forEach { c ->
+            (listOf<Category?>(null) + Category.choosable).forEach { c ->
                 val on = model.filter == c?.id
                 Box(
                     Modifier.height(38.dp).box(if (on) p.fill else p.surface, if (on) null else p.border, CircleShape)

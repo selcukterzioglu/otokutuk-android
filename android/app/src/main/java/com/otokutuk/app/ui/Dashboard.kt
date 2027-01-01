@@ -65,7 +65,7 @@ fun DashboardScreen(model: AppViewModel) {
         Column {
             Muted("HIZLI KAYIT EKLE", 11, Modifier.padding(bottom = 8.dp), weight = FontWeight.Bold)
             Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(6.dp)) {
-                Category.entries.forEach { c ->
+                Category.choosable.forEach { c ->
                     Column(
                         Modifier.weight(1f).heightIn(min = 48.dp).box(p.surface, p.border).clickable { model.openNewRecord(c) }.padding(vertical = 10.dp, horizontal = 2.dp),
                         Arrangement.spacedBy(6.dp), Alignment.CenterHorizontally,

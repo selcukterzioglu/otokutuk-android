@@ -36,6 +36,12 @@ class LogicTest {
         assertNull(averageConsumption(list.take(1)))
     }
 
+    @Test fun faultIsEnteredAsPartCauseAndTireIsNew() {
+        assertFalse(Category.FAULT in Category.choosable)
+        assertTrue(Category.TIRE in Category.choosable && Category.PART in Category.choosable)
+        assertEquals(Category.FAULT, Category.of("fault")) // old records stay readable
+    }
+
     @Test fun perFillDistanceAndCost() {
         fun fill(km: Int, l: Double, cost: Double, full: Boolean) = Record("$km", "v", "fuel", "t", "2026-01-01", km, cost, extra = Extra(liters = l, fullTank = full))
         val list = listOf(fill(1000, 50.0, 2500.0, true), fill(1300, 10.0, 500.0, false), fill(1500, 20.0, 1100.0, true))

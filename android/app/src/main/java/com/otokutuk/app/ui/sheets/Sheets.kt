@@ -24,7 +24,7 @@ import com.otokutuk.app.ui.*
 fun NewRecordSheet(model: AppViewModel) {
     val p = LocalPalette.current
     BottomSheet("Ne eklemek istiyorsunuz?", { model.sheet = null }) {
-        Category.entries.chunked(2).forEach { row ->
+        Category.choosable.chunked(2).forEach { row ->
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 row.forEach { c ->
                     Column(
@@ -241,10 +241,13 @@ fun DetailSheet(model: AppViewModel, id: String) {
             val at = if (loc.lat != null && loc.lng != null) " (%.4f, %.4f)".format(java.util.Locale.US, loc.lat, loc.lng) else ""
             add("Alım Konumu" to loc.label.ifBlank { "Kaydedilen Konum" } + at)
         }
-        ex.partBrand?.let { add("Parça Markası" to it) }
+        ex.partBrand?.let { add((if (cat == Category.TIRE) "Lastik Markası" else "Parça Markası") to it) }
+        ex.tireSize?.let { add("Ebat" to it) }
+        ex.tireSeason?.let { add("Mevsim" to it) }
+        if (cat == Category.TIRE) ex.qty?.let { add("Adet" to "$it") }
         ex.warrantyMonths?.takeIf { it > 0 }?.let { add("Garanti Süresi" to "$it Ay") }
         ex.symptom?.takeIf { it.isNotBlank() }?.let { add("Belirti" to it) }
-        ex.action?.takeIf { it.isNotBlank() }?.let { add("Yapılan İşlem" to it) }
+        ex.action?.takeIf { it.isNotBlank() }?.let { add((if (cat == Category.PART) "Arıza / Neden" else "Yapılan İşlem") to it) }
         ex.nextKm?.let { add("Sonraki Bakım" to "${formatNumber(it)} km") }
         ex.faultRatio?.let { add("Kusur Durumu" to it) }
         ex.insurance?.let { add("Sigorta / Kasko" to it) }

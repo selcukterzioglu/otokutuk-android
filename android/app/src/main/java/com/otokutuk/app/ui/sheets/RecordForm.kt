@@ -21,6 +21,7 @@ import com.otokutuk.app.ui.*
 import java.time.LocalDate
 import java.util.Locale
 
+val TIRE_SEASONS = listOf("Yaz", "Kış", "4 Mevsim")
 val FAULT_RATIOS = listOf("Karşı Taraf %100", "Kendi Kusurum", "Paylaşımlı %50", "Tek Taraflı")
 
 private fun plain(d: Double?): String = when {
@@ -48,6 +49,9 @@ class RecordDraft private constructor(val original: Record?, val vehicleId: Stri
     var partBrand by mutableStateOf(ex.partBrand ?: "")
     var warranty by mutableStateOf((ex.warrantyMonths ?: 12).toString())
     var action by mutableStateOf(ex.action ?: ex.symptom ?: "")
+    var tireSize by mutableStateOf(ex.tireSize ?: "")
+    var tireSeason by mutableStateOf(ex.tireSeason ?: TIRE_SEASONS[0])
+    var tireQty by mutableStateOf((ex.qty ?: 4).toString())
     var faultRatio by mutableStateOf(ex.faultRatio ?: FAULT_RATIOS[0])
     var insurance by mutableStateOf(ex.insurance ?: "")
     var nextKm by mutableStateOf((ex.nextKm ?: (vehicle.odometer + 10000)).toString())
@@ -99,6 +103,11 @@ class RecordDraft private constructor(val original: Record?, val vehicleId: Stri
                 partName = base.partName?.takeIf { name == original?.title } ?: name,
                 partBrand = partBrand.trim().ifBlank { "Belirtilmedi" },
                 warrantyMonths = warranty.trim().toIntOrNull() ?: 0,
+                action = action.trim().ifBlank { null },
+            )
+            Category.TIRE -> base.copy(
+                partBrand = partBrand.trim().ifBlank { "Belirtilmedi" }, tireSize = tireSize.trim().ifBlank { null },
+                tireSeason = tireSeason, qty = tireQty.trim().toIntOrNull()?.coerceIn(1, 8) ?: 4,
             )
             Category.FAULT, Category.REPAIR -> base.copy(action = action.trim(), status = "Tamamlandı")
             Category.ACCIDENT -> base.copy(
@@ -168,6 +177,7 @@ fun RecordFormSheet(model: AppViewModel, d: RecordDraft) {
             placeholder = "Örn: " + when (d.category) {
                 Category.FUEL -> "Opet 95 Oktan"
                 Category.PART -> "Arka Fren Diski"
+                Category.TIRE -> "Kışlık lastik takımı"
                 Category.ACCIDENT -> "Sol Ön Çamurluk Boya"
                 Category.FAULT -> "Ateşleme Bobini Arızası"
                 Category.REPAIR -> "Klima Onarımı"
@@ -181,10 +191,14 @@ fun RecordFormSheet(model: AppViewModel, d: RecordDraft) {
 
         when (d.category) {
             Category.FUEL -> FuelFields(d, currency)
-            Category.PART -> Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                Input(d.partBrand, { d.partBrand = it }, Modifier.weight(1f), "Parça Markası / OEM", "Bosch, Valeo")
-                Input(d.warranty, { d.warranty = it }, Modifier.weight(1f), "Garanti (Ay)", keyboard = KeyboardType.Number)
+            Category.PART -> {
+                Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    Input(d.partBrand, { d.partBrand = it }, Modifier.weight(1f), "Parça Markası / OEM", "Bosch, Valeo")
+                    Input(d.warranty, { d.warranty = it }, Modifier.weight(1f), "Garanti (Ay)", keyboard = KeyboardType.Number)
+                }
+                Input(d.action, { d.action = it }, label = "Arıza / Neden (isteğe bağlı)", placeholder = "Örn: Fren sesi, ateşleme arızası")
             }
+            Category.TIRE -> TireFields(d)
             Category.FAULT, Category.REPAIR -> Input(d.action, { d.action = it }, label = "Belirti / Yapılan İşlem", placeholder = "Örn: Sensör değişimi")
             Category.ACCIDENT -> AccidentFields(d)
             Category.MAINTENANCE -> Input(d.nextKm, { d.nextKm = it }, label = "Sonraki Bakım Kilometresi", keyboard = KeyboardType.Number)
@@ -255,6 +269,30 @@ private fun FuelFields(d: RecordDraft, currency: String) {
             if (loc.lat != null && loc.lng != null) Muted("%.4f, %.4f".format(Locale.US, loc.lat, loc.lng), 10)
         }
     }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun TireFields(d: RecordDraft) {
+    val p = LocalPalette.current
+    Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+        Input(d.partBrand, { d.partBrand = it }, Modifier.weight(1f), "Marka / Model", "Michelin Primacy 4")
+        Input(d.tireSize, { d.tireSize = it }, Modifier.weight(1f), "Ebat", "205/55 R16")
+    }
+    Column {
+        Muted("Mevsim", 12, Modifier.padding(bottom = 4.dp), weight = FontWeight.SemiBold)
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            TIRE_SEASONS.forEach {
+                val on = d.tireSeason == it
+                Label(
+                    it, 12, FontWeight.Bold, if (on) p.onAccent else p.muted,
+                    Modifier.box(if (on) p.fill else p.surface2, if (on) null else p.border)
+                        .clickable { d.tireSeason = it }.padding(horizontal = 12.dp, vertical = 14.dp),
+                )
+            }
+        }
+    }
+    Input(d.tireQty, { d.tireQty = it }, label = "Adet", keyboard = KeyboardType.Number)
 }
 
 @OptIn(ExperimentalLayoutApi::class)
