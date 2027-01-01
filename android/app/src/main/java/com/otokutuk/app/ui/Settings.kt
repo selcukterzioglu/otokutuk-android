@@ -33,7 +33,7 @@ fun SettingsScreen(model: AppViewModel) {
 
     ScreenColumn {
         Column {
-            Label("Ayarlar", 18, FontWeight.ExtraBold)
+            Label("Ayarlar", if (p.display != null) 24 else 18, FontWeight.Bold, family = p.display)
             Muted("Hazır temalar, uygulama tercihleri ve veri yedekleme.", 12)
         }
         SectionTitle("Görünüm & Temalar")
@@ -65,6 +65,11 @@ fun SettingsScreen(model: AppViewModel) {
             Column(Modifier.fillMaxWidth().clickable { model.sheet = Sheet.Terms }.padding(vertical = 4.dp)) {
                 Label("Kullanım Şartları", 12, FontWeight.SemiBold)
                 Muted("Son kullanıcı lisans sözleşmesini oku")
+            }
+            HorizontalDivider(color = p.border)
+            Column(Modifier.fillMaxWidth().clickable { model.sheet = Sheet.FontLicenses }.padding(vertical = 4.dp)) {
+                Label("Yazı Tipi Lisansları", 12, FontWeight.SemiBold)
+                Muted("Inter ve Barlow Condensed, SIL Open Font License")
             }
             HorizontalDivider(color = p.border)
             val browser = LocalUriHandler.current

@@ -26,6 +26,7 @@ enum class Tab(val label: String, val icon: Int) {
 sealed interface Sheet {
     data object NewRecord : Sheet
     data object Terms : Sheet
+    data object FontLicenses : Sheet
     data object Odometer : Sheet
     data object Alerts : Sheet
     data object Vehicles : Sheet

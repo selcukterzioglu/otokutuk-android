@@ -68,32 +68,20 @@ fun AppRoot(model: AppViewModel) {
 @Composable
 private fun Header(model: AppViewModel) {
     val p = LocalPalette.current
-    val v = model.vehicle
-    Column(Modifier.fillMaxWidth().background(p.surface).statusBarsPadding()) {
-        Row(Modifier.padding(horizontal = 14.dp, vertical = 10.dp), Arrangement.spacedBy(6.dp), Alignment.CenterVertically) {
-            Column(Modifier.weight(1f).clip(Shape).clickable(onClickLabel = "Araç seç veya yönet") { model.sheet = Sheet.Vehicles }) {
-                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                    Plate(v.plate)
-                    Lucide(R.drawable.ic_chevron_down, 16.dp, p.muted)
-                }
-                Muted("${v.brand} ${v.model} • ${v.year}", 12, Modifier.padding(top = 4.dp), maxLines = 1, weight = FontWeight.Medium)
-            }
-            Row(
-                Modifier.height(40.dp).box(p.surface2, p.border).clickable(onClickLabel = "Kilometreyi güncelle") { model.sheet = Sheet.Odometer }
-                    .padding(horizontal = 10.dp),
-                Arrangement.spacedBy(6.dp), Alignment.CenterVertically,
-            ) {
-                Lucide(R.drawable.ic_gauge, 14.dp, p.accent)
-                Label(formatNumber(v.odometer), 12, FontWeight.Bold)
-            }
-            Box {
-                SquareButton(R.drawable.ic_bell, "Hatırlatmalar") { model.sheet = Sheet.Alerts }
-                if (hasAlert(v, model.today)) {
-                    Box(Modifier.align(Alignment.TopEnd).padding(8.dp).size(8.dp).box(p.danger, shape = CircleShape))
-                }
-            }
+    // Every tab opens with the same vehicle card; on the home screen it scrolls with the content.
+    Column(Modifier.fillMaxWidth().background(p.bg).statusBarsPadding().padding(top = 4.dp)) {
+        if (model.tab != Tab.DASHBOARD) Box(Modifier.padding(horizontal = 16.dp, vertical = 8.dp)) { VehicleSummary(model) }
+    }
+}
+
+@Composable
+fun AlertsButton(model: AppViewModel, size: androidx.compose.ui.unit.Dp) {
+    val p = LocalPalette.current
+    Box {
+        SquareButton(R.drawable.ic_bell, "Hatırlatmalar", size = size) { model.sheet = Sheet.Alerts }
+        if (hasAlert(model.vehicle, model.today)) {
+            Box(Modifier.align(Alignment.TopEnd).padding(8.dp).size(8.dp).box(p.danger, shape = CircleShape))
         }
-        HorizontalDivider(color = p.border)
     }
 }
 

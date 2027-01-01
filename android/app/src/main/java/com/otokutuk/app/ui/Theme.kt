@@ -3,6 +3,7 @@ package com.otokutuk.app.ui
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.text.ExperimentalTextApi
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.*
@@ -17,6 +18,11 @@ data class Palette(
     val purple: Color, val purpleSoft: Color,
     /** Background of main buttons; [accent] stays the brighter shade used for text and icons. */
     val fill: Color = accent, val fillHover: Color = accentHover,
+    /** The summary card on the home screen: its two gradient ends, the text on it and its highlight colour. */
+    val hero: Color = fill, val heroEdge: Color = fillHover, val onHero: Color = onAccent, val heroAccent: Color = Color(0xFF22E3F5),
+    val heroRadius: androidx.compose.ui.unit.Dp = 10.dp,
+    /** Face for large figures and headings; null keeps the body face. */
+    val display: FontFamily? = null,
 ) {
     /** A neutral for accidents, so they are not confused with faults, which are red. */
     val accident: Color get() = if (dark) c(0xCBD5E1) else c(0x475569)
@@ -25,6 +31,11 @@ data class Palette(
 
 private fun c(v: Long) = Color(0xFF000000 or v)
 private fun Color.soft() = copy(alpha = 0.16f)
+
+/** Barlow Condensed (SIL OFL 1.1, see assets/licenses/fonts.txt). */
+val BarlowCondensed = FontFamily(
+    Font(R.font.barlow_condensed_semibold, FontWeight.SemiBold), Font(R.font.barlow_condensed_bold, FontWeight.Bold),
+)
 
 private val PureLight = Palette(
     "pure-light", "Saf Beyaz", "Açık Tema", "Günlük kullanım için ferah ve net arayüz.", false,
@@ -56,6 +67,17 @@ val PALETTES = listOf(
         // copy() does not re-derive these from the new accent.
         fill = c(0xB45309), fillHover = c(0x92400E),
         success = c(0x166534), successSoft = c(0xDCFCE7), warning = c(0x92400E),
+    ),
+    // Dark dashboard green with a reflector-yellow fill; the yellow is never used as text on a light surface.
+    PureLight.copy(
+        id = "service-ledger", name = "Servis Defteri", desc = "Koyu petrol yeşili gösterge ve reflektör sarısı vurgular.",
+        bg = c(0xEDF1E8), surface = c(0xFCFDF8), surface2 = c(0xDDE8DD), border = c(0xCED8CE), text = c(0x14261F), muted = c(0x4F6157),
+        accent = c(0x2D5E3E), accentHover = c(0x1F4A30), accentSoft = c(0xEAF6B8), onAccent = c(0x14261F),
+        fill = c(0xD7F860), fillHover = c(0xC6E84A),
+        danger = c(0x983D35), dangerSoft = c(0xF6DEDB), warning = c(0x8A4B0F),
+        hero = c(0x14261F), heroEdge = c(0x233A30), onHero = c(0xF3F7EE), heroAccent = c(0xD7F860),
+        heroRadius = 20.dp, display = BarlowCondensed,
+        info = c(0x0F766E), infoSoft = c(0xDDF0EA),
     ),
     Palette(
         "crimson-sport", "Kızıl Yarış", "Koyu Tema", "Koyu grafit yüzeyler üzerinde dinamik kırmızı.", true,

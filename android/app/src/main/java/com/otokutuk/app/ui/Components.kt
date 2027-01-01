@@ -31,6 +31,8 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.otokutuk.app.data.Record
+import com.otokutuk.app.domain.distanceSincePreviousFill
+import com.otokutuk.app.domain.fillConsumption
 import com.otokutuk.app.domain.formatDate
 import com.otokutuk.app.domain.formatNumber
 
@@ -45,8 +47,9 @@ fun Label(
     modifier: Modifier = Modifier,
     maxLines: Int = Int.MAX_VALUE,
     align: TextAlign? = null,
+    family: androidx.compose.ui.text.font.FontFamily? = null,
 ) = Text(
-    text, modifier, color = color, fontSize = size.sp, fontWeight = weight, maxLines = maxLines,
+    text, modifier, color = color, fontSize = size.sp, fontWeight = weight, maxLines = maxLines, fontFamily = family,
     overflow = TextOverflow.Ellipsis, textAlign = align, lineHeight = (size * 1.35f).sp,
 )
 
@@ -130,7 +133,10 @@ fun Chip(text: String, color: Color, background: Color, modifier: Modifier = Mod
     Label(text, 11, FontWeight.Bold, color, modifier.box(background, shape = CircleShape).padding(horizontal = 8.dp, vertical = 2.dp))
 
 @Composable
-fun SectionTitle(text: String, modifier: Modifier = Modifier) = Label(text, 14, FontWeight.Bold, modifier = modifier)
+fun SectionTitle(text: String, modifier: Modifier = Modifier) {
+    val display = LocalPalette.current.display
+    Label(text, if (display != null) 18 else 14, FontWeight.Bold, modifier = modifier, family = display)
+}
 
 @Composable
 fun TextLink(text: String, color: Color = LocalPalette.current.accent, onClick: () -> Unit) =
@@ -143,12 +149,15 @@ fun Progress(fraction: Float, color: Color, height: Dp = 6.dp, modifier: Modifie
     }
 }
 
-/** Turkish licence plate: blue "TR" strip followed by the number. */
+/** Turkish licence plate: a "TR" strip followed by the number. */
 @Composable
 fun Plate(plate: String) {
     val p = LocalPalette.current
-    Row(Modifier.height(24.dp).box(p.surface, p.border, RoundedCornerShape(5.dp)), verticalAlignment = Alignment.CenterVertically) {
-        Box(Modifier.fillMaxHeight().background(Color(0xFF1D4ED8)).padding(horizontal = 4.dp, vertical = 2.dp), Alignment.BottomCenter) {
+    Row(
+        Modifier.heightIn(min = 24.dp).height(IntrinsicSize.Min).box(p.surface, p.border, RoundedCornerShape(5.dp)),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Box(Modifier.fillMaxHeight().background(Color(0xFF1D4ED8)).padding(horizontal = 4.dp), Alignment.Center) {
             Label("TR", 8, FontWeight.ExtraBold, Color.White)
         }
         Label(plate, 12, FontWeight.ExtraBold, modifier = Modifier.padding(horizontal = 7.dp))
@@ -242,10 +251,23 @@ private fun subMeta(r: Record): String = when {
     else -> r.place
 }
 
+/** "339 km • 10,2 L/100 km • ₺2,18/km" for a fuel fill with a known previous fill; null otherwise. */
+fun tripLine(all: List<Record>, r: Record, currency: String): String? {
+    if (r.category != "fuel") return null
+    val km = distanceSincePreviousFill(all, r.id) ?: return null
+    val c = fillConsumption(all, r.id)
+    return listOfNotNull(
+        "${formatNumber(km)} km",
+        c?.let { "${formatNumber(it.litersPer100, 1)} L/100 km" },
+        c?.let { "$currency${formatNumber(it.costPerKm, 2)}/km" },
+    ).joinToString(" • ")
+}
+
 @Composable
-fun RecordCard(r: Record, money: (Double) -> String, onClick: () -> Unit) {
+fun RecordCard(r: Record, money: (Double) -> String, trip: String? = null, wrapText: Boolean = false, onClick: () -> Unit) {
     val p = LocalPalette.current
     val cat = Category.of(r.category)
+    val maxLines = if (wrapText) Int.MAX_VALUE else 1
     Row(
         Modifier.fillMaxWidth().box(p.surface, p.border).clickable(onClick = onClick).padding(12.dp),
         Arrangement.spacedBy(12.dp), Alignment.CenterVertically,
@@ -253,14 +275,15 @@ fun RecordCard(r: Record, money: (Double) -> String, onClick: () -> Unit) {
         IconTile(cat.icon, cat.color(p), cat.soft(p))
         Column(Modifier.weight(1f)) {
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                Label(r.title, 13, FontWeight.Bold, modifier = Modifier.weight(1f), maxLines = 1)
+                Label(r.title, 13, FontWeight.Bold, modifier = Modifier.weight(1f), maxLines = maxLines)
                 Label(money(r.amount), 13, FontWeight.ExtraBold)
             }
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 val sub = subMeta(r)
-                Muted("${cat.label}${if (sub.isNotBlank()) " • $sub" else ""} • ${formatDate(r.date)}", 11, Modifier.weight(1f), maxLines = 1)
+                Muted("${cat.label}${if (sub.isNotBlank()) " • $sub" else ""} • ${formatDate(r.date)}", 11, Modifier.weight(1f), maxLines = maxLines)
                 Muted("${formatNumber(r.odometer)} km", 11, weight = FontWeight.Medium)
             }
+            if (trip != null) Label(trip, 11, FontWeight.SemiBold, p.accent, Modifier.padding(top = 2.dp), maxLines = maxLines)
         }
     }
 }

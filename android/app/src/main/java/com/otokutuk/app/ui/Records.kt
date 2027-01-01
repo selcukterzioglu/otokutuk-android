@@ -12,6 +12,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.otokutuk.app.R
 import com.otokutuk.app.data.Record
@@ -66,14 +67,18 @@ fun RecordsScreen(model: AppViewModel) {
             }
         }
 
-        Row(Modifier.horizontalScroll(rememberScrollState()), Arrangement.spacedBy(6.dp)) {
-            DateRange.entries.forEach { range ->
-                val on = model.range == range
-                Box(
-                    Modifier.height(34.dp).box(if (on) p.accentSoft else p.surface, if (on) p.accent else p.border, CircleShape)
-                        .clickable { model.range = range }.padding(horizontal = 12.dp),
-                    Alignment.Center,
-                ) { Label(range.label, 12, FontWeight.SemiBold, if (on) p.accent else p.muted) }
+        Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            DateRange.entries.chunked(3).forEach { rowRanges ->
+                Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    rowRanges.forEach { range ->
+                        val on = model.range == range
+                        Box(
+                            Modifier.weight(1f).heightIn(min = 48.dp).box(if (on) p.accentSoft else p.surface, if (on) p.accent else p.border, CircleShape)
+                                .clickable { model.range = range }.padding(horizontal = 8.dp),
+                            Alignment.Center,
+                        ) { Label(range.label, 12, FontWeight.SemiBold, if (on) p.accent else p.muted, align = TextAlign.Center) }
+                    }
+                }
             }
         }
         if (model.range == DateRange.CUSTOM) {
@@ -110,10 +115,10 @@ fun RecordsScreen(model: AppViewModel) {
                             Muted(model.money(group.sumOf { it.amount }), 11, weight = FontWeight.Bold)
                         }
                     }
-                    items(group, key = Record::id) { r -> RecordCard(r, model::money) { model.sheet = Sheet.Detail(r.id) } }
+                    items(group, key = Record::id) { r -> RecordCard(r, model::money, tripLine(model.records, r, model.state.prefs.currency)) { model.sheet = Sheet.Detail(r.id) } }
                 }
             } else {
-                items(filtered, key = Record::id) { r -> RecordCard(r, model::money) { model.sheet = Sheet.Detail(r.id) } }
+                items(filtered, key = Record::id) { r -> RecordCard(r, model::money, tripLine(model.records, r, model.state.prefs.currency)) { model.sheet = Sheet.Detail(r.id) } }
             }
         }
     }

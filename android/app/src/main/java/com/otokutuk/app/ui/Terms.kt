@@ -78,3 +78,12 @@ fun TermsScreen(onAccept: () -> Unit, onDecline: () -> Unit) {
         )
     }
 }
+
+/** Licence notice of the bundled fonts. */
+@Composable
+fun FontLicenseText() {
+    val p = LocalPalette.current
+    val context = LocalContext.current
+    val text = remember { context.assets.open("licenses/fonts.txt").bufferedReader().readText() }
+    Text(text, color = p.muted, fontSize = 12.sp, lineHeight = 17.sp)
+}
