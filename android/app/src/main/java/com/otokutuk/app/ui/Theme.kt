@@ -72,7 +72,7 @@ val PALETTES = listOf(
     // Dark dashboard green with a reflector-yellow fill; the yellow is never used as text on a light surface.
     PureLight.copy(
         id = "service-ledger", name = "Servis Defteri", desc = "Koyu petrol yeşili gösterge ve reflektör sarısı vurgular.",
-        bg = c(0xEDF1E8), surface = c(0xFCFDF8), surface2 = c(0xDDE8DD), border = c(0xCED8CE), text = c(0x14261F), muted = c(0x4F6157),
+        bg = c(0xEAF5DE), surface = c(0xF4F9EC), surface2 = c(0xD5E3CF), border = c(0xC3D3C0), text = c(0x14261F), muted = c(0x4F6157),
         accent = c(0x2D5E3E), accentHover = c(0x1F4A30), accentSoft = c(0xEAF6B8), onAccent = c(0x14261F),
         fill = c(0xD7F860), fillHover = c(0xC6E84A),
         danger = c(0x983D35), dangerSoft = c(0xF6DEDB), warning = c(0x8A4B0F),
@@ -88,6 +88,21 @@ val PALETTES = listOf(
         c(0x38BDF8), c(0x38BDF8).soft(), c(0xA78BFA), c(0xA78BFA).soft(),
         // Deeper than the accent, so that a main button does not read as a warning.
         fill = c(0xB4232C), fillHover = c(0x8C1C24),
+    ),
+    PureLight.copy(
+        id = "dusty-rose", name = "Gül Kurusu", desc = "Yumuşak pudra zemin ve derin gül vurgular.",
+        bg = c(0xFAF5F6), surface2 = c(0xF3E8EB), border = c(0xE8D5DA), text = c(0x2A1519), muted = c(0x6B4A53),
+        accent = c(0xBE185D), accentHover = c(0x9D174D), accentSoft = c(0xFCE7F3),
+        // copy() does not re-derive these from the new accent.
+        fill = c(0xBE185D), fillHover = c(0x9D174D),
+        hero = c(0x831843), heroEdge = c(0xBE185D), heroAccent = c(0xF9A8D4),
+    ),
+    Palette(
+        "night-teal", "Gece Turkuazı", "Koyu Tema", "Derin yeşilimsi siyah üzerinde canlı turkuaz.", true,
+        c(0x0A1211), c(0x101C1B), c(0x182A28), c(0x223836), c(0xF0FDFA), c(0x94B5B0),
+        c(0x2DD4BF), c(0x14B8A6), c(0x2DD4BF).soft(), c(0x04201D),
+        c(0x4ADE80), c(0x4ADE80).soft(), c(0xFBBF24), c(0xFBBF24).soft(), c(0xF87171), c(0xF87171).soft(),
+        c(0x38BDF8), c(0x38BDF8).soft(), c(0xA78BFA), c(0xA78BFA).soft(),
     ),
 )
 
